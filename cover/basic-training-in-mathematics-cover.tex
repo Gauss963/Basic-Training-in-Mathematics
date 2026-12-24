@@ -1,0 +1,75 @@
+% Basic Training in Mathematics: A Fitness Program for Science Students (R. Shankar)
+% cover, recreated in TikZ.
+% Compile with XeLaTeX (run twice for the page-anchored overlay).  Page size: A4.
+% Positions are in mm from the top-left corner of the page, measured from the scan.
+\documentclass{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{graphicx}
+\pagestyle{empty}
+
+% Loaded by file name; ships with MacTeX / full TeX Live.
+\newfontfamily\coverfont{texgyretermes-regular.otf}
+
+\definecolor{navy}{RGB}{41,52,106}
+\definecolor{sage}{RGB}{127,151,139}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    shift={(current page.north west)},
+    txt/.style={anchor=base west,inner sep=0pt,outer sep=0pt,text=sage}]
+
+  % background (slightly oversized, so no white hairline shows at the edges)
+  \fill[navy] (-1,-1) rectangle (211,298);
+
+  % ---------- title and subtitle: position / horizontal scale / letter ----------
+  % (\i is a dotless i; its dot sits higher and is larger than the font's, so it is drawn separately)
+  % Basic Training in
+  \foreach \x/\w/\c in {
+      28.90/1.022/B, 43.87/0.996/a, 54.24/1.007/s, 63.38/0.861/\i, 69.31/0.957/c, 84.02/1.047/T,
+      96.28/0.964/r, 104.44/0.996/a, 115.51/0.861/\i, 121.46/1.019/n, 133.97/0.861/\i, 139.92/1.019/n,
+      151.84/0.977/g, 168.65/0.861/\i, 174.71/1.019/n}
+    \node[txt] at (\x,55.85)
+      {\scalebox{\w}[1]{\fontsize{64.1pt}{0pt}\coverfont \c}};
+  \foreach \x in {66.20, 118.32, 136.73, 171.36} \fill[sage] (\x,41.63) circle[radius=1.12];  % dots of the i
+
+  % Mathematics
+  \foreach \x/\w/\c in {
+      29.53/0.989/M, 55.96/1.010/a, 68.95/0.998/t, 78.97/0.992/h, 92.78/0.996/e, 106.13/0.986/m,
+      130.61/1.010/a, 144.46/0.998/t, 154.33/0.902/\i, 161.06/0.993/c, 174.40/1.035/s}
+    \node[txt] at (\x,85.98)
+      {\scalebox{\w}[1]{\fontsize{91.2pt}{0pt}\coverfont \c}};
+  \foreach \x in {158.50} \fill[sage] (\x,65.87) circle[radius=1.66];  % dots of the i
+
+  % A Fitness Program
+  \foreach \x/\w/\c in {
+      44.83/1.056/A, 61.15/1.019/F, 70.98/0.784/\i, 75.39/0.898/t, 80.46/0.990/n, 88.56/0.981/e,
+      95.89/1.005/s, 101.99/1.005/s, 112.48/0.958/P, 121.84/0.965/r, 127.01/1.023/o, 134.96/0.960/g,
+      143.35/0.965/r, 149.26/0.999/a, 157.31/0.979/m}
+    \node[txt] at (\x,107.71)
+      {\scalebox{\w}[1]{\fontsize{45.9pt}{0pt}\coverfont \c}};
+  \foreach \x in {72.83} \fill[sage] (\x,97.39) circle[radius=0.78];  % dots of the i
+
+  % for Science Students
+  \foreach \x/\w/\c in {
+      40.21/0.885/f, 45.47/1.017/o, 53.78/0.974/r, 63.25/0.976/S, 71.91/0.960/c, 79.35/0.791/\i,
+      83.58/0.979/e, 91.44/0.985/n, 99.90/0.960/c, 106.97/0.979/e, 118.53/0.976/S, 126.90/0.944/t,
+      132.17/0.997/u, 140.88/1.010/d, 149.14/0.979/e, 156.62/0.985/n, 164.20/0.944/t, 168.95/1.014/s}
+    \node[txt] at (\x,126.53)
+      {\scalebox{\w}[1]{\fontsize{45.5pt}{0pt}\coverfont \c}};
+  \foreach \x in {81.08} \fill[sage] (\x,116.38) circle[radius=0.78];  % dots of the i
+
+  % ---------- author ----------
+  % R. Shankar
+  \foreach \x/\w/\c in {
+      62.00/1.065/R, 76.07/0.993/., 85.53/0.982/S, 96.43/0.992/h, 106.72/1.021/a, 116.29/1.011/n,
+      126.98/0.952/k, 136.91/1.021/a, 146.80/1.002/r}
+    \node[txt] at (\x,250.24)
+      {\scalebox{\w}[1]{\fontsize{55.2pt}{0pt}\coverfont \c}};
+
+  % ---------- white rules ----------
+  \fill[white] (28.98,134.60) rectangle (186.80,136.20);
+  \fill[white] (28.98,257.14) rectangle (186.80,258.75);
+\end{tikzpicture}
+\end{document}
