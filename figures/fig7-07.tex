@@ -1,0 +1,29 @@
+% T = y^2 - x^2 with the contours T = -3, -1.8, -.6, .6, 1.8 of the book, the lines T = 0,
+% and arrows along the gradient (-2x, 2y).
+\begin{tikzpicture}[x=2.35cm,y=2.35cm,font=\small]
+  \definecolor{Ta}{gray}{.94}\definecolor{Tb}{gray}{.75}\definecolor{Tc}{gray}{.56}
+  \definecolor{Td}{gray}{.44}\definecolor{Te}{gray}{.34}
+  \begin{scope}
+    \clip(-2,-2) rectangle (2,2);
+    \foreach \c/\k in {3/Ta,1.8/Tb,.6/Tc}
+      \filldraw[thinline,fill=\k] plot[domain=-2.1:2.1,samples=61,variable=\y]({sqrt(\y*\y+\c)},\y)
+        -- plot[domain=2.1:-2.1,samples=61,variable=\y]({-sqrt(\y*\y+\c)},\y) -- cycle;
+    \foreach \c/\k in {.6/Td,1.8/Te} \foreach \s in {1,-1}
+      \filldraw[thinline,fill=\k] plot[domain=-2.1:2.1,samples=61,variable=\x](\x,{\s*sqrt(\x*\x+\c)})
+        -- (2.1,3*\s) -- (-2.1,3*\s) -- cycle;
+    \draw[line width=.9pt](-2,-2)--(2,2) (-2,2)--(2,-2);
+  \end{scope}
+  \foreach \x/\y/\u/\v in {-1.68/0/.27/0, -1.3/0/.21/0, -.77/0/.17/0, 1.73/0/-.27/0, 1.31/0/-.21/0, .81/0/-.21/0,
+      -.88/.88/.166/.166, -.93/1.21/.143/.186, .04/.7755/0/.21, 0/-.7746/0/-.2, 1.05/1.305/-.13/.162, 1.42/1.191/-.196/.164}
+    \draw[line width=.8pt,-{Straight Barb[length=1.4mm,width=1.8mm]}](\x,\y)--++(\u,\v);
+  \draw[line width=1pt](-2.3,-2.27) rectangle (2.11,2.12);
+  \draw[thinline](-2.08,-2.08) rectangle (2.07,2.08);
+  \foreach \i in {-2,-1,0,1,2}{
+    \draw[thinline](\i,-2.08)--++(0,.04) (\i,2.08)--++(0,-.04) (-2.08,\i)--++(.04,0) (2.07,\i)--++(-.04,0);
+    \node at (\i,-2.175){\footnotesize$\i$};
+    \node[left,inner sep=2pt] at (-2.08,\i){\footnotesize$\i$};}
+  \foreach \i in {-1.8,-1.6,...,1.81}
+    \draw[thinline](\i,-2.08)--++(0,.022) (\i,2.08)--++(0,-.022) (-2.08,\i)--++(.022,0) (2.07,\i)--++(-.022,0);
+  \node at (0,2.27){$y$};
+  \node at (2.27,0){$x$};
+\end{tikzpicture}%

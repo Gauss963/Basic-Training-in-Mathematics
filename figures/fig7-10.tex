@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scan,x=1.3pt,y=-1.3pt,
+    head/.style={decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.6mm,width=1.8mm]}}},postaction={decorate}}]
+  \coordinate(A) at (22,96.5);   \coordinate(B) at (127,121.5);  % front face, top
+  \coordinate(D) at (22,185);    \coordinate(C) at (127,209.5);  % front face, bottom
+  \coordinate(E) at (84.5,49);   \coordinate(F) at (179,69);     % back, top
+  \coordinate(G) at (179,137);                                   % back, bottom right
+  % hidden parts start on the edges of the shaded face
+  \coordinate(P) at ($(A)!62.5/105!(B)$);
+  \coordinate(Q) at ($(A)!78.5/105!(B)$);
+  \begin{scope}[dash pattern=on 7pt off 3.5pt,line width=.8pt]
+    \draw(E)--(P);
+    \draw(100.5,80)--(Q);
+    \draw(127,124.5)--(150,127);
+    \draw(127,131.5)--(G);
+  \end{scope}
+  \draw[line width=.9pt](E)--(F)--(G)--(C)--(D)--(A)--(E) (B)--(F);
+  \filldraw[fill=gray!55,line width=.9pt](A)--(B)--(C)--(D)--cycle;
+  \draw[line width=.9pt,head=.505](100.5,80)--(100.5,18);
+  \draw[line width=.9pt,head=.485](150,127)--(242,137);
+  \draw[line width=.9pt,head=.53](69.5,153.5)--(17.5,206);
+  \node at (104,10){$z$};
+  \node at (237,147){$y$};
+  \node at (26,208.5){$x$};
+  \node at (68,99.5){$dy$};
+  \node at (134.5,157){$dz$};
+  \node at (163.5,178){$dx$};
+\end{tikzpicture}

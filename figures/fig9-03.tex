@@ -1,0 +1,13 @@
+% Fig. 9.3 (printed p. 266). Three equal springs (six turns each) and two equal masses.
+\begin{tikzpicture}[scan,x=1.6pt,y=-1.6pt]
+  \def\spring#1{\draw[line width=.6pt] plot[domain=0:2160,samples=217,smooth,variable=\t]
+    ({#1+.0146605*\t+2.2*sin(\t)},{36.7-3.2*cos(\t)});}
+  \spring{0}\spring{56.667}\spring{113.333}
+  \draw[heavy] (0,7)--(0,42.5)--(145,42.5)--(145,7);
+  \foreach \a/\n in {31.667/1,88.333/2}{
+    \draw[heavy] (\a,42.5) rectangle +(25,-13);
+    \node at ({\a+12.5},36) {$m$};
+    \draw[line width=1pt,-{Straight Barb[length=1.4mm,width=2.2mm]}]
+      ({\a+12.5},42.5)--++(0,12.5)--++(12.5,0) node[right=1pt]{$x_{\n}$};}
+  \foreach \a in {15.833,72.5,129.167} \node at (\a,26.5) {$k$};
+\end{tikzpicture}

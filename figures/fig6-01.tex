@@ -1,0 +1,12 @@
+% Fig. 6.1 (printed p. 123). Circle of radius 2 with the cube roots of 8 at 0, 120 and 240 degrees.
+\begin{tikzpicture}[scan,x=1.3pt,y=1.3pt]
+  \def\R{55.3}
+  \draw[axis] (-68,0)--(67,0) (0,73)--(0,-72);
+  \draw[line width=.8pt] (0,0) circle[radius=\R];
+  \draw[heavy] (0:\R)--(0,0)--(120:\R) (0,0)--(240:\R);
+  \draw[line width=.7pt] (0,0)--(53:23) (53:36)--(53:\R);
+  \node at (53:29.5) {$2$};
+  \node[anchor=south west,inner sep=2pt] at (0:\R) {$z_1$};
+  \node[anchor=300,inner sep=2pt] at (120:\R) {$z_2$};
+  \node[anchor=60,inner sep=2.5pt] at (240:\R) {$z_3$};
+\end{tikzpicture}

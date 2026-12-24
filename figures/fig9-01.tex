@@ -1,0 +1,23 @@
+% Figure 9.1: linear dependence of three coplanar vectors. The vectors are the same on both sides:
+% |1> = (42,-18.7), |2> = (22.3,-51.7), |3> = (117,-108). On the right P = (216.15,82.2) is the
+% intersection of the line along |1> from the tail of |3> with the line along |2> through its tip.
+\begin{tikzpicture}[scan,line width=1.4pt,open/.style={-{Straight Barb[length=2.1mm,width=3.2mm]}}]
+  % the three vectors
+  \draw[open] (19,122) -- ++(22.3,-51.7);
+  \draw[open] (27.5,121) -- ++(117,-108);
+  \draw[open] (37,122.5) -- ++(42,-18.7);
+  \node at (45.5,91) {$|2\rangle$};
+  \node at (111.5,57) {$|3\rangle$};
+  \node at (69,118) {$|1\rangle$};
+  % |3> as a combination of |1> and |2>
+  \draw (129,121) -- ++($4.2*(42,-18.7)$);
+  \draw[open] (129,121) -- ++(42,-18.7);
+  \draw[open] ($(246,13)-1.86*(22.3,-51.7)$) -- (246,13);
+  \draw[open] (129,121) -- (246,13);
+  \node[dot,rectangle] at (129,121) {};
+  \node[dot,rectangle] at ($(246,13)-(22.3,-51.7)$) {};
+  \node at (190.5,51.5) {$|3\rangle$};
+  \node at (246.5,44) {$|2\rangle$};
+  \node at (162.5,115) {$|1\rangle$};
+  \node at (223.5,87.5) {$P$};
+\end{tikzpicture}%

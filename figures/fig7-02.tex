@@ -1,0 +1,26 @@
+% P is the particle at time t, Q at time t+dt; e_r and e_theta have equal length and are
+% exactly along OP and at right angles to it. The arcs are centred on the origin.
+\begin{tikzpicture}[scan,x=1.7pt,y=-1.7pt,shift={(31,145)}]
+  \coordinate (P) at (67,-57.5);   % r = 88.3, theta = 40.64 degrees
+  \coordinate (Q) at (77.4,-87.2); % 48.41 degrees
+  \draw[axis](-16,0)--(120,0) node[right,inner sep=4pt]{$x$};
+  \draw[axis](0,33)--(0,-105) node[above,inner sep=4pt]{$y$};
+  \draw[axis](0,0)--(P) (0,0)--(Q);
+  \draw[line width=3pt,line cap=butt](63.3,-47)--(Q)
+    .. controls ($(P)!1.35!(Q)$) and (82,-103) .. (80.6,-116)
+    .. controls (80,-122) and (78.5,-127) .. (75.7,-139.5);
+  \draw[line width=1.1pt](68.2,-69.2)--(72.2,-72.35)--(74.5,-67); % arrowhead on dr
+  \draw[line width=1.1pt](76.5,-117.4)--(79.3,-124.2)--(84.6,-121.6);
+  \draw[line width=1.1pt,-{Straight Barb[length=1.6mm,width=2.4mm]}](P)--++(-40.64:22);
+  \draw[line width=1.1pt,-{Straight Barb[length=1.6mm,width=2.4mm]}](P)--++(-130.64:22);
+  \draw[line width=.8pt](0:30) arc[start angle=0,end angle=-40.64,radius=30];
+  \draw[line width=.8pt](-40.64:47.3) arc[start angle=-40.64,end angle=-48.41,radius=47.3];
+  \node at (35,-10.5){$\theta$};
+  \node at (45.5,-32){$r$};
+  \node at (45.2,-44.8){\footnotesize$d\theta$};
+  \node at (59.4,-58.6){\footnotesize$rd\theta$};
+  \node at (62.5,-78.5){$dr$};
+  \node at (81.5,-76.5){$d\vect{r}$};
+  \node at (46.5,-76.5){$\vect{e}_\theta$};
+  \node at (83.5,-62.5){$\vect{e}_r$};
+\end{tikzpicture}%

@@ -1,0 +1,29 @@
+% Fig. 7.11 (printed p. 197). All points are computed from the centre O: circle of radius 55.3,
+% sector at the polar angles 23.9 and 46.6 degrees, pulled out to the radius 80.5.
+\begin{tikzpicture}[scan,x=1.45pt,y=-1.45pt,
+    barb/.style={line width=1pt,-{Straight Barb[length=2.1mm,width=3mm]}}]
+  \def\ox{75.5}\def\oy{78.6}\def\ra{55.3}\def\rb{80.5}\def\pa{23.9}\def\pb{46.6}
+  \newcommand{\pol}[2]{({\ox+(#1)*cos(#2)},{\oy-(#1)*sin(#2)})}
+  \draw[curve] (\ox,\oy) ellipse[x radius=\ra,y radius=\ra];
+  % radial lines: heavy inside the circle, lighter outside it
+  \draw[heavy,line width=1.7pt] \pol{5}{\pa}--\pol{\ra}{\pa} \pol{5}{\pb}--\pol{\ra}{\pb};
+  \draw[curve] \pol{\ra}{\pa}--\pol{\rb}{\pa}
+    plot[domain=\pa:\pb,samples=25,variable=\t] ({\ox+\rb*cos(\t)},{\oy-\rb*sin(\t)})
+    --\pol{\ra}{\pb};
+  % directions along the contour
+  \draw[barb] \pol{64}{\pa}--\pol{69}{\pa};
+  \draw[barb] \pol{70}{\pb}--\pol{65}{\pb};
+  \draw[barb] \pol{\rb}{34.5}--\pol{\rb}{37.5};
+  \draw[barb] \pol{\ra}{13}--\pol{\ra}{17};
+  % tangent unit vector at the top of the circle
+  \draw[barb,line width=1.7pt] (\ox,{\oy-\ra})--({\ox-32},{\oy-\ra});
+  \node[anchor=south] at (56,{\oy-\ra-2}) {$\vect{e}_\phi$};
+  % the wire
+  \draw[curve,fill=white] (\ox,\oy) ellipse[x radius=5,y radius=5];
+  \draw[line width=.8pt] ({\ox-2},\oy)--({\ox+2},\oy) (\ox,{\oy-2})--(\ox,{\oy+2});
+  \node[anchor=east] at ({\ox-5.6},\oy) {$I$};
+  \node at \pol{34}{35.2} {$d\phi$};
+  \node[anchor=south,xshift=-1pt,yshift=2pt] at \pol{\ra}{\pb} {$\rho$};
+  \node[anchor=west,xshift=1pt,yshift=-3pt] at \pol{\rb}{\pa} {$\rho'$};
+  \node at (121,83) {$\vect{B}$};
+\end{tikzpicture}

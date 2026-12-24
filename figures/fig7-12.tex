@@ -1,0 +1,26 @@
+% Fig. 7.12 (printed p. 198). The loop C (ellipse 6 x 9.3) touches the surface S' (ellipse
+% 30.6 x 22.1) from inside at its leftmost point; both lie on the axis of the wire, y = 53.
+\begin{tikzpicture}[scan,x=1.5pt,y=-1.5pt,
+    head/.style={-{Latex[length=2.6mm,width=1.9mm]}}]
+  \def\yo{53}\def\xl{48.2}
+  \coordinate (S) at ({\xl+30.6},\yo);
+  \coordinate (C) at ({\xl+6},\yo);
+  % where the left plate (x = 74.5) enters and leaves S'
+  \pgfmathsetmacro{\h}{22.1*sqrt(1-((74.5-\xl-30.6)/30.6)^2)}
+  \draw[curve] (S) ellipse[x radius=30.6,y radius=22.1];
+  \draw[curve] (C) ellipse[x radius=6,y radius=9.3];
+  \draw[curve,head] plot[domain=20:-9,samples=9,variable=\t] ({\xl+6+6*cos(\t)},{\yo-9.3*sin(\t)});
+  % capacitor plates
+  \draw[curve] (74.5,12)--(74.5,{\yo-\h}) (74.5,{\yo+\h})--(74.5,88);
+  \draw[curve,line cap=butt,dash pattern=on 6.8pt off 2.6pt] (74.5,{\yo-\h})--(74.5,{\yo+\h});
+  \draw[curve] (132.4,12)--(132.4,88);
+  % the wire
+  \draw[curve] (14,\yo)--(C);
+  \draw[curve,head] (14,\yo)--(26,\yo);
+  \draw[curve,line cap=butt] (63,\yo)--(67,\yo) (69,\yo)--(73,\yo);
+  \draw[curve,head] (132.4,\yo)--(179,\yo);
+  \node at (37.5,46.5) {$I$};
+  \node at (66.2,46.3) {$C$};
+  \node[font=\scriptsize] at (54,{\yo+4.4}) {$S$};
+  \node at (107.5,74) {$S'$};
+\end{tikzpicture}

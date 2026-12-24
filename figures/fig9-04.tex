@@ -1,0 +1,52 @@
+% Fig. 9.4 (printed p. 276). f(x,y) = xy(4+x)-(2x+y)^2 = x^2(y-4)-y^2.
+% Level curves f = -s^2 for s^2 = 6, 14, 22, 30, 38 (levels found from the scan):
+%   y < 4:  y = s sin t,  x = s cos t/sqrt(4-y);     y > 4:  x = sqrt((y^2-s^2)/(y-4)).
+% They meet x = 4 or x = -4 at y = 8-s.
+\begin{tikzpicture}[x=33.2pt,y=29.5pt,font=\small]
+  \tikzset{level/.style={line width=.5pt},
+    upper/.style={variable=\t,samples=70,smooth,domain=#1},
+    side/.style={variable=\t,samples=30,smooth,domain=#1}}
+  \begin{scope}
+    \clip (-4,-3) rectangle (4,6);
+    \fill[black!23] (-4,-3) rectangle (4,6);
+    % higher than -14, then higher than -6: the hill at the origin and the upper corners
+    \foreach \ss/\g in {14/3,6/0}{
+      \pgfmathsetmacro\s{sqrt(\ss)}
+      \filldraw[level,fill=black!\g] plot[upper=-90:270] ({\s*cos(\t)/sqrt(4-\s*sin(\t))},{\s*sin(\t)});
+      \foreach \m in {-1,1}
+        \filldraw[level,fill=black!\g] plot[side={8-\s}:6.0] ({\m*sqrt((\t*\t-\ss)/(\t-4))},\t)
+          --(\m*4.2,6.2)--(\m*4.2,{8-\s})--cycle;}
+    % lower than -22, -30, -38: the two sides and the top
+    \foreach \ss/\g in {22/31,30/42,38/58}{
+      \pgfmathsetmacro\s{sqrt(\ss)}
+      \pgfmathsetmacro\a{asin(-3/\s)}
+      \pgfmathsetmacro\b{asin((8-\s)/\s)}
+      \foreach \m in {-1,1}
+        \filldraw[level,fill=black!\g] plot[side=\a:\b]
+          ({\m*\s*cos(\t)/sqrt(4-\s*sin(\t))},{\s*sin(\t)})--(\m*4.2,{8-\s})--(\m*4.2,-3.2)--({\m*\s*cos(\a)/sqrt(7)},-3.2)--cycle;
+      \ifnum\ss<36
+        \filldraw[level,fill=black!\g] plot[upper=-1:1]
+          ({\t*sqrt((6-\s)*(2*\s+(6-\s)*\t*\t)/(\s-4+(6-\s)*\t*\t))},{\s+(6-\s)*\t*\t})--cycle;
+      \fi}
+  \end{scope}
+  % saddle points (+-sqrt 8, 4) with the eigendirections (-+0.8386,1) (down) and (+-1.1923,1) (up)
+  \foreach \m in {-1,1}{
+    \begin{scope}[shift={(\m*2.82843,4)}]
+      \draw[curve] (-\m*.6709,.8)--(\m*.6709,-.8);
+      \draw[curve] (\m*.3696,.31)--(-\m*.3696,-.31);
+      \fill (0,0) +(-3.6pt,-3.6pt) rectangle +(3.6pt,3.6pt);
+    \end{scope}}
+  % axes frame with ticks (0.4 apart, longer at the labelled values) and the outer frame
+  \draw[thinline] (-4.17,-3.18) rectangle (4.17,6.17);
+  \foreach \i in {0,...,20}{
+    \draw[thinline] ({-4+.4*\i},-3.18)--+(0,1.4pt) ({-4+.4*\i},6.17)--+(0,-1.4pt);}
+  \foreach \i in {-2,...,20}{
+    \draw[thinline] (-4.17,{-2+.4*\i})--+(1.4pt,0) (4.17,{-2+.4*\i})--+(-1.4pt,0);}
+  \foreach \v in {-4,-2,0,2,4}{
+    \draw[thinline] (\v,-3.18)--+(0,3pt) (\v,6.17)--+(0,-3pt);
+    \node[below=1pt] at (\v,-3.18) {$\v$};}
+  \foreach \v in {-2,0,2,4,6}{
+    \draw[thinline] (-4.17,\v)--+(3pt,0) (4.17,\v)--+(-3pt,0);
+    \node[left=1pt] at (-4.17,\v) {$\v$};}
+  \draw[heavy] (-4.88,-3.75) rectangle (4.3,6.3);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Fig. 9.2 (printed p. 256). The mirror is exactly at 45 degrees; M|V> is the exact
+% mirror image of |V>; |m=+1>, |m=-1> and -|m=-1> have the same length.
+\begin{tikzpicture}[scan,x=1.3pt,y=1.3pt]
+  \draw[axis,line width=.7pt] (-92,0)--(100,0);
+  \draw[axis,line width=.7pt] (0,-102)--(0,85);
+  \draw[line width=.7pt] (-75,-75)--(69,69) node[above=1pt,xshift=4mm]{MIRROR};
+  \draw[arrow] (0,0)--(61,27) node[right=2pt,yshift=-3pt]{$|V\rangle$};
+  \draw[arrow] (0,0)--(27,61) node[above=2pt]{$M|V\rangle$};
+  \draw[arrow,line width=1.5pt,-{Latex[length=2.9mm,width=2mm]}] (0,0)--(44,44)
+    node[right=5pt,yshift=-5pt]{$|m=+1\rangle$};
+  \draw[arrow] (0,0)--(44,-44) node[right=3pt,yshift=-3pt]{$|m=-1\rangle$};
+  \draw[arrow] (0,0)--(-44,44);
+\end{tikzpicture}
