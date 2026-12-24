@@ -22,7 +22,7 @@
 \usepackage{caption}
 \usepackage{array}
 \usepackage{enumitem}
-\usepackage{needspace}
+\usepackage{needspace,multicol}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
@@ -132,6 +132,12 @@
   {\par\addvspace{2ex plus .5ex}\Needspace{3\baselineskip}%
    \noindent\textbf{Definition #1.}\enspace\itshape\ignorespaces}
   {\par\addvspace{2ex plus .5ex}}
+\newenvironment{theorem}[1]
+  {\par\addvspace{2ex plus .5ex}\Needspace{3\baselineskip}\phantomsection\label{thm:#1}%
+   \noindent\textbf{Theorem #1.}\enspace\itshape\ignorespaces}
+  {\par\addvspace{2ex plus .5ex}}
+\newcommand{\proofhead}{\par\textbf{Proof:}\enspace\ignorespaces} % indented, as in the book
+\newcommand{\proofend}{\ensuremath{\blacksquare}}
 % Passages the book sets in fine print (they may be skipped on a first reading).
 \newenvironment{fineprint}{\par\addvspace{2.4ex plus .6ex}\small\sffamily}{\par\addvspace{2.4ex plus .6ex}}
 \newcommand{\finehead}[1]{\par\Needspace{3\baselineskip}\noindent\hspace*{1.5em}\textbf{#1}\par\nobreak\noindent\ignorespaces}
@@ -145,6 +151,13 @@
 \newcommand{\od}[2]{\frac{d #1}{d #2}}
 \newcommand{\odd}[2]{\frac{d^2 #1}{d #2^2}}
 \newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\bvec}[1]{\bm{#1}}           % bold Greek
+\newcommand{\del}{\bm{\nabla}}           % the book prints the nabla in bold
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\me}[3]{\langle #1|#2|#3\rangle}
+\DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\Real}{Re}
 \DeclareMathOperator{\Imag}{Im}
 
@@ -158,6 +171,22 @@
   \endgroup}
 % Anchors at the folios of the printed edition (for the index).
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+
+% ---------- Answers and index ----------
+% \backchapter{Answers}: unnumbered chapter, listed in the contents.
+\newcommand{\backchapter}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\answerchapter}[1]{\par\Needspace{5\baselineskip}\addvspace{4ex plus 1ex}\noindent{\large\bfseries Chapter #1}\par\nobreak\vspace{1.6ex}}
+% \answer{1.6.1} text: the number links back to the problem.
+\newcommand{\answer}[1]{\par\addvspace{.7ex}\noindent\probr{#1}.\enspace\ignorespaces}
+% \entry{level}{text}; \pg{118}: a page number of the printed edition, linked to where that page begins here.
+\newcommand{\pg}[1]{\hyperlink{original.#1}{#1}}
+\newcommand{\entry}[2]{\par\hangindent\dimexpr 1.5em*#1+3em\relax\noindent\hspace*{\dimexpr 1.5em*#1\relax}\ignorespaces#2}
+\newenvironment{bookindex}{\backchapter{Index}%
+  {\small\noindent\emph{Transcription note.} The numbers are the pages of the printed edition; in the PDF
+   each is linked to the place where that page begins.\par}\vspace{1ex}%
+  \setlength{\columnsep}{2.4em}\begin{multicols}{2}\small\raggedright\microtypesetup{protrusion=false}}
+  {\end{multicols}}
+\renewcommand{\indexspace}{\par\vspace{1.4ex plus .4ex}}
 
 \hypersetup{pdftitle={Basic Training in Mathematics: A Fitness Program for Science Students},pdfauthor={R. Shankar}}
 
@@ -223,6 +252,7 @@
 
 % ================= Back matter =================
 % \backmatter
+% \pagestyle{front}
 % \input{answers}
 % \input{index}
 
