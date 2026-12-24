@@ -1,0 +1,13 @@
+% Fig. 6.5 (printed p. 140). Circle |z'-a| = r.
+\begin{tikzpicture}[scan,x=1.9pt,y=-1.9pt]
+  \coordinate (a) at (53,47.3);
+  \draw[curve] (11.5,47.3)--(94,47.3) (53,6)--(53,89);
+  \draw[heavy] (a) circle[radius=34];
+  \draw[heavy] (a) -- ++(-116.7:34) coordinate (zp);
+  \draw[heavy] (a) -- (36,37.2) coordinate (z) node[dot,minimum size=1.3mm]{};
+  \node[anchor=south east,inner sep=2pt] at (zp) {$z'$};
+  \node[anchor=south,inner sep=5pt] at (z) {$z$};
+  \node[anchor=west,inner sep=5.5pt] at ($(a)!.62!(zp)$) {$r$};
+  \node[anchor=north west,inner sep=3pt] at (a) {$a$};
+  \draw[heavy] (a) ++(-44:34) coordinate (T) +(1:4) -- (T) -- +(91:4);
+\end{tikzpicture}

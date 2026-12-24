@@ -14,7 +14,7 @@
       \pgfmathsetmacro\s{sqrt(\ss)}
       \filldraw[level,fill=black!\g] plot[upper=-90:270] ({\s*cos(\t)/sqrt(4-\s*sin(\t))},{\s*sin(\t)});
       \foreach \m in {-1,1}
-        \filldraw[level,fill=black!\g] plot[side={8-\s}:6.0] ({\m*sqrt((\t*\t-\ss)/(\t-4))},\t)
+        \filldraw[level,fill=black!\g] plot[side={8-\s}:6.1] ({\m*sqrt((\t*\t-\ss)/(\t-4))},\t)
           --(\m*4.2,6.2)--(\m*4.2,{8-\s})--cycle;}
     % lower than -22, -30, -38: the two sides and the top
     \foreach \ss/\g in {22/31,30/42,38/58}{
@@ -25,7 +25,7 @@
         \filldraw[level,fill=black!\g] plot[side=\a:\b]
           ({\m*\s*cos(\t)/sqrt(4-\s*sin(\t))},{\s*sin(\t)})--(\m*4.2,{8-\s})--(\m*4.2,-3.2)--({\m*\s*cos(\a)/sqrt(7)},-3.2)--cycle;
       \ifnum\ss<36
-        \filldraw[level,fill=black!\g] plot[upper=-1:1]
+        \filldraw[level,fill=black!\g] plot[upper=-1.06:1.06]
           ({\t*sqrt((6-\s)*(2*\s+(6-\s)*\t*\t)/(\s-4+(6-\s)*\t*\t))},{\s+(6-\s)*\t*\t})--cycle;
       \fi}
   \end{scope}

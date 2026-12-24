@@ -1,5 +1,5 @@
 \begin{tikzpicture}[scan,x=1.3pt,y=-1.3pt,
-    head/.style={decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.6mm,width=1.8mm]}}},postaction={decorate}}]
+    head/.style={decoration={markings,mark=at position #1 with {\arrow{Latex[length=3.2mm,width=2.2mm]}}},postaction={decorate}}]
   \coordinate(A) at (22,96.5);   \coordinate(B) at (127,121.5);  % front face, top
   \coordinate(D) at (22,185);    \coordinate(C) at (127,209.5);  % front face, bottom
   \coordinate(E) at (84.5,49);   \coordinate(F) at (179,69);     % back, top
@@ -14,7 +14,7 @@
     \draw(127,131.5)--(G);
   \end{scope}
   \draw[line width=.9pt](E)--(F)--(G)--(C)--(D)--(A)--(E) (B)--(F);
-  \filldraw[fill=gray!55,line width=.9pt](A)--(B)--(C)--(D)--cycle;
+  \filldraw[fill=black!38,line width=.9pt](A)--(B)--(C)--(D)--cycle;
   \draw[line width=.9pt,head=.505](100.5,80)--(100.5,18);
   \draw[line width=.9pt,head=.485](150,127)--(242,137);
   \draw[line width=.9pt,head=.53](69.5,153.5)--(17.5,206);

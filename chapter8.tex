@@ -1,0 +1,894 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 8 (printed pp. 205-228, scanned PDF pp. 214-237)
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 8 (printed pp. 205-228, scanned PDF pp. 214-237)
+% Source PDF 214
+\chapter{Matrices and Determinants}\label{ch:8}
+\origpage{205}%
+\section{Introduction}\label{sec:8.1}
+Consider a family with parents named $P_1$ and $P_2$ who have very imaginatively named their two children $C_1$ and $C_2$. Let us say each month the children get an allowance, also denoted by the symbols $C_1$ and $C_2$ which are related to the parents' income (likewise denoted by $P_1$ and $P_2$) as follows:
+\begin{align}
+C_1 &= \frac{1}{10}P_1+\frac{1}{6}P_2 \eqn{8.1.1}\\
+C_2 &= \frac{1}{9}P_1+\frac{1}{8}P_2. \eqn{8.1.2}
+\end{align}
+In other words the father gives $\frac{1}{10}$ of his income to the son and the mother gives $\frac{1}{6}$ of hers to the son. The daughter similarly receives $\frac{1}{9}$ and $\frac{1}{8}$ respectively from her father and mother.
+
+Let us assume that no matter what the incomes of the parents, they will always contribute these \emph{fractions.} In that case we would like to store the unchanging fractions $\frac{1}{10}$, $\frac{1}{6}$, $\frac{1}{9}$, $\frac{1}{8}$ in some form. It is logical to store them in an array or \emph{matrix}
+\begin{equation}
+M=\begin{bmatrix}\frac{1}{10} & \frac{1}{6}\\[.6ex] \frac{1}{9} & \frac{1}{8}\end{bmatrix}. \eqn{8.1.3}
+\end{equation}
+The logic is as follows. The contributions naturally fall into two sets: what the son gets and what the daughter gets. This makes the two rows. In each row, there are again two sets: what the father gives and what the mother gives. These make the two columns. In the general case we can write the parental contributions as
+\begin{equation}
+M=\begin{bmatrix}M_{11} & M_{12}\\ M_{21} & M_{22}\end{bmatrix} \eqn{8.1.4}
+\end{equation}
+
+The \emph{matrix element} $M_{ij}$ resides in row $i$ and column $j$ and stands for the contribution to child $i$ from parent $j$. We can then write in the general case
+\begin{align}
+C_1 &= M_{11}P_1+M_{12}P_2 \eqn{8.1.5}\\
+C_2 &= M_{21}P_1+M_{22}P_2. \eqn{8.1.6}
+\end{align}
+
+% Source PDF 215
+\origpage{206}%
+Let us generalize this notion of a matrix to an array with $m$ rows and $n$ columns. A matrix with $m$ rows and $n$ columns will be referred to as an $m$ \emph{by} $n$ or $m\times n$ \emph{matrix.} Let us introduce two \emph{2 by 1} matrices:
+\begin{equation}
+C=\begin{bmatrix}C_1\\ C_2\end{bmatrix} \eqn{8.1.7}
+\end{equation}
+and
+\begin{equation}
+P=\begin{bmatrix}P_1\\ P_2\end{bmatrix} \eqn{8.1.8}
+\end{equation}
+A matrix with $m=n$ is called a \emph{square matrix}, a matrix with $n=1$ is a called a \emph{column vector}, and a matrix with $m=1$ is called a \emph{row vector.} \emph{We will be dealing only with these three types of matrices. In addition, with a few exceptions, the name matrix will be used to mean a square matrix, while column and row vectors will be referred to as such.}
+
+We next introduce the notion of adding and multiplying matrices. In the world of pure mathematics one can make up rules as one wants, as long as they are consistent. However some definitions prove to be more useful than others, as is true of the ones that follow.
+
+\begin{definition}{8.1}
+If $M$ and $N$ are two matrices of the same dimensions (same number of rows and columns) their sum $T=M+N$ has entries $T_{ij}=M_{ij}+N_{ij}$.
+\end{definition}
+\begin{definition}{8.2}
+If $a$ is a number, $aM$ is defined as a matrix with entries $(aM)_{ij}=aM_{ij}$.
+\end{definition}
+\begin{definition}{8.3}
+If $M$ is an $m$ by $n$ matrix and $N$ is an $n$ by $r$ matrix, their product $MN$ is an $m$ by $r$ matrix with entries
+\begin{equation}
+(MN)_{ij}=\sum_{r=1}^{n}M_{ir}N_{rj} \eqn{8.1.9}
+\end{equation}
+\end{definition}
+
+Whereas the sum is easy to remember, the product takes some practice.
+
+\emph{To get the $ij$ matrix element of the product you must take the entries of the $i$-th row of the first matrix, interpret them as components of a vector, and take the dot product with the $j$-th column of the second matrix, similarly interpreted.}
+
+The product is not defined if the number of columns of the first matrix do not equal the number of rows of the second. Likewise the sum is defined only for matrices of the same dimension. Here are a few examples.
+\begin{gather}
+\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\begin{bmatrix}4 & 2\\ 1 & 3\end{bmatrix}=\begin{bmatrix}6 & 8\\ 16 & 18\end{bmatrix} \eqn{8.1.10}\\[1ex]
+% Source PDF 216
+\origpage{207}%
+\begin{bmatrix}11 & 13 & 15\\ 17 & 19 & 21\\ 23 & 25 & 27\end{bmatrix}=\begin{bmatrix}1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 9\end{bmatrix}+\begin{bmatrix}10 & 11 & 12\\ 13 & 14 & 15\\ 16 & 17 & 18\end{bmatrix} \eqn{8.1.11}\\[1ex]
+\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\begin{bmatrix}4\\ 1\end{bmatrix}=\begin{bmatrix}6\\ 16\end{bmatrix}. \eqn{8.1.12}
+\end{gather}
+where, for example, the number 6 which is in the (1,1) place of the 2 by 2 matrix in Eqn.~\er{8.1.10} is obtained as follows: $6=1\cdot4+2\cdot1$. Likewise the 16 in the (2, 1) place is obtained as $16=3\cdot4+4\cdot1$. You should check the other entries similarly.
+
+We are now ready to write Eqn.~\er{8.1.6} as a matrix equation:
+\begin{equation}
+\begin{bmatrix}C_1\\ C_2\end{bmatrix}=\begin{bmatrix}M_{11} & M_{12}\\ M_{21} & M_{22}\end{bmatrix}\begin{bmatrix}P_1\\ P_2\end{bmatrix} \eqn{8.1.13}
+\end{equation}
+or more compactly as
+\begin{equation}
+C=MP \eqn{8.1.14}
+\end{equation}
+where $C$, $M$, and $P$ are matrices whose entries were defined above.
+
+When you first run into the rule for matrix multiplication you might ask how natural it is, or how anyone would arrive at it. Would it not be more natural to define the $ij$ element of the product as the product of the $ij$ elements of the two factors? Such a definition, while allowed, does not have the same range of applicability as the one quoted above. For example our ability to write the income relations compactly as $C=MP$ (Eqn.~\er{8.1.14}) is predicated on using the present multiplication rule. For another illustration of its virtue, consider the situation where the parents in our example themselves get \emph{all their} income from the grandparents according to
+\begin{equation}
+P=NG \eqn{8.1.15}
+\end{equation}
+where $G$ is the (column vector representing the) grandparents' income and $N$ is their matrix of contributions. From their income so obtained the parents give to their children as per the rule $C=MP$. How do we relate $C$ to $G$ directly? Very simple:
+\begin{align}
+C &= MP \eqn{8.1.16}\\
+ &= MNG. \eqn{8.1.17}
+\end{align}
+where the product $MN$ is evaluated by the rule stated. If we go back to the explicit form such as Eqn.~\er{8.1.6} and express $P_1$, $P_2$ in terms of $G_1$, $G_2$ and compared the relation to $C_1$ and $C_2$ we will find the result agrees with the above. For example
+\begin{align}
+C_1 &= M_{11}P_1+M_{12}P_2 \eqn{8.1.18}\\
+% Source PDF 217
+\origpage{208}%
+ &= M_{11}[N_{11}G_1+N_{12}G_2]+M_{12}[N_{21}G_1+N_{22}G_2] \eqn{8.1.19}\\
+ &= [M_{11}N_{11}+M_{12}N_{21}]G_1+[M_{11}N_{12}+M_{12}N_{22}]G_2 \eqn{8.1.20}\\
+ &= (MN)_{11}G_1+(MN)_{12}G_2, \eqn{8.1.21}
+\end{align}
+
+If we think of the parents' income as the input and the children's income as the output, the matrix $M$ relates the two. As the input changes, that is, as the parents' income changes the output changes, but the matrix relating the two stays the same. We also see that the input to this problem, $P$, can itself be the output of another, i.e., $P=NG$. In this case matrix multiplication provides the matrix for the direct conversion for the two-stage problem, in our example from the grandparents to the children.
+
+Now for yet another example. Consider a point in a plane with coordinates $(x_1,x_2)$ with respect to the usual cartesian axes. Suppose we use a different set of axes, related to the first by a counter-clockwise rotation $\theta$. It is easy to show from elementary trigonometry that the same point will have coordinates $(x_1',x_2')$ given by
+\begin{align}
+x_1' &= x_1\cos\theta+x_2\sin\theta \eqn{8.1.22}\\
+x_2' &= -x_1\sin\theta+x_2\cos\theta \eqn{8.1.23}
+\end{align}
+which we may write compactly as
+\begin{equation}
+X'=R_\theta X \eqn{8.1.24}
+\end{equation}
+in obvious notation, where the \emph{rotation matrix} $R_\theta$ is
+\begin{equation}
+R_\theta=\begin{bmatrix}\cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{bmatrix}. \eqn{8.1.25}
+\end{equation}
+Once again we may think of $X$ and $X'$ as input and output, related by $R_\theta$. The point of the matrix notation is this: under one and the same physical process, namely the rotation of axes, each point in the plane gets new coordinates. The matrix $R_\theta$ does not care which point you are interested in, it characterizes the rotation once and for all. Likewise the income the children get varies with the parents' income, but the matrix $M$ characterizes, once and for all, the invariant aspect of their contributions.
+
+Instead of saying that the axes were rotated, we could say the vector with components $(x_1,x_2)$ was rotated \emph{clockwise} by $\theta$ into the vector with components $(x_1',x_2')$. This is called the \emph{active transformation} as compared to the above, which is called the \emph{passive transformation.} In the active case, the axes are fixed and the vectors are rotated, while in the passive case the vectors are fixed and the axes are rotated in the opposite sense.
+
+In either case, consider a sequence of transformation by angles $\theta$ followed by $\theta'$ generated by matrices $R_\theta$ and $R_{\theta'}$. If $X''$ is the final result, it is related to $X$
+% Source PDF 218
+\origpage{209}%
+by the matrix $R=R_{\theta'}R_\theta$. Now you know that the result should be a rotation by $\theta+\theta'$. You should verify that $R_{\theta'}R_\theta$ indeed equals $R_{\theta+\theta'}$.
+
+\begin{problem}{8.1.1}
+Verify that $R_{\theta+\theta'}=R_{\theta'}R_\theta$.
+\end{problem}
+\noindent Let us embed these two examples (income and rotations) in a more general framework. They are both \emph{linear transformations}: i.e., they involve linear relations between one set of variables and another. For example the new coordinates are given as linear combinations of the old ones; there are no higher or lower powers in sight. Now if a set of variables $Z$ is expressed linearly in terms of a set $Y$ and the latter itself is now written linearly in terms of a set $X$, it follows that if we take the first linear relation and replace every $Y$ there by a linear combination of $X$'s, the result will be a linear relation between $Z$ and $X$. \emph{Thus a sequence of two linear transformations is itself a linear transformation.} Now we can assemble the parameters of each linear transformations in the form of a matrix. \emph{The matrix multiplication rule we use has the property that the matrix corresponding to a sequence of transformations is given by the product of the matrices corresponding to the individual transformations.}
+\begin{problem}{8.1.2}
+Recall from Problem(\probr{1.6.4}.) in Chapter~\chr{1} that the relativistic transformation of coordinates when we go from one frame of reference to another is
+\begin{align}
+x' &= x\cosh\theta-t\sinh\theta \eqn{8.1.26}\\
+t' &= -x\sinh\theta+t\cosh\theta, \eqn{8.1.27}
+\end{align}
+where $\theta$ is the rapidity difference between the two frames. Write this in matrix form. Say we go to a third frame with coordinate $x'',t''$, moving with rapidity $\theta'$ with respect to the one with primed coordinates. Show that the matrix relating the doubly primed coordinates to the unprimed ones corresponds to rapidity $\theta+\theta'$.
+\end{problem}
+
+We now learn some definitions in matrix theory. The \emph{zero matrix} is like the number 0: adding it to any matrix makes no difference. We denote it by the symbol 0 and it clearly has all its entries equal to 0:
+\begin{equation}
+0=\begin{bmatrix}0 & 0 & \cdots & 0\\ 0 & 0 & \cdots & 0\\ \vdots & \vdots & \vdots & \vdots\\ 0 & 0 & \cdots & 0\\ 0 & 0 & \cdots & 0\end{bmatrix} \eqn{8.1.28}
+\end{equation}
+
+The \emph{unit matrix} $I$ is like the number 1: multiplying by $I$ makes no difference:
+\begin{equation}
+IM=M\text{ for all }M. \eqn{8.1.29}
+\end{equation}
+% Source PDF 219
+\origpage{210}%
+Its \emph{diagonal} elements $(I_{ii})$ are unity and the rest zero:
+\begin{equation}
+I=\begin{bmatrix}1 & 0 & \cdots & 0\\ 0 & 1 & \cdots & 0\\ \vdots & \vdots & \vdots & \vdots\\ 0 & 0 & \cdots & 0\\ 0 & 0 & \cdots & 1\end{bmatrix}. \eqn{8.1.30}
+\end{equation}
+\begin{problem}{8.1.3}
+Verify that $I$ has the advertised property by using Eqn.~\er{8.1.9}.
+\end{problem}
+
+How about multiplication by the matrix
+\begin{equation}
+aI\equiv\begin{bmatrix}a & 0 & \cdots & 0\\ 0 & a & \cdots & 0\\ \vdots & \vdots & \vdots & \vdots\\ 0 & 0 & \cdots & 0\\ 0 & 0 & \cdots & a\end{bmatrix}? \eqn{8.1.31}
+\end{equation}
+You may show that this matrix rescales every entry of the matrix it multiplies by $a$. We will therefore write $aIM$ as simply $aM$, since this is how we defined multiplication of a matrix by a number.
+
+Matrix multiplication has a feature that is not shared by ordinary multiplication of numbers: \emph{it is generally noncommutative.} This means that in general
+\begin{equation}
+MN\neq NM. \eqn{8.1.32}
+\end{equation}
+Take for example the matrix
+\begin{equation}
+P_1=\begin{bmatrix}1 & 0\\ 0 & 0\end{bmatrix} \eqn{8.1.33}
+\end{equation}
+which leaves alone the $x_1$- component of the column vector it multiplies and kills the other component $x_2$ (check this) and the matrix $R_\theta$ which rotates the vector by an angle $\theta$. (Since $P_1$ projects out the part of the vector in the 1-direction, it is called the \emph{projection operator} along direction 1.) First convince yourself (without actual computation) that the product of these matrices depends on the order of the factors by considering the fate of a vector with $x_1=0$ and $x_2=1$ when these two matrices multiply it in the two possible orders. Now multiply the matrices in both orders and note the difference.
+
+\begin{problem}{8.1.4}
+Perform the calculation listed in the preceding discussion involving $R_\theta$ and $P_1$.
+\end{problem}
+
+% Source PDF 220
+\origpage{211}%
+Noncommutativity makes it sensible to define the \emph{commutator}
+\begin{equation}
+[M,N]\equiv MN-NM. \eqn{8.1.34}
+\end{equation}
+
+Of course it is possible that in some cases the matrices \emph{commute}, i.e., their commutator is zero, as in the case of two rotations $R_\theta$ and $R_{\theta'}$. Do you see why this is so?
+\begin{problem}{8.1.5}
+Show that the unit matrix commutes with all matrices.
+\end{problem}
+
+Products of matrices differ from products of ordinary numbers in other remarkable ways. For example
+\begin{equation}
+MN=0\quad\text{does not imply}\quad M=0\text{ or }N=0. \eqn{8.1.35}
+\end{equation}
+
+\begin{problem}{8.1.6}
+Consider as an example the matrices $P_1$ and $P_2$ which project out vectors in the $1$ and $2$ directions, respectively. Convince yourself (without calculation) that the product of these two will kill any vector. Next write out the two matrices and show that their product indeed is zero.
+\end{problem}
+\noindent Even more bizarre is the case where
+\begin{equation}
+M^2=0\quad M\neq0, \eqn{8.1.36}
+\end{equation}
+an example of which is
+\begin{equation}
+\begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}. \eqn{8.1.37}
+\end{equation}
+
+\begin{problem}{8.1.7}
+For the pairs $M$ and $N$ given below, find $M+N$, $M^2$, $MN$ and $[M,N]$.
+\[
+M=\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\quad N=\begin{bmatrix}5 & 6\\ 7 & 8\end{bmatrix}
+\]
+\end{problem}
+
+\section{Matrix Inverses}\label{sec:8.2}
+Consider a linear transformation such as
+\begin{equation}
+C=MP \eqn{8.2.1}
+\end{equation}
+relating the children's income to the parents'. Suppose we want to express the parents' income in terms of the children's. If $C$, $M$, and $P$ were just ordinary
+% Source PDF 221
+\origpage{212}%
+numbers, we could divide both sides by $M$ and write a formula for $P$ in terms of $C$. How are we to do it now? Here is a related problem where the same question comes up. Say we want to solve a pair of simultaneous equations
+\begin{align}
+4x_1-3x_2 &= 14 \eqn{8.2.2}\\
+x_1-6x_2 &= -7 \eqn{8.2.3}
+\end{align}
+We can proceed as in our childhood, eliminate say, $x_2$ in favor of $x_1$ by using the second equation, plug that into the first and find that $x_1=5$ and $x_2=2$. But here is an alternative using matrices. First we cast the two equations in matrix form as
+\begin{equation}
+MX=C \eqn{8.2.4}
+\end{equation}
+where
+\begin{gather}
+M=\begin{bmatrix}4 & -3\\ 1 & -6\end{bmatrix} \eqn{8.2.5}\\[1ex]
+X=\begin{bmatrix}x_1\\ x_2\end{bmatrix}\qquad\qquad C=\begin{bmatrix}14\\ -7\end{bmatrix} \eqn{8.2.6}
+\end{gather}
+The goal here is to find $X$ in Eqn.~\er{8.2.4}. Once again if $M$ were a number we would simply divide both sides by $M$. We have not however defined what it means to divide by a matrix. We do so now. Recall that in the case of ordinary numbers dividing by 4 is the same as multiplying by $1/4$, which is the reciprocal or inverse of 4. The inverse $1/4$ has the property that its product with 4 gives the number 1 which is the unique number with the property that multiplying by it makes no difference. We likewise define $M^{-1}$, the \emph{inverse of a matrix} $M$, as matrix with the property
+\begin{equation}
+M^{-1}M=I, \eqn{8.2.7}
+\end{equation}
+where $I$ is the unit matrix which leaves all matrices invariant upon matrix multiplication.
+
+Postponing for the moment the question of how $M^{-1}$ is to be found, let us assume we know it. Then we can solve the simultaneous equations as follows:
+\begin{align}
+MX &= C \eqn{8.2.8}\\
+M^{-1}MX=IX &= M^{-1}C \eqn{8.2.9}\\
+X &= M^{-1}C. \eqn{8.2.10}
+\end{align}
+
+Now for the question of how $M^{-1}$ is to be determined.
+
+Let us start with the $2\times2$ case and then move to bigger things later. I state that for any $2\times2$ matrix $M$
+\begin{equation}
+M^{-1}=\frac{1}{\lvert M\rvert}\begin{bmatrix}M_{22} & -M_{12}\\ -M_{21} & M_{11}\end{bmatrix} \eqn{8.2.11}
+\end{equation}
+% Source PDF 222
+\origpage{213}%
+where the \emph{determinant of the matrix} $\lvert M\rvert$ is given by
+\begin{equation}
+\lvert M\rvert=M_{11}M_{22}-M_{12}M_{21}. \eqn{8.2.12}
+\end{equation}
+
+Thus
+\begin{equation}
+\begin{bmatrix}4 & -3\\ 1 & -6\end{bmatrix}^{-1}=\frac{-1}{21}\begin{bmatrix}-6 & 3\\ -1 & 4\end{bmatrix} \eqn{8.2.13}
+\end{equation}
+and the solution to Eqns.~(\ern{8.2.2}--\ern{8.2.3}) is
+\begin{equation}
+X=\begin{bmatrix}x_1\\ x_2\end{bmatrix}=\frac{-1}{21}\begin{bmatrix}-6 & 3\\ -1 & 4\end{bmatrix}\begin{bmatrix}14\\ -7\end{bmatrix}=\begin{bmatrix}5\\ 2\end{bmatrix}. \eqn{8.2.14}
+\end{equation}
+\begin{problem}{8.2.1}
+Verify that the inverse given in Eqn.~\er{8.2.11} satisfies $M^{-1}M=I$.
+\end{problem}
+\noindent Just as the number 0 has no inverse, some matrices will have no inverses. \emph{It is clear from the formula that the inverse matrix will not exist if the determinant vanishes.} You may verify that this is the case for the projection operators.
+\begin{problem}{8.2.2}
+Find the inverse of the rotation matrix $R_\theta$. Give arguments for why this had to be the answer. Show that the determinant for the rotation matrix will never vanish by explicit computation. Argue that this had to be so since every rotation must have an inverse. What will that inverse do in general?
+\end{problem}
+\begin{theorem}{8.1}
+A matrix and its inverse will always commute.
+\end{theorem}
+\proofhead We first show that just as in the case of numbers, the inverse of the inverse is the matrix itself:
+\begin{equation}
+(M^{-1})^{-1}=M. \eqn{8.2.15}
+\end{equation}
+
+Let us say $(M^{-1})^{-1}=G$. Then by definition, Eqn.~\er{8.2.7} tells us
+\begin{equation}
+GM^{-1}=I. \eqn{8.2.16}
+\end{equation}
+Postmultiplying both sides by $M$ and using $M^{-1}M=I$, we find that indeed $G=M$. Thus
+\begin{equation}
+M^{-1}M=I=MM^{-1}.\ \proofend \eqn{8.2.17}
+\end{equation}
+\emph{Since $M^{-1}M=I$ we see that the inverse of a matrix undoes whatever the matrix does.} This is why $R_\theta^{-1}=R_{-\theta}$. The reason $P_1$ has no inverse is that it kills every vector that lies along the 2-direction and no finite operator can undo this carnage.
+
+\emph{More generally if a matrix kills any nonzero vector, it cannot have an inverse for exactly this reason.} We can see this another way. Suppose a matrix $M$ takes a vector $X$ to $X'$. Then its inverse, if it exists, will take $X'$ back to $X$ in order to satisfy $M^{-1}X'=M^{-1}MX=I\cdot X=X$. Suppose now that $M$ kills a nonzero vector $Y$. Then $M(X+Y)=MX+MY=MX=X'$. Thus both $X$ and $X+Y$ end up as $X'$. If there were an $M^{-1}$ it would not know what to do acting
+% Source PDF 223
+\origpage{214}%
+on $X'$: is it to give $X$ or $X+Y$? The answer is of course that $M^{-1}$ does not exist in this case. Projection operators have no inverses since they kill vectors in the direction perpendicular to the projection.
+
+\begin{problem}{8.2.3}
+Show by computing a matrix inverse that the solution to
+\begin{equation}
+x_1+2x_2=9\quad 3x_1+4x_2=23 \eqn{8.2.18}
+\end{equation}
+is $x_1=5$, $x_2=2$.
+\end{problem}
+\begin{problem}{8.2.4}
+Find the inverse of the Lorentz Transformation matrix from Problem~(\probr{8.1.2}.) and the rotation matrix $R_\theta$. Does the answer make sense? (You must be on top of the identities for hyperbolic and trigonometric function to do this. Remember: when in trouble go back to the definitions in terms of exponentials.)
+\end{problem}
+\begin{problem}{8.2.5}
+Stare at the equations
+\begin{gather*}
+2x+3y=5\\
+4x+6y=10
+\end{gather*}
+and argue that a unique solution cannot be found given this information. Double check by showing the appropriate determinant vanishes.
+\end{problem}
+\begin{problem}{8.2.6}
+Go back to the income problem and consider the case where each child receives from each parent the same fraction of the parental income. Thus if the mother gives $5\%$ to the son and $6\%$ to the daughter so does the father. Argue that in this case the money received by either child depends only on the \emph{total} parental income. Argue on this basis that it must not be possible to find the individual parental incomes from the children's incomes. Verify by computing the appropriate determinant.
+\end{problem}
+\begin{theorem}{8.2}
+The inverse of the product is the product of the inverses in reverse.
+\begin{equation}
+(NM)^{-1}=M^{-1}N^{-1}. \eqn{8.2.19}
+\end{equation}
+\end{theorem}
+\proofhead
+\begin{align}
+M^{-1}N^{-1}NM &= M^{-1}IM. \eqn{8.2.20}\\
+ &= I\ \proofend \eqn{8.2.21}
+\end{align}
+\begin{problem}{8.2.7}
+Verify this for a product of three operators.
+\end{problem}
+\noindent We now address the question of inverses for bigger matrices. There is a procedure for that. This however requires some knowledge of determinants of bigger matrices. To this end we digress to study this subject.
+
+% Source PDF 224
+\section{Determinants}\label{sec:8.3}
+\origpage{215}%
+Prior to introducing determinants of larger matrices let us summarize some properties of the $2\times2$ determinant:
+\begin{align}
+\lvert MN\rvert &= \lvert M\rvert\lvert N\rvert \eqn{8.3.1}\\
+\lvert M^T\rvert &= \lvert M\rvert \eqn{8.3.2}\\
+\lvert M_{ex}\rvert &= -\lvert M\rvert \eqn{8.3.3}\\
+\lvert M_a\rvert &= a\lvert M\rvert \eqn{8.3.4}
+\end{align}
+where $M_{ex}$ is related to $M$ by exchanging any two rows or any two columns, $M_a$ has one of the rows or columns rescaled by a factor $a$ and $M^T$ is the \emph{matrix transpose} defined as follows:
+
+\begin{definition}{8.4}
+The transpose of a matrix $M$, denoted by $M^T$ has elements
+\begin{equation}
+M^T_{ij}=M_{ji}, \eqn{8.3.5}
+\end{equation}
+i.e., the transpose matrix $M^T$ is obtained by exchanging the rows and column of $M$.
+\end{definition}
+
+The last two equations (\ern{8.3.3}--\ern{8.3.4}) imply that \emph{if two rows or columns of a matrix are proportional the determinant vanishes.} The first implies
+\begin{equation}
+\lvert M^{-1}\rvert=\frac{1}{\lvert M\rvert}. \eqn{8.3.6}
+\end{equation}
+\begin{problem}{8.3.1}
+Verify all the above mentioned properties of determinants by explicit computation on $2\times2$ matrices $M$ and $N$.
+\end{problem}
+\begin{problem}{8.3.2}
+We saw that $\lvert M\rvert=0$ if one row is $a$ times another. What does this mean in the study of simultaneous equations?
+\end{problem}
+
+We now seek a generalization of the determinant to bigger matrices which has all the above features.
+
+We will start with the $3\times3$ case which will have the greatest use for you. At the end the general case will be discussed and it will have no qualitative differences from this one.
+
+Let
+\begin{equation}
+M=\begin{bmatrix}M_{11} & M_{12} & M_{13}\\ M_{21} & M_{22} & M_{23}\\ M_{31} & M_{32} & M_{33}.\end{bmatrix} \eqn{8.3.7}
+\end{equation}
+% Source PDF 225
+\begin{definition}{8.5}
+\origpage{216}%
+The \emph{\textbf{cofactor matrix}} $M_C$ has elements
+\begin{equation}
+(M_C)_{ij}=(-1)^{i+j}\text{determinant of matrix with row $i$ and column $j$ deleted} \eqn{8.3.8}
+\end{equation}
+\end{definition}
+\noindent Notice that the cofactor for the $3\times3$ case involves only $2\times2$ determinants which we know how to evaluate.
+\begin{definition}{8.6}
+The determinant of a $3\times3$ matrix $M$ is
+\begin{equation}
+\lvert M\rvert=M_{11}(M_C)_{11}+M_{12}(M_C)_{12}+M_{13}(M_C)_{13}. \eqn{8.3.9}
+\end{equation}
+\end{definition}
+\noindent We will state without proof that this definition preserves the properties of the $2\times2$ determinant that were highlighted. There is one other feature we cannot see in the $2\times2$ case: \emph{The $3\times3$ determinant is unchanged by a cyclic permutation of its rows or its columns.} Thus if row 1 goes into row 2 and 2 goes to 3 and 3 goes to 1, nothing happens. Thus is because such a cyclic permutation can be effected by an even number of row exchanges and this brings about an even number of sign changes.
+
+Consider as an example of the determinant formula above the case of
+\begin{equation}
+A=\begin{bmatrix}a & b & c\\ d & e & f\\ g & h & i\end{bmatrix} \eqn{8.3.10}
+\end{equation}
+In this case
+\begin{align}
+\lvert A\rvert &= (-1)^{1+1}a(ei-fh)+(-1)^{1+2}b(di-fg)+(-1)^{1+3}c(dh-eg). \notag\\
+ &= a(ei-fh)-b(di-fg)+c(dh-eg). \eqn{8.3.11}
+\end{align}
+So we basically start with a plus sign for the $(1,1)$ element and alternate the sign as we go along.
+
+Now it happens that you can also focus on the second row and the write the determinant as the sum over the product of each entry in that row times the corresponding cofactor. You can also do it with the entries in a column. But we will be content with the one method described above. The theory of determinants is very beautiful and elaborate. We are only interested in them here in order to obtain inverses. Here is the answer:
+\begin{equation}
+M^{-1}=\frac{M_C^T}{\lvert M\rvert}. \eqn{8.3.12}
+\end{equation}
+
+\begin{problem}{8.3.3}
+Apply the notion of the cofactor to a $2\times2$ matrix and get back the definition given in Eqn.~\er{8.2.12}. Interpret the determinant of a $1\times1$ matrix as just the number.)
+\end{problem}
+% Source PDF 226
+\origpage{217}%
+\begin{problem}{8.3.4}
+Solve the following simultaneous equations by matrix inversion:
+\begin{align*}
+3x-y-z &= 2\\
+x-2y-3z &= 0\\
+4x+y+2z &= 4
+\end{align*}
+and
+\begin{align*}
+3x+y+2z &= 3\\
+2x-3y-z &= -2\\
+x+y+z &= 1.
+\end{align*}
+\end{problem}
+\begin{problem}{8.3.5}
+For the matrix
+\begin{equation}
+\begin{bmatrix}1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 10\end{bmatrix} \eqn{8.3.13}
+\end{equation}
+find the cofactor matrix and the inverse. Verify that your inverse does the job.
+\end{problem}
+\begin{problem}{8.3.6}
+Show that
+\begin{align*}
+\begin{bmatrix}2 & 1 & 3\\ 0 & 1 & 2\\ -1 & 1 & 1\end{bmatrix}^{-1} &= \begin{bmatrix}1 & -2 & 1\\ 2 & -5 & 4\\ -1 & 3 & -2\end{bmatrix}\\[1ex]
+\begin{bmatrix}2 & 1 & 3\\ 4 & 1 & 2\\ 0 & -1 & 2\end{bmatrix}^{-1} &= \frac{1}{12}\begin{bmatrix}-4 & 5 & 1\\ 8 & -4 & -8\\ 4 & -2 & 2\end{bmatrix}
+\end{align*}
+\end{problem}
+\begin{problem}{8.3.7}
+Show that the cross product $\vect{A}\times\vect{B}$ can be formally written as a determinant as follows:
+\begin{equation}
+\vect{A}\times\vect{B}=\begin{vmatrix}\vect{i} & \vect{j} & \vect{k}\\ A_x & A_y & A_z\\ B_x & B_y & B_z\end{vmatrix}. \eqn{8.3.14}
+\end{equation}
+I say ``formally'' since this determinant has vector entries and is itself equal to a vector and is not a number.
+
+Show likewise that
+\begin{equation}
+\del\times\vect{V}=\begin{vmatrix}\vect{i} & \vect{j} & \vect{k}\\[.3ex] \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z}\\[.3ex] V_x & V_y & V_z\end{vmatrix}. \eqn{8.3.15}
+\end{equation}
+
+% Source PDF 227
+\origpage{218}%
+Consider the case where $\vect{A}$ and $\vect{B}$ have lengths $\lvert A\rvert$ and $\lvert B\rvert$ respectively and lie in the x-y plane making angles $0<\theta_A<\theta_B<90^\circ$, with respect to the $x$-axis. Compute the cross product using the right-hand rule and express the answer in terms of lengths and angles of the vectors. Next write out the cartesian components of the vectors, evaluate the cross product using Eqn.~\er{8.3.14}, and regain the old answer.
+\end{problem}
+\begin{problem}{8.3.8}
+Show, by referring to Eqn.~\er{8.3.14} that the ``box'' or scalar triple product of three vectors can be written as a determinant:
+\begin{equation}
+\vect{A}\cdot(\vect{B}\times\vect{C})=\begin{vmatrix}A_x & A_y & A_z\\ B_x & B_y & B_z\\ C_x & C_y & C_z\end{vmatrix}. \eqn{8.3.16}
+\end{equation}
+
+By invoking the invariance of the determinant under cyclic change of rows show that the box or scalar triple product is invariant under the cyclic exchange of the three vectors. The antisymmetry of the determinant (i.e., its change of sign) under exchange of rows corresponds to the antisymmetry of the cross product of two vectors under the exchange. The vanishing of the determinant when two rows are proportional corresponds to the vanishing of the ``box'' when two of the adjacent edges become parallel.
+\end{problem}
+\begin{problem}{8.3.9}
+Consider the passage from cartesian coordinates to some general nonorthogonal coordinates $u,v,w$. What is the Jacobian? Since the coordinates are not orthogonal, the solid bounded by the surfaces $u,v,w$ and $u+du,v+dv,w+dw$ does not have perpendicular edges and we cannot write the volume element as $h_uh_vh_wdudvdw$. But we can use the fact that the box product of three vectors, not necessarily orthogonal, gives the volume of the rectangular parallelepiped defined by them. Argue that in this case the infinitesimal solid bounded by the above-mentioned surfaces has edges given by the infinitesimal vectors:
+\begin{align}
+\vect{dr}_u &= \left[\vect{i}\pd{x}{u}+\vect{j}\pd{y}{u}+\vect{k}\pd{z}{u}\right]du, \eqn{8.3.17}\\
+\vect{dr}_v &= \left[\vect{i}\pd{x}{v}+\vect{j}\pd{y}{v}+\vect{k}\pd{z}{v}\right]dv, \eqn{8.3.18}\\
+\vect{dr}_w &= \left[\vect{i}\pd{x}{w}+\vect{j}\pd{y}{w}+\vect{k}\pd{z}{w}\right]dw. \eqn{8.3.19}
+\end{align}
+By forming the box product show that the Jacobian is
+\begin{equation}
+J\left(\frac{x,y,z}{u,v,w}\right)=\begin{vmatrix}\partial x/\partial u & \partial y/\partial u & \partial z/\partial u\\ \partial x/\partial v & \partial y/\partial v & \partial z/\partial v\\ \partial x/\partial w & \partial y/\partial w & \partial z/\partial w\end{vmatrix} \eqn{8.3.20}
+\end{equation}
+
+% Source PDF 228
+\origpage{219}%
+This means that
+\begin{equation}
+\int dxdydz\to\int J\left(\frac{xyz}{uvw}\right)dudvdw. \eqn{8.3.21}
+\end{equation}
+\end{problem}
+
+\begin{fineprint}
+\noindent There is a geometric interpretation of the formula for the matrix inverse which is interesting. Consider a $3\times3$ matrix whose elements we purposely name as follows:
+\begin{equation}
+M=\begin{bmatrix}A_x & A_y & A_z\\ B_x & B_y & B_z\\ C_x & C_y & C_z\end{bmatrix} \eqn{8.3.22}
+\end{equation}
+so that each row stands for the components of a vector. These vectors need not be orthogonal or of unit length. Let us define their \emph{reciprocal vectors} $\vect{A}^*,\vect{B}^*,\vect{C}^*$ such that
+\begin{align}
+\vect{A}\cdot\vect{A}^* &= 1 \eqn{8.3.23}\\
+\vect{A}\cdot\vect{B}^*=\vect{A}\cdot\vect{C}^* &= 0 \eqn{8.3.24}
+\end{align}
+and similarly for the other two. That is, each reciprocal vector has unit dot product with its counterpart in the original set and is perpendicular to the other two. Suppose we have a means of generating these vectors. Then the problem of inverting matrix $M$ is done: $M^{-1}$ is given by a matrix whose \emph{columns} contain the reciprocal vectors. Indeed
+\begin{align}
+\begin{bmatrix}A_x & A_y & A_z\\ B_x & B_y & B_z\\ C_x & C_y & C_z\end{bmatrix}\begin{bmatrix}A_x^* & B_x^* & C_x^*\\ A_y^* & B_y^* & C_y^*\\ A_z^* & B_z^* & C_z^*\end{bmatrix} &= \begin{bmatrix}\vect{A}\cdot\vect{A}^* & \vect{A}\cdot\vect{B}^* & \vect{A}\cdot\vect{C}^*\\ \vect{B}\cdot\vect{A}^* & \vect{B}\cdot\vect{B}^* & \vect{B}\cdot\vect{C}^*\\ \vect{C}\cdot\vect{A}^* & \vect{C}\cdot\vect{B}^* & \vect{C}\cdot\vect{C}^*\end{bmatrix} \eqn{8.3.25}\\
+ &= I. \eqn{8.3.26}
+\end{align}
+Let us now determine the reciprocal vectors and complete the problem. Consider $\vect{A}^*$. It has to be normal to $\vect{B}$ and $\vect{C}$. So we will choose it proportional to $\vect{B}\times\vect{C}$. As for the actual scale of the vector, we choose it so that its dot product with $\vect{A}$ is unity. The answer is clearly
+\begin{align}
+\vect{A}^* &= \frac{\vect{B}\times\vect{C}}{\vect{A}\cdot(\vect{B}\times\vect{C})} \eqn{8.3.27}\\
+ &= \frac{\vect{B}\times\vect{C}}{\lvert M\rvert}. \eqn{8.3.28}
+\end{align}
+If we put the components of this vector in the first column of a matrix, we see that it agrees exactly with the first column of the inverse given by Eqn.~\er{8.3.12}. The other two columns follow analogously. (We must remember the invariance of the box product under cyclic permutations.)
+\end{fineprint}
+
+How about higher order determinants and inverses of larger square matrices? The rules for both are exactly as in Eqn.~\er{8.3.8} and Eqn.~\er{8.3.12}. Notice that the $N\times N$ determinant is defined in terms of cofactors that involve $(N-1)\times(N-1)$ determinants and these in turn are defined in terms of $(N-2)\times(N-2)$ determinants, and so on. Thus if you know how to evaluate a $2\times2$ determinant, you can evaluate anything bigger.
+
+% Source PDF 229
+\section{Transformations on Matrices and Special Matrices}\label{sec:8.4}
+\origpage{220}%
+We will now learn about some additional transformations one can perform on a matrix and special matrices that respond to these in a simple way.
+
+Let us begin with the notion of a transpose that was discussed earlier. For any matrix $M$, the transpose is defined by
+\begin{equation}
+(M^T)_{ij}=M_{ji} \eqn{8.4.1}
+\end{equation}
+which just means that $M^T$ is obtained from $M$ by exchanging the rows and columns, i.e., by writing down the first row of $M$ in the first column of $M^T$ and so on. In general then this process will affect the matrix. If however a matrix satisfies
+\begin{equation}
+M_{ij}=\pm M_{ji}, \eqn{8.4.2}
+\end{equation}
+i.e., it equals $\pm$ its own transpose it is said to be \emph{symmetric/antisymmetric.} You can tell a symmetric matrix by inspection: its elements will be symmetric with respect to the diagonal. Here is an example
+\begin{equation}
+M=\begin{bmatrix}1 & 2 & 3\\ 2 & 4 & 5\\ 3 & 5 & 6\end{bmatrix}=M^T. \eqn{8.4.3}
+\end{equation}
+\begin{problem}{8.4.1}
+Show that the diagonal entries of an antisymmetric matrix vanish. Construct a $4\times4$ example.
+\end{problem}
+\noindent The product of two symmetric matrices need not be symmetric. This is because
+\begin{equation}
+(MN)^T=N^TM^T \eqn{8.4.4}
+\end{equation}
+just like in the case of the inverse of a product. Consequently even if $M=M^T$ and $N=N^T$, $(MN)^T\neq MN$ unless the matrices commute.
+
+We will now verify Eqn.~\er{8.4.4} since the manipulations involved will be useful to you later.
+\begin{align}
+(MN)^T_{ij} &= (MN)_{ji}\ \text{ by definition} \eqn{8.4.5}\\
+ &= \sum_k M_{jk}N_{ki} \eqn{8.4.6}\\
+ &= \sum_k M^T_{kj}N^T_{ik} \eqn{8.4.7}\\
+ &= \sum_k N^T_{ik}M^T_{kj} \eqn{8.4.8}\\
+ &= (N^TM^T)_{ij}\quad\text{so that} \eqn{8.4.9}\\
+(MN)^T &= N^TM^T. \eqn{8.4.10}
+\end{align}
+% Source PDF 230
+\origpage{221}%
+We next define $M^\dagger$, the \emph{adjoint} of a matrix as follows:
+\begin{equation}
+M^\dagger_{ij}=M^*_{ji}, \eqn{8.4.11}
+\end{equation}
+which means that the \emph{adjoint of a matrix is obtained by transposing the given matrix and taking the complex conjugate of all the elements.} One frequently calls $M^\dagger$ as ``$M$-dagger'' and taking the adjoint of $M$ as ``taking the dagger of $M$.''
+
+A matrix that obeys
+\begin{equation}
+M^\dagger=\pm M \eqn{8.4.12}
+\end{equation}
+is said to be \emph{hermitian/antihermitian.} We shall focus on the former. First note that any real symmetric matrix is automatically hermitian also since there is nothing to conjugate. Here is a complex example:
+\begin{equation}
+M=\begin{bmatrix}1 & -i\\ i & 2\end{bmatrix}. \eqn{8.4.13}
+\end{equation}
+This matrix is not symmetric but it is hermitian: the sign difference between the off-diagonal imaginary elements is exactly offset when we follow the transposition by complex conjugation.
+\begin{problem}{8.4.2}
+Prove that if $M$ is hermitian
+\begin{equation}
+M_{ii}=M_{ii}^* \eqn{8.4.14}
+\end{equation}
+i.e., that the diagonal elements of a hermitian matrix are real. Show that $iM$ is antihermitian.
+\end{problem}
+\begin{problem}{8.4.3}
+Show that
+\begin{equation}
+(MN)^\dagger=N^\dagger M^\dagger. \eqn{8.4.15}
+\end{equation}
+Consequently the product of two hermitian matrices is not generally hermitian unless they commute.
+\end{problem}
+\noindent Next we define a \emph{unitary matrix} as one whose adjoint equals its inverse
+\begin{align}
+UU^\dagger &= I=U^\dagger U \eqn{8.4.16}\\
+U^{-1} &= U^\dagger. \eqn{8.4.17}
+\end{align}
+
+For example
+\begin{equation}
+\frac{1}{\sqrt2}\begin{bmatrix}1 & i\\ i & 1\end{bmatrix} \eqn{8.4.18}
+\end{equation}
+is unitary.
+\begin{problem}{8.4.4}
+Verify this.
+\end{problem}
+% Source PDF 231
+\origpage{222}%
+\begin{problem}{8.4.5}
+Show that the following matrix $U$ is unitary. Argue that the determinant of a unitary matrix must be a unimodular complex number. What is it for this example?
+\begin{equation}
+U=\begin{bmatrix}\frac{1+i\sqrt3}{4} & \frac{\sqrt3(1+i)}{2\sqrt2}\\[1.2ex] -\frac{\sqrt3(1+i)}{2\sqrt2} & \frac{i+\sqrt3}{4}\end{bmatrix}. \eqn{8.4.19}
+\end{equation}
+\end{problem}
+\noindent If the matrix happens to be real, there is nothing to conjugate and we define an \emph{orthogonal matrix} as one which obeys
+\begin{align}
+OO^T &= I=O^TO \eqn{8.4.20}\\
+O^{-1} &= O^T \eqn{8.4.21}
+\end{align}
+The rotation matrix $R_\theta$ is an example.
+\begin{problem}{8.4.6}
+Verify that the rotation matrix $R_\theta$ is orthogonal.
+\end{problem}
+\noindent The above equation means the following: \emph{the rows of an $N\times N$ orthogonal matrix constitute the components of $N$ orthonormal vectors. The same goes for the columns.}
+\begin{problem}{8.4.7}
+Verify this assertion by writing out Eqn.~\er{8.4.20} in some detail, using the notation for matrix elements we used in Eqn.~\er{8.3.22}.
+\end{problem}
+
+We will mainly discuss just unitary matrices since orthogonal matrices are a special (real) case.
+
+\emph{The product of two unitary matrices is unitary.}
+
+The reason is as follows. Let $U_1$ and $U_2$ be unitary. Then
+\begin{equation}
+U_1U_2\cdot(U_1U_2)^\dagger=U_1U_2\cdot(U_2^\dagger U_1^\dagger)=U_1U_1^\dagger=I \eqn{8.4.22}
+\end{equation}
+showing that $U_1U_2$ is unitary.
+
+Since we have run across a whole zoo of matrices, here is a summary:
+\begin{center}
+\renewcommand{\arraystretch}{1.5}%
+\begin{tabular}{|c|c|c|}
+\hline
+Matrix & Elements & Remarks\\ \hline
+$M$ & $M_{ij}$ & Generic matrix\\ \hline
+$M^T$ & $M^T_{ij}=M_{ji}$ & $M^T=\pm M\to$ Symmetric/Antisymmetric\\ \hline
+ & & $O^T=O^{-1}\to$ Orthogonal\\ \hline
+$M^\dagger$ & $M^\dagger_{ij}=M^*_{ji}$ & $M^\dagger=\pm M\to$ Hermitian/Antihermitian\\ \hline
+ & & $U^\dagger=U^{-1}\to$ Unitary\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{fineprint}
+\finehead{Functions of matrices}
+Now that we know how to multiply matrices, we can take any power of a matrix and hence define functions of a matrix. The simplest example are polynomials such as
+\begin{equation}
+F(M)=M^4+5M^7. \eqn{8.4.23}
+\end{equation}
+% Source PDF 232
+\origpage{223}%
+More fancy examples are obtained by taking infinite series. A very common series is defined by
+\begin{equation}
+e^M=\sum_0^\infty\frac{M^n}{n!}. \eqn{8.4.24}
+\end{equation}
+Of course the sum has no meaning if it does not converge. \emph{The convergence of the matrix series means that each matrix element of the infinite sum of matrices converges to a limit.} The following simple example should illustrate how this works in a special case you can handle right now. We will not discuss the general theory of convergence of matrix functions in any detail.
+\begin{problem}{8.4.8}
+Show that if
+\begin{align}
+L &= \begin{bmatrix}0 & -1\\ 1 & 0\end{bmatrix}\text{ then} \eqn{8.4.25}\\
+L^2 &= -I. \eqn{8.4.26}
+\end{align}
+Now consider
+\begin{equation}
+F(L)=e^{\theta L} \eqn{8.4.27}
+\end{equation}
+and show by writing out the series and using $L^2=-I$, that the series converges to a familiar matrix discussed earlier in the chapter.
+\end{problem}
+
+The exponential of a single matrix behaves pretty much like the exponential of an ordinary number since the key difference---noncommutativity---does not show up with just one matrix, since any matrix commutes with any power of itself. Thus for example
+\begin{equation}
+e^{\theta L}e^{\phi L}=e^{(\theta+\phi)L} \eqn{8.4.28}
+\end{equation}
+whereas in general
+\begin{equation}
+e^{\theta L}e^{\phi M}\neq e^{\theta L+\phi M} \eqn{8.4.29}
+\end{equation}
+for noncommuting matrices.
+\begin{problem}{8.4.9}
+Take the $L$ given in Problem~(\probr{8.4.8}.) and $M$ a matrix with $1$ and $-1$ along the diagonal. Show that they do not commute. Expand the exponentials in both sides of Eqn.~\er{8.4.29} to second order in the angles $\theta$ and $\phi$ and verify that exponents do not simply add beyond first order. Show to second order that
+\begin{equation}
+e^{\theta L}e^{\phi M}=e^{(\theta L+\phi M+\frac{1}{2}\theta\phi[L,M])} \eqn{8.4.30}
+\end{equation}
+\end{problem}
+\begin{problem}{8.4.10}
+Show that if $H$ is hermitian,
+\begin{equation}
+U=e^{iH} \eqn{8.4.31}
+\end{equation}
+is unitary. (Write the exponential as a series and take the adjoint of each term in the sum and re-exponentiate. Use the fact that exponents can be combined if only one matrix is in the picture.)
+\end{problem}
+\end{fineprint}
+
+\subsection{Action on row vectors}\label{sec:8.4.1}
+We have so far treated matrices as machines that convert column vectors placed to their \emph{right} into new column vectors as the case of the income problem
+\begin{equation}
+C=MP \eqn{8.4.32}
+\end{equation}
+% Source PDF 233
+\origpage{224}%
+where the matrix $M$ converts the column vector representing the parental income $P$ to the column vector representing the children's income $C$.
+
+But a matrix can also multiply a row vector $R$ placed to its \emph{left} and yield a new row vector $R'$:
+\begin{align}
+\begin{bmatrix}R_1' & R_2'\end{bmatrix} &= \begin{bmatrix}R_1 & R_2\end{bmatrix}\begin{bmatrix}N_{11} & N_{12}\\ N_{21} & N_{22}\end{bmatrix}\text{ or} \eqn{8.4.33}\\
+R' &= RN. \eqn{8.4.34}
+\end{align}
+
+Returning to the income problem you will agree that we could just as well store the two incomes as row vectors. The rows would be the transposes of the columns. Thus the children's income would be represented by
+\begin{equation}
+C^T=\begin{bmatrix}C_1 & C_2\end{bmatrix} \eqn{8.4.35}
+\end{equation}
+and similarly
+\begin{equation}
+P^T=\begin{bmatrix}P_1 & P_2\end{bmatrix} \eqn{8.4.36}
+\end{equation}
+would represent that of the parents. Question: what matrix acting to the left, would convert $C^T$ to $P^T$?\ednote{The two symbols are interchanged: according to Eqn.~\er{8.4.37}, $M^T$ acting to the left converts $P^T$ to $C^T$.} The answer is found by taking the transpose of both sides of Eqn.~\er{8.4.32}. \emph{The rule that the transpose of the product is the product of the transpose in reverse holds even if some of the matrices are vectors if we remember that the transpose of a column vector is a row vector and vice versa.}
+\begin{problem}{8.4.11}
+Verify by explicit matrix multiplication that the rule holds for a product of a square matrix and a column vector.
+\end{problem}
+\noindent Thus we find
+\begin{equation}
+C^T=P^TM^T, \eqn{8.4.37}
+\end{equation}
+that is to say, \emph{if $M$ converts the parental column to the children's column by acting to the right, $M^T$ converts the parent's row to the children's row by acting to the left.}
+\begin{problem}{8.4.12}
+By writing out the matrix elements explicitly verify that the above equation correctly represents the income flows.
+\end{problem}
+\noindent \emph{More generally if we associate with each column vector a row vector obtained by transposition and vice versa, any relation involving vectors and matrices will imply another one where}
+\begin{itemize}
+\item \emph{All matrices are replaced by their transposes.}
+\item \emph{All factors are written in reverse order.}
+\end{itemize}
+% Source PDF 234
+\noindent\origpage{225}%
+For example if
+\begin{equation}
+C=MNP+V \eqn{8.4.38}
+\end{equation}
+is a relation between matrices $M$, $N$ and column vectors $C$, $P$, $V$, then it is also true that
+\begin{equation}
+C^T=P^TN^TM^T+V^T. \eqn{8.4.39}
+\end{equation}
+Consider finally column vectors with complex entries. \emph{We define their adjoints to be row vectors obtained by transposition and complex conjugation. Then we assert that any relation involving them and complex matrices implies another one where}
+\begin{itemize}
+\item \emph{All matrices are replaced by their adjoints.}
+\item \emph{All factors are written in reverse order.}
+\end{itemize}
+
+For example if
+\begin{equation}
+C=MNP+V \eqn{8.4.40}
+\end{equation}
+is a relation between matrices $M,N$ and column vectors $C,P,V$, then it is also true that
+\begin{equation}
+C^\dagger=P^\dagger N^\dagger M^\dagger+V^\dagger. \eqn{8.4.41}
+\end{equation}
+where $C^\dagger$ and $P^\dagger$ are now vectors obtained by transposing and conjugating the columns $C$ and $P$. We say that we have gone from one equation to its adjoint by ``taking the adjoint.''
+
+Recall that every complex equation implies another obtained by complex conjugation of both sides. The adjoint operation is the matrix generalization of that. In fact taking the adjoint is very similar to complex conjugation as the following discussion will show.
+
+Recall that every complex number can be written as $z=x+iy$, where $x$ and $y$ are real. In other words
+\begin{equation}
+z\equiv\frac{z+z^*}{2}+\frac{z-z^*}{2} \eqn{8.4.42}
+\end{equation}
+where the first number is invariant under complex conjugation, i.e., real; and the second changes sign under complex conjugation, i.e., is pure imaginary.
+
+Likewise for any matrix
+\begin{equation}
+M\equiv\frac{M+M^\dagger}{2}+\frac{M-M^\dagger}{2} \eqn{8.4.43}
+\end{equation}
+where the first term in the right-hand side is hermitian (invariant under the dagger operation) and the second is \emph{antihermitian}, i.e., changes sign under the dagger. We can also write the above equation as
+\begin{equation}
+M\equiv\frac{M+M^\dagger}{2}+i\frac{M-M^\dagger}{2i} \eqn{8.4.44}
+\end{equation}
+% Source PDF 235
+\origpage{226}%
+so that it resembles $z=x+iy$. Now the coefficient of $i$ is hermitian.
+
+Continuing the analogy recall that if $\theta$ is real, $e^{i\theta}$ is unimodular, i.e., the number times its conjugate is unity. In the matrix case we saw that $e^{iH}$ is unitary (matrix times the adjoint is the unit matrix) if $H$ is hermitian.
+\begin{problem}{8.4.13}
+Show that if $H$ is hermitian, so is $U^\dagger HU$, where $U$ is unitary.
+\end{problem}
+\begin{problem}{8.4.14}
+Show that the determinant of a unitary matrix is unimodular. Show that the determinant of an orthogonal matrix is $\pm1$.
+\end{problem}
+\begin{problem}{8.4.15}
+Show that if $MN=0$, one of them must have zero determinant.
+\end{problem}
+\begin{problem}{8.4.16}[Very Important]
+Say hello to the \emph{Pauli matrices}
+\begin{equation}
+\sigma_x=\begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}\quad \sigma_y=\begin{bmatrix}0 & -i\\ i & 0\end{bmatrix}\quad \sigma_z=\begin{bmatrix}1 & 0\\ 0 & -1\end{bmatrix} \eqn{8.4.45}
+\end{equation}
+which you will see on numerous occasions. (The subscripts $1$, $2$, and $3$ are sometimes used instead of $x$, $y$, and $z$.)\par
+\noindent Show that they are hermitian. Show that their square equals the unit matrix. Show that as a result of these two features they must also be unitary. Verify explicitly. Show that
+\begin{equation}
+[\sigma_x,\sigma_y]=2i\sigma_z\ \text{ et cycl.} \eqn{8.4.46}
+\end{equation}
+Show that any two of them \emph{anticommute}, i.e., the \emph{anticommutator}
+\begin{equation}
+[M,N]_+\equiv MN+NM \eqn{8.4.47}
+\end{equation}
+vanishes. Show that as a result
+\begin{equation}
+\sigma_x\sigma_y=i\sigma_z. \eqn{8.4.48}
+\end{equation}
+Find the determinants and the inverses of the three matrices by any method you want. If you can avoid a calculation, that is fine.
+\end{problem}
+\begin{problem}{8.4.17}
+Show that
+\begin{equation}
+[\bvec{\sigma}\cdot\vect{a}]\,[\bvec{\sigma}\cdot\vect{b}]=\vect{a}\cdot\vect{b}I+i\bvec{\sigma}\cdot(\vect{a}\times\vect{b}), \eqn{8.4.49}
+\end{equation}
+where $\vect{a}$ and $\vect{b}$ are ordinary three dimensional vectors and
+\begin{equation}
+\bvec{\sigma}=\vect{i}\sigma_x+\vect{j}\sigma_y+\vect{k}\sigma_z. \eqn{8.4.50}
+\end{equation}
+\end{problem}
+% Source PDF 236
+\origpage{227}%
+\begin{problem}{8.4.18}
+Using the above result for the case $\vect{a}=\vect{b}$, show that
+\begin{equation}
+e^{i\vect{a}\cdot\bvec{\sigma}}=\cos aI+i\sin a\ \hat{\vect{a}}\cdot\bvec{\sigma} \eqn{8.4.51}
+\end{equation}
+where $a$ is the length of $\vect{a}$ and $\hat{\vect{a}}=\vect{a}/a$.
+\end{problem}
+\begin{definition}{8.7}
+The \emph{trace} of a matrix $M$, denoted by $\Tr M$ stands for the sum of all the diagonal elements:
+\begin{equation}
+\Tr M=\sum_i M_{ii}. \eqn{8.4.52}
+\end{equation}
+\end{definition}
+\begin{problem}{8.4.19}
+Show that
+\begin{align}
+\Tr MN &= \Tr NM \eqn{8.4.53}\\
+\Tr ABC &= \Tr BCA=\Tr CAB. \eqn{8.4.54}\\
+\Tr U^\dagger MU &= \Tr M\text{ if $U$ is unitary.} \eqn{8.4.55}
+\end{align}
+\end{problem}
+\begin{problem}{8.4.20}
+Consider four Dirac matrices that obey
+\begin{equation}
+M_iM_j+M_jM_i=2\delta_{ij}I \eqn{8.4.56}
+\end{equation}
+where the \emph{Kronecker delta} symbol is defined as follows:
+\begin{equation}
+\delta_{ij}=1\text{ if }i=j,\ 0\text{ if }i\neq j. \eqn{8.4.57}
+\end{equation}
+Thus the square of each Dirac matrix is the unit matrix and any two distinct Dirac matrices anticommute. Using the latter property show that the matrices are traceless. (Use Eqn.~\er{8.4.54}.)
+\end{problem}
+
+\section{Summary}\label{sec:8.5}
+The main points from this chapter are as follows.
+\begin{itemize}
+\item Know that the entry $M_{ij}$ sits at row $i$ and column $j$.
+\item
+\begin{gather*}
+(M+N)_{ij}=M_{ij}+N_{ij}\\
+(MN)_{ij}=\sum_k M_{ik}N_{kj}.
+\end{gather*}
+% Source PDF 237
+\item \origpage{228}%
+\[
+M^T_{ij}=M_{ji}
+\]
+is the transpose, while
+\[
+M^\dagger_{ij}=M^*_{ji}
+\]
+is the adjoint.
+\item Know that the unit matrix $I$, has 1's along the diagonal and 0's elsewhere and obeys $IM=M$ for all $M$. The zero matrix has 0's everywhere.
+\item The commutator is defined to be
+\[
+[M,N]=MN-NM.
+\]
+\item The matrix $M_C$, the cofactor, has as its $ij$ entry, $(-1)^{i+j}$ times the determinant of the matrix obtained by deleting row $i$ and column $j$ from of $M$.
+\item The determinant for a $2\times2$ matrix is
+\[
+\lvert M\rvert=M_{11}M_{22}-M_{12}M_{21}.
+\]
+Know its extension to $3\times3$ and bigger matrices in terms of cofactors. Know that $\lvert MN\rvert=\lvert M\rvert\lvert N\rvert$, $\lvert M\rvert=\lvert M^T\rvert$ and that $\lvert M\rvert$ changes sign when two rows or columns are exchanged and vanishes if two rows or columns are proportional.
+\item The inverse defined by $MM^{-1}=M^{-1}M=I$ is given by
+\[
+M^{-1}=\frac{M_C^T}{\lvert M\rvert},
+\]
+where $M_C^T$ is the transpose of the cofactor.
+\item A matrix is symmetric if $M^T=M$, hermitian if $M^\dagger=M$, and unitary if $M^\dagger=M^{-1}$.
+\item The transpose, adjoint, or inverse of a product is the product of the transposes, inverses, or adjoints in reverse. Thus for example $(MN)^T=N^TM^T$.
+\item The trace of a matrix is the sum of it diagonal entries
+\[
+\Tr M=\sum_i M_{ii}.
+\]
+The trace of a product is invariant under cyclic permutation of the factors:
+\[
+\Tr(ABC)=\Tr(BCA)=\Tr(CAB).
+\]
+Note also that $\Tr U^\dagger MU=\Tr M$ for $U$ a unitary matrix.
+\end{itemize}
+

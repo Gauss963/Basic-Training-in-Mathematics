@@ -1,0 +1,1186 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 6 (printed pp. 107-147, scanned PDF pp. 117-157)
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 6, Sections 6.1-6.3 (printed pp. 107-132, scanned PDF pp. 117-142)
+% Source PDF 117
+\chapter{Functions of a Complex Variable}\label{ch:6}
+\origpage{107}%
+\section{Analytic Functions}\label{sec:6.1}
+Now that we understand complex numbers, we ask about a function of a complex variable: a machine which takes in a complex number and spits out a complex number. Just as we can associate with points on the $x$-axis a function $f(x)$, we may associate with each point $(x,y)$ in the complex plane a function
+\begin{equation}
+f(x,y)=u(x,y)+iv(x,y) \eqn{6.1.1}
+\end{equation}
+where $u$ and $v$ are real and represent the real and imaginary parts of the function $f$. Thus we have manufactured a complex function by patching together any two real functions of two real variables. Let us assume $u$ and $v$ have first order partial derivatives that are continuous. Continuity in two variables is defined as it was in one variable:
+
+\begin{definition}{6.1}
+A function of two variables is continuous at a point if
+\begin{itemize}
+\item The function approaches a definite limit as we approach the point from any direction.
+\item The limit coincides with the value ascribed to that point in the definition of the function.
+\end{itemize}
+\end{definition}
+\noindent Thus for example
+\[
+f(x,y)=\frac{x^2}{x^2+y^2}
+\]
+is not continuous at the origin because there is no unique value that we can assign to the function at the origin. If we simply set $x=y=0$ we get the indeterminate value $0/0$. On the other hand if try to define the value at the origin by the limit of what we encounter as we approach the origin, the answer depends on the direction of approach.
+
+% Source PDF 118
+\origpage{108}%
+\begin{problem}{6.1.1}
+Explore the above claim by approaching the origin along the $x$ and $y$ axes. Then look at all other approaches by writing it in polar coordinates. What happens at some other point, say $(x=1,y=1)$?
+\end{problem}
+
+The function in Eqn.~\er{6.1.1} is generally a function of \emph{two complex variables $z$ and $z^*$} related to $(x,y)$ as follows:
+\begin{align}
+z &= x+iy \eqn{6.1.2}\\
+z^* &= x-iy\quad\text{or conversely} \eqn{6.1.3}\\
+x &= \frac{z+z^*}{2} \eqn{6.1.4}\\
+y &= \frac{z-z^*}{2i}. \eqn{6.1.5}
+\end{align}
+That $f$ is generally a function of $z$ and $z^*$ follows from the fact that you can only trade a pair $(x,y)$ for another pair. For example the other pair could have been
+\begin{align}
+x_{\pm} &= x\pm y\quad\text{or conversely} \eqn{6.1.6}\\
+x &= \frac{x_++x_-}{2} \eqn{6.1.7}\\
+y &= \frac{x_+-x_-}{2}. \eqn{6.1.8}
+\end{align}
+Expressing $x$ and $y$ in terms of the new variables will produce in general a function of both new variables. Take for example the function
+\begin{equation}
+f=x^2-y^2. \eqn{6.1.9}
+\end{equation}
+We can write it in terms of $x_{\pm}$ as
+\begin{equation}
+f=x_+\cdot x_- \eqn{6.1.10}
+\end{equation}
+or in terms of $(z,z^*)$ as
+\begin{align}
+f &= \left(\frac{z+z^*}{2}\right)^2-\left(\frac{z-z^*}{2i}\right)^2 \eqn{6.1.11}\\
+ &= \frac{z^2+(z^*)^2}{2}. \eqn{6.1.12}
+\end{align}
+
+In either case we see that $f$ depends on both the new variables. It is all right to study such functions of two variables, take their partial derivatives and so on. \emph{But a special place is reserved for functions of $(x,y)$ that depend on just one of the two complex variables $z$ or $z^*$.} This is no different from $f=(x-y)^2$ depending on just one of the two possible new variables, $x_+$ and $x_-$, namely the latter.
+
+% Source PDF 119
+\origpage{109}%
+\begin{definition}{6.2}
+We say $f$ is an \emph{analytic function} of $z$ if it does not depend on $z^*$:
+\begin{equation}
+f(z,z^*)=f(z) \eqn{6.1.13}
+\end{equation}
+
+In other words
+\begin{equation}
+f(x,y)=f(x+iy) \eqn{6.1.14}
+\end{equation}
+i.e., \emph{$x$ and $y$ enter $f$ only in the combination $x+iy$.}
+\end{definition}
+
+Suppose we are given $f(x,y)$. We check if it is analytic, i.e., that $x$ and $y$ enter $f$ only via $z=x+iy$, as follows. Suppose we change $x$ by $dx$ and keep $y$ fixed. What happens to $f$? It only responds to the change in $z$, and its response is
+\begin{equation}
+df=\od{f}{z}dz=\od{f}{z}\left(\pd{z}{x}\right)_{\!y}dx=\od{f}{z}dx \eqn{6.1.15}
+\end{equation}
+so that
+\begin{equation}
+\pd{f}{x}=\od{f}{z}. \eqn{6.1.16}
+\end{equation}
+Suppose we now change just $y$. Now $dz=idy$ and we get by similar reasoning
+\begin{equation}
+\pd{f}{y}=\od{f}{z}\cdot i. \eqn{6.1.17}
+\end{equation}
+\emph{In other words, if $f$ is a function of only $z=x+iy$, the partial derivatives with respect to $x$ and $y$ are related as follows:}
+\begin{equation}
+f_y=if_x \eqn{6.1.18}
+\end{equation}
+If we write $f=u+iv$ we find
+\begin{equation}
+u_y+iv_y=i(u_x+iv_x) \eqn{6.1.19}
+\end{equation}
+upon comparing the real and imaginary parts of which we find we obtain the \emph{Cauchy--Riemann Equations (CRE)} that define an analytic function of $z$:
+\begin{align}
+u_x &= v_y \eqn{6.1.20}\\
+u_y &= -v_x. \eqn{6.1.21}
+\end{align}
+(We could just as easily find the diagnostic for an \emph{anti-analytic function}, a function of just $z^*$. But we will not, since the mathematical content of analytic and anti-analytic functions is identical.)
+
+As an example let us consider
+\begin{equation}
+f=x^2+y^2 \eqn{6.1.22}
+\end{equation}
+and
+\begin{equation}
+f=x^2-y^2+2ixy. \eqn{6.1.23}
+\end{equation}
+% Source PDF 120
+\origpage{110}%
+In the first case we find $u_x=2x$, $u_y=2y$, and $v\equiv 0$. The function is clearly not analytic. In the second case we find $u_x=2x=v_y$ and $u_y=-2y=-v_x$. So the function is analytic.
+
+\begin{problem}{6.1.2}
+Find the equations obeyed by an anti-analytic function.
+\end{problem}
+
+\begin{problem}{6.1.3}
+For the real function $f(x,y)$ find the condition which ensures that it depends only on $x_+$.
+\end{problem}
+
+Do not lose sight of the fact that the CRE merely ensure that $f$ is a function of just $z=x+iy$. Thus for example $f=x^2-y^2+2ixy$ is guaranteed to obey the CRE because it is just $(x+iy)^2=z^2$ whereas $f=x^2-y^2$, which we saw depended on both $z$ and $z^*$, is guaranteed not to satisfy the CRE. Thus if you can tell by inspection that the given $f(x,y)$ can or cannot be written as some $f(z)$, you need not bother with the CRE.
+
+Now it is possible that the CRE are obeyed in some parts of the complex plane and not others.
+
+\begin{definition}{6.3}
+We say a function is \emph{analytic in a domain $\mathcal{D}$} if the first partial derivatives of $u$ and $v$ exist, are continuous and obey the CRE equations everywhere inside it.
+\end{definition}
+
+(Some of the conditions on $u$ and $v$ can be relaxed without changing many of the results derived here. But the corresponding proofs are more complicated. We will not follow that path in this pedestrian course.)
+
+Consider in particular the domain called the \emph{$\varepsilon$-neighborhood of any point}, (or simply the neighborhood of a point) which is a collection of all points within a disc of radius $\varepsilon>0$ centered at the given point.
+
+\begin{definition}{6.4}
+We say $f=u+iv$ is analytic \emph{at} $z_0$ if $u$ and $v$ have continuous partial derivatives that obey the CRE in its $\varepsilon$-neighborhood.
+\end{definition}
+
+No importance is given to functions which obey the CRE only at isolated points or on lines.
+
+The following is a sample of things that can happen when we test a function for analyticity.
+\begin{itemize}
+\item Consider $f=x^2-y^2+2ixy$. The CRE are obeyed and the partial derivatives of $u$ and $v$ are continuous everywhere. The function is analytic at all finite points in the plane. This is expected since $f=z^2$.
+
+% Source PDF 121
+\origpage{111}%
+\item Consider $f=\cos y-i\sin y$. The CRE will require that $\cos y=0=\sin y$ which is impossible. This result is expected from the fact that $f$ is a function of just $y=(z-z^*)/2i$ and therefore clearly a function of $z$ \emph{and} $z^*$. The CRE are not satisfied anywhere. The function is not analytic in any domain.
+
+\item Consider $f=x^2+y^2$. The CRE are satisfied only at the origin where all partial derivatives vanish. This is to be expected since $f=zz^*$ depends on $z^*$. This dependence is merely hidden at the origin since $\partial f/\partial z^*=0$ there. At any point off the origin, the CRE fail, i.e., there is no neighborhood where the CRE are obeyed. We are not interested in this function, we cannot get any mileage out of its special properties at one point, the origin.
+
+\item Consider $f=x^2-iy^2$ which satisfies the CRE on the line $x=-y$. We can easily see that this $f$ also depends on both $z$ and $z^*$. This will be apparent in the CRE if we move off the line. We are not interested in this function. Useful results can be derived only if the function has continuous partial derivative obeying the CRE in a two-dimensional domain.
+\end{itemize}
+
+\begin{problem}{6.1.4}
+Verify that $f=e^x\cos y+ie^x\sin y$ obeys the CRE.
+\end{problem}
+
+\begin{problem}{6.1.5}
+Show that $f=x^3-3xy^2+i(3x^2y-y^3)$ is analytic by any means.
+\end{problem}
+
+\begin{problem}{6.1.6}
+Show by any means that $f=x^2+y^2$ is not analytic.
+\end{problem}
+
+\subsection{Singularities of analytic functions}\label{sec:6.1.1}
+Assume now that we have verified that a function obeys the CRE in some domain. Will it obey them in the entire complex plane? In principle anything can happen since nothing has been stated about the function outside the domain. But typically what happens is this. There will be \emph{isolated points} where the equations fail. These points are called \emph{singularities.} Since we have equated the validity of the CRE to the absence of any $z^*$-dependence the last remark may seem paradoxical. If the CRE are valid in some domain so that the function is known to have no $z^*$-dependence, how can they be invalid at some other places? Does $z^*$ suddenly creep in at these points? No, what happens is that the conditions of continuity of the partial derivatives breaks down. Let us consider the example $f=1/z$ which
+% Source PDF 122
+\origpage{112}%
+will clarify these points. Now this $f$ is manifestly a function of just $z$. It is easily shown that
+\begin{align}
+\frac{1}{z} &= \frac{z^*}{zz^*}=\frac{x-iy}{x^2+y^2} \eqn{6.1.24}\\
+u_x &= v_y=\frac{y^2-x^2}{(x^2+y^2)^2} \eqn{6.1.25}\\
+u_y &= -v_x=\frac{-2xy}{(x^2+y^2)^2} \eqn{6.1.26}
+\end{align}
+We see that the CRE hold at any point where the various derivatives are finite and well-defined. In particular they will hold in any neighborhood that excludes the origin. As we approach the origin along different directions, we find that the derivative approaches a different limit. For example along the $x$ axis, $u_x$ blows up as $-1/x^2$ whereas along the $y$ axis it blows up as $1/y^2$. While it is true that $v_y$ is sick in exactly the same fashion (because of the CRE), neither has a definite value at the origin. Indeed even before we consider these derivatives, we see that $f=1/z$ itself has no unique limit as we approach the origin, blowing up to $\pm\infty$ as we approach the origin from the right/left and to $\pm i\infty$ as we approach it from below/above.
+
+To conclude, the CRE breakdown at a singularity because the function or its derivatives (which enter the CRE's) become ill-defined as we approach that point.
+
+Here is a list of important singularities you will encounter.
+\begin{itemize}
+\item \emph{Simple pole} The case we just saw, $f(z)=1/z$ is an example of a simple pole. Clearly the function $c/z$, where $c$ is a constant, also has a simple pole. We say the \emph{residue} of the pole at the origin is $c$.
+
+Consider next
+\begin{equation}
+f(z)=\frac{1}{(z+i)}\frac{1}{(z-i)} \eqn{6.1.27}
+\end{equation}
+This function has poles at two points $z=\pm i$. As we approach $z=i$, the factor $1/(z+i)$ approaches $1/(2i)$ and may be replaced by it. On the other hand, we cannot replace $1/(z-i)$ by anything simple since the function is very singular and varies wildly. Thus in the immediate vicinity of $z=i$ we may trade the given function for $\frac{(1/2i)}{(z-i)}$. One says the function has a pole at $z=i$ with a residue $1/2i$. Equivalently, the residue $R(z=i)$ is given by
+\begin{equation}
+R(z=i)=\lim_{z\to i}(z-i)f(z)=\frac{1}{2i}. \eqn{6.1.28}
+\end{equation}
+The function also has a pole at $z=-i$ with a residue
+\begin{equation}
+R(z=-i)=\lim_{z\to i}(z+i)f(z)=\frac{1}{-2i} \eqn{6.1.29}
+\end{equation}
+% Source PDF 123
+\origpage{113}%
+In the present problem\ednote{In Eqn.~\er{6.1.29} the limit meant is $z\to -i$.} we can obtain the above results simply by using partial fractions in Eqn.~\er{6.1.27}:
+\begin{equation}
+f(z)=\frac{1}{(z+i)(z-i)}=\frac{1}{2i}\left[\frac{1}{z-i}-\frac{1}{z+i}\right]. \eqn{6.1.30}
+\end{equation}
+More generally, if a function has a simple pole at $z_0$, its residue there is
+\begin{equation}
+R(z_0)=\lim_{z\to z_0}(z-z_0)f(z). \eqn{6.1.31}
+\end{equation}
+
+\item \emph{$n$-th order pole} We say that $f$ has an $n$-th order pole at $z_0$ if
+\begin{equation}
+f(z)\to\frac{R(z_0)}{(z-z_0)^n}(1+\mathcal{O}(z-z_0)). \eqn{6.1.32}
+\end{equation}
+as $z\to z_0$, where $\mathcal{O}(z-z_0)$ denotes terms that vanish as $z\to z_0$.
+
+\item \emph{Essential singularity} A function has an essential singularity at a point $z_0$ if it has poles of arbitrarily high order which cannot be eliminated by multiplication by $(z-z_0)^n$ for any finite choice of $n$. An example is the function
+\begin{equation}
+f(z)=\sum_0^\infty\frac{1}{z^nn!} \eqn{6.1.33}
+\end{equation}
+which has poles of arbitrarily high order at the origin.
+
+\item \emph{Branch point} A function has a branch point at $z_0$ if, upon encircling $z_0$ and returning to the starting point, the function does not return to the starting value. Thus the function is multiple valued. An example is
+\begin{equation}
+f(z)=z^{\frac{1}{2}}=r^{\frac{1}{2}}e^{i\theta/2}. \eqn{6.1.34}
+\end{equation}
+Notice that as we increase $\theta$ from $0$ to $2\pi$, at some fixed $r$, the function goes from $r^{\frac{1}{2}}$ to $r^{\frac{1}{2}}e^{i\pi}=-r^{\frac{1}{2}}$. We say $f$ has a branch point at the origin.
+\end{itemize}
+
+You might think that among analytic functions, those with no singularities anywhere are specially interesting. This is not so, because the only example of such a function is a constant. (This can be proven, though we will not prove it here.) Even polynomials misbehave as $z\to\infty$; they blow up.
+
+In this chapter we will mainly emphasize \emph{meromorphic} functions:
+\begin{definition}{6.5}
+A function $f(z)$ is \emph{meromorphic} if its only singularities for finite $z$ are poles.
+\end{definition}
+
+\begin{problem}{6.1.7}
+Locate and name the singularities of $f=1/(1+z^4)$ and $f=1/(z^4+2z^2+1)$.
+\end{problem}
+
+% Source PDF 124
+\origpage{114}%
+\begin{problem}{6.1.8}
+Show that $dz=(dr+ird\theta)e^{i\theta}$ given $z=re^{i\theta}$. Interpret the two factors in $dz$, in particular the role of the exponential factor. Equating the derivatives in the radial and angular directions, find the CRE in terms of $u_r,u_\theta,v_r,v_\theta$. Begin now with $f(r,\theta)=f(re^{i\theta})$ as the definition of analyticity, relate $r$ and $\theta$ derivatives of $f$, and regain the CRE in polar form.
+\end{problem}
+
+\begin{problem}{6.1.9}
+Confirm the analyticity of:
+\begin{gather*}
+\frac{x-iy}{x^2+y^2},\\
+\sin x\cosh y+i\cos x\sinh y.
+\end{gather*}
+You can either use the CRE or find $f(z)$.
+\end{problem}
+
+\subsection{Derivatives of analytic functions}\label{sec:6.1.2}
+\emph{When $u$ and $v$ possess continuous partial derivatives that obey the CRE we may define the $z$-derivative of $f=u+iv$ as follows.} If the function is known explicitly in terms of $z$, say $f=z^2$, we take derivatives as we did with a real variable $x$:
+\begin{align}
+\Delta f &= (z+\Delta z)^2-z^2=2z\,\Delta z \eqn{6.1.35}\\
+\od{f}{z} &= 2z. \eqn{6.1.36}
+\end{align}
+Suppose we have the function in terms of $x$ and $y$ and only know that it obeys the CRE, so that in principle it can be written in terms of just $z$. Let us vary both $x$ and $y$ to obtain to \emph{first order}
+\begin{align}
+df &= \pd{f}{x}dx+\pd{f}{y}dy \eqn{6.1.37}\\
+ &= (u_x+iv_x)dx+(u_y+iv_y)dy \eqn{6.1.38}\\
+ &= (u_x+iv_x)dx+(-iu_y+v_y)idy. \eqn{6.1.39}
+\end{align}
+If we now invoke the CRE we see that both brackets are equal and the change in $f$ is proportional to $dx+idy=dz$. It follows that the derivative is
+\begin{equation}
+\od{f}{z}=\underbrace{(u_x+iv_x)}_{\frac{\partial f}{\partial x}}=\underbrace{(-iu_y+v_y)}_{\frac{\partial f}{i\partial y}} \eqn{6.1.40}
+\end{equation}
+% Source PDF 125
+\origpage{115}%
+in accordance with Eqn.~\er{6.1.18}.
+
+Thus for example the derivative of
+\begin{equation}
+f=x^2-y^2+2ixy. \eqn{6.1.41}
+\end{equation}
+is
+\begin{equation}
+\od{f}{z}=\pd{f}{x}=2x+2iy=2z. \eqn{6.1.42}
+\end{equation}
+
+\emph{Notice that the $z$-derivative of an analytic function is independent of the direction in which we make the infinitesimal displacement that enters the definition of the derivative.} You can choose $dz=dx$ or $dz=idy$ or any general case $dz=dx+idy$ and get the same answer. The following exercise looks at this in more detail.
+
+\begin{problem}{6.1.10}[Important]
+Consider $df$, the first order change in response to a change $dx$ and $dy$ in the coordinates, of a function $f=u+iv$ where $u$ and $v$ have continuous derivatives which do not however obey the CRE. The shift in $x$ and $y$ corresponds to changing $z$ by $dz=dx+idy$ and $z^*$ by $dz^*=dx-idy$. In other words, as we move in the complex plane labeled by $x,y$, we change both $z$ and $z^*$. Show that $df$ generally has parts proportional to both $dz$ and $dz^*$ by reexpressing $dx$ and $dy$ in terms of the former. Show that as a result the symbol $\od{f}{z}$ makes no sense in general: it is like trying to define $df(x,y)/dx$ for a function of two variables, when all one can define is the partial derivative. If however, the function of $x$ and $y$ happened to have no dependence on $y$, we could define the total derivative with respect to $x$. That is what is happening with analytic functions $f$ which depend only on $z$.
+\end{problem}
+
+It follows from the preceding discussion that if $f$ is analytic at a point, $\od{f}{z}$ exists in a neighborhood of that point.
+
+From the CRE, we can easily show, by taking derivatives that
+\begin{equation}
+u_{xx}+u_{yy}=0\quad v_{xx}+v_{yy}=0. \eqn{6.1.43}
+\end{equation}
+Note that so far we have only made assumptions about the continuity of first derivatives of $u$ and $v$. The above equation assumes the second derivatives are also well-defined. We shall see later that this is not an additional assumption: it will be shown towards the end of the chapter, (see discussion following Eqn.~\er{6.4.22}), that if $f(z)$ has a first derivative in a domain, it has all higher derivatives in that domain.
+
+The equation obeyed by $u$
+\begin{equation}
+\pdd{u}{x}+\pdd{u}{y}=0 \eqn{6.1.44}
+\end{equation}
+(and similarly $v$) is called \emph{Laplace's equation} and $u$ and $v$ are said to be \emph{harmonic functions.}
+
+% Source PDF 126
+\origpage{116}%
+\begin{problem}{6.1.11}
+Prove that $u$ and $v$ are harmonic given the CRE.
+\end{problem}
+
+\begin{problem}{6.1.12}
+You are given that $u=x^3-3xy^2$ is the real part of an analytic function. (i) Find $v$. Reconstruct $f(z)$. Verify that $u$ and $v$ are harmonic. (ii) Repeat for the case $v=e^{-y}\sin x$. (iii) You are given $u=x^3-3x^2y$ and asked to find $v$. You run into real problems. Why?
+\end{problem}
+
+\begin{problem}{6.1.13}
+Prove that $(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2})\lvert f(z)\rvert^2=4\lvert f'(z)\rvert^2$.
+\end{problem}
+
+\begin{problem}{6.1.14}
+Given that $(u,v)$ form a harmonic pair, show without brute force that $2uv$ and $u^2-v^2$ are also such a pair.
+\end{problem}
+
+\section{Analytic Functions Defined by Power Series}\label{sec:6.2}
+We can build any number of analytic functions by simply writing down any expression that involves just $z$. Take for example the function
+\begin{equation}
+f(z)=z^2+z \eqn{6.2.1}
+\end{equation}
+which assigns definite values to each complex number $z$. For example at the point $z=3+4i$, $f(z)=-4+28i$.
+
+This is a special case of $n$-th order polynomials $P_n(z)$
+\begin{equation}
+P_n(z)=a_0+a_1z+\ldots+a_nz^n \eqn{6.2.2}
+\end{equation}
+which will obey the CRE for any finite $z$. Equivalently they will have well-defined derivatives for all finite $z$. They will however misbehave as we approach infinity: the $n$-th order polynomial will (mis)behave as $z^n=r^ne^{in\theta}$ blowing up in different ways in different directions.
+
+Now we turn to a very important notion: analytic functions defined by \emph{infinite series.} As a prelude we must discuss the notion of convergence of complex series.
+\begin{definition}{6.6}
+The infinite series of complex terms $a_n$,
+\begin{equation}
+S=\sum_0^\infty a_n, \eqn{6.2.3}
+\end{equation}
+is said to converge if its real and imaginary parts, i.e., the series that sum the real and imaginary parts of $a_n$, converge.
+\end{definition}
+% Source PDF 127
+\noindent\origpage{117}%
+Since we already know how to test real series for convergence, no new tools are needed. Consider for example
+\begin{equation}
+S=\sum_0^\infty(2^{-n}+ie^{-n})=\sum_0^\infty 2^{-n}+i\sum_0^\infty e^{-n}. \eqn{6.2.4}
+\end{equation}
+The ratio rest on the real and imaginary parts show that both converge (being geometric series with $r<1$) and the full series itself converges to
+\begin{equation}
+S=\frac{1}{1-1/2}+\frac{i}{1-e^{-1}}. \eqn{6.2.5}
+\end{equation}
+
+Recall that in the case of real series, we introduced a more stringent notion of \emph{absolute convergence}: the series converged absolutely if it converged upon replacing each term by its absolute value. A similar notion exists here as well:
+\begin{definition}{6.7}
+The series
+\[
+S=\sum_0^\infty a_n
+\]
+is said to converge absolutely if
+\begin{equation}
+S=\sum_0^\infty\,\lvert a_n\rvert \eqn{6.2.6}
+\end{equation}
+does, i.e., if
+\begin{equation}
+r=\lim_{n\to\infty}\frac{\lvert a_{n+1}\rvert}{\lvert a_n\rvert}<1. \eqn{6.2.7}
+\end{equation}
+\end{definition}
+\noindent Since the real or imaginary part of a complex number is bounded in magnitude by its absolute value, both the real and imaginary sums are dominated by the series with absolute values. Thus a series which converges absolutely also converges.
+
+\begin{problem}{6.2.1}
+Show why the absolute value of a sum of complex numbers is bounded by the sum of their absolute values. You may do this algebraically (in which case it is better to square both sides of the inequality) or by graphical arguments, i.e., by viewing the sum as addition of arrows in the complex plane. In the first approach you may want to start with a sum with just two numbers if you are having trouble.
+\end{problem}
+
+In the real case, absolute convergence meant that the series converged even without relying on cancellations between positive and negative terms in the series. Here it means that even if all the complex numbers in the sum (which can be viewed as vectors in the plane pointing in different directions) were lined up along the real axis, the sum would still converge.
+
+% Source PDF 128
+\origpage{118}%
+Let us now turn to the power series
+\begin{equation}
+S=\sum_0^\infty a_nz^n. \eqn{6.2.8}
+\end{equation}
+This clearly defines an analytic function as long as the series converges. \emph{We shall be only interested in absolute convergence.} This in turn means that
+\begin{equation}
+\lvert z\rvert<R=\lim_{n\to\infty}\frac{\lvert a_n\rvert}{\lvert a_{n+1}\rvert} \eqn{6.2.9}
+\end{equation}
+where $R$ is now called the \emph{radius of convergence} since the series converges for all $z$ lying strictly inside a circle of radius $R$ centered at the origin. (This is to be compared to real series which converge in an interval $\lvert x\rvert<R$.) We could similarly consider series
+\begin{equation}
+S=\sum_0^\infty a_n(z-z_0)^n \eqn{6.2.10}
+\end{equation}
+which would converge within a circle of radius $R$ centered at $z_0$. In our discussions we will typically choose $z_0=0$.
+
+As a concrete example, consider the series with all $a_n=1$, which clearly has $R=1$. Within this radius we can sum the series. That is
+\begin{equation}
+f(z)=1+z+z^2+\cdots\quad(\lvert z\rvert<1). \eqn{6.2.11}
+\end{equation}
+is a well-defined number for each $z$ within the unit disk, the number being the value of the convergent infinite sum at each value of $z$. In the present case we have the luxury of knowing this limiting value in closed form. Using the trick for summing a geometric series from Chapter~\chr{4}, we see that the partial sum with $N$ terms is
+\[
+\frac{1-z^{N+1}}{1-z}
+\]
+so that if $\lvert z\rvert<1$, we may drop $z^{N+1}$ as $N\to\infty$ and obtain
+\begin{equation}
+f(z)=\frac{1}{1-z}. \eqn{6.2.12}
+\end{equation}
+Thus for example, the series will sum to $3/2$ at the point $z=1/3$ or to $\frac{1}{1-(1/2+i/2)}=1+i$ at $z=(1+i)/2$.
+
+Notice that Eqn.~\er{6.2.8} is just a Taylor series at the origin of a function with $f^n(0)=a_nn!$. (Verify this by taking the $n$-th derivative and then setting $z=0$.) Every choice we make for the infinitely many variables $a_n$, defines a new function with its own set of derivatives at the origin. Of course this defines the function only within the radius of convergence. Later we shall see how we can go beyond this initial circle. For the present let us take series for other known functions of real
+% Source PDF 129
+\origpage{119}%
+variables and define complex functions, being content to work within this circle of convergence. As a concrete example consider
+\begin{equation}
+e^x=\sum_0^\infty\frac{x^n}{n!} \eqn{6.2.13}
+\end{equation}
+which corresponds to the choice $a_n=1/n!$. We now replace $x$ by $z$ and obtain a new function which we call $e^z$:
+\begin{equation}
+e^z=\sum_0^\infty\frac{z^n}{n!}. \eqn{6.2.14}
+\end{equation}
+
+The radius of convergence of the series for $e^z$ is seen to be infinite since the coefficients are just those of $e^x$. \emph{Thus the exponential function is defined by this series for all finite $z$.} For example its value at the point $z=3+4i$ is $e^{3+4i}=e^3e^{4i}=e^3(\cos 4+i\sin 4)$.
+
+What can we say about this function other than the fact that on the real axis it reduces to $e^x$?
+
+It obeys
+\begin{equation}
+\od{e^z}{z}=e^z \eqn{6.2.15}
+\end{equation}
+(as is clear from differentiating the series and noting that the derivative also has infinite radius of convergence).
+
+Next it satisfies
+\begin{equation}
+e^{z_1}\cdot e^{z_2}=e^{z_1+z_2} \eqn{6.2.16}
+\end{equation}
+as can be seen by comparing the product of the Taylor series of the factors on the left-hand side to the series for the term on the right, to any order. Equivalently consider the function $e^ze^{a-z}$ which has zero derivative as per the product and chain rules. It is therefore a constant, the constant value is $e^a$ as can be seen at $z=0$. Thus $e^ze^{a-z}=e^a$. Calling $z$ as $z_1$, $a-z$ as $z_2$, we get the advertised result.
+
+We now go on and define trigonometric and hyperbolic functions in the same way:
+\begin{align}
+\sin z &= \sum_0^\infty(-1)^n\frac{z^{2n+1}}{(2n+1)!} \eqn{6.2.17}\\
+\cos z &= \sum_0^\infty(-1)^n\frac{z^{2n}}{(2n)!} \eqn{6.2.18}\\
+\sinh z &= \sum_0^\infty\frac{z^{2n+1}}{(2n+1)!} \eqn{6.2.19}\\
+\cosh z &= \sum_0^\infty\frac{z^{2n}}{(2n)!} \eqn{6.2.20}
+\end{align}
+
+% Source PDF 130
+\origpage{120}%
+Let us take a look at these series. We notice that these functions are related to the exponential function in the same way as they were in the real case. For example
+\begin{gather}
+\cos z=\frac{e^{iz}+e^{-iz}}{2}, \eqn{6.2.21}\\
+\sin z=\frac{e^{iz}-e^{-iz}}{2i} \eqn{6.2.22}
+\end{gather}
+and likewise for the hyperbolic functions. We shall see towards the end of this chapter that this fact has a very general explanation.
+
+The series above also have $R=\infty$, as can be seen by the ratio test or by appealing to their relation to the exponential series which is defined for all finite $z$.
+
+What are the properties of the trigonometric and hyperbolic function in the complex plane? Is it true for example that
+\begin{equation}
+\cos^2z+\sin^2z=1 \eqn{6.2.23}
+\end{equation}
+even for complex $z$? In the case of real $z$, we could relate these functions to sides of a right triangle, use the Pythagoras theorem, and prove the result. Clearly this does not work when the angle $z$ is complex; we have to rely on the series that define them. While squaring and adding the two series (and keeping as many terms as we want), will provide circumstantial evidence, it is much easier to relate them to exponentials and argue as follows:
+\begin{align}
+\cos^2z+\sin^2z &= \left[\frac{e^{iz}+e^{-iz}}{2}\right]^2+\left[\frac{e^{iz}-e^{-iz}}{2i}\right]^2 \notag\\
+ &= \frac{e^{2iz}+e^{-2iz}+2-e^{2iz}-e^{-2iz}+2}{4}=1. \eqn{6.2.24}
+\end{align}
+
+All the usual properties of these functions are likewise preserved under extension to the complex plane. A few are taken up in the exercises below.
+
+\begin{problem}{6.2.2}
+Show that the hyperbolic functions obey $\cosh^2z-\sinh^2z=1$ by writing the functions in terms of exponentials.
+\end{problem}
+
+\begin{problem}{6.2.3}
+Argue that the old formula for $\sin(z_1+z_2)$ must be valid for complex arguments by writing $\sin z$ in terms of exponentials. Find the real part, imaginary part, and modulus of $\sin(x+iy)$. Where all does the function vanish in the complex plane?
+\end{problem}
+
+\begin{problem}{6.2.4}
+Locate the zeros in the complex plane of $\sin z$, $\cos z$, $\sinh z$, and $\cosh z$. A suggestion: work with the exponential function as far as possible.
+\end{problem}
+
+% Source PDF 131
+\origpage{121}%
+\begin{problem}{6.2.5}
+Show that $\lvert\sin z\rvert^2=\sin^2x+\sinh^2y$ and $\lvert\cos z\rvert^2=\cos^2x+\sinh^2y$. What does this tell you about the zero's of $\sin z$?
+\end{problem}
+
+\begin{problem}{6.2.6}
+Show that the solutions to $\sin z=5$ are $z=\frac{\pi}{2}+2n\pi+i\cosh^{-1}5$
+\end{problem}
+
+There are also new insights we get in the complex plane. For example we know that for $z=x$, sines and cosines are just shifted versions of each other: $\sin x=\cos(x-\pi/2)$. What one function does here, the other does at a related point. Now we learn that the hyperbolic and trigonometric functions are similarly related:
+\begin{gather}
+\cos iz=\cosh z \eqn{6.2.25}\\
+\sin iz=i\sinh z, \eqn{6.2.26}
+\end{gather}
+i.e., what the trigonometric functions do on the real axis, the hyperbolic functions do on the imaginary axis and vice versa.
+
+So far we have focused on functions (related to $e^z$) whose Taylor series at the origin converged for all finite $z$. Thus our detailed knowledge at the origin sufficed to nail them down in the entire complex plane. But this is not generic. Consider the function $f(z)=1/(1-z)$ whose series $1+z+z^2+\ldots$ converges only for $\lvert z\rvert<1$. How are we to give a meaning to the function outside the unit disc? The closed form of the function tells us the function certainly can be defined outside the unit disc and that its only genuine problem is at $z=1$ where it has a pole. Suppose we were not privy to this closed form. Could we, armed with just the Taylor coefficients at the origin, reconstruct the function, say at $z=2$ where it has the value $-1$? The answer is affirmative and relies on \emph{Analytic Continuation}, which will be discussed towards the end of this chapter.
+
+\bigskip
+\finehead{The logarithm}
+Now we turn to another function in the complex plane, the logarithm. Recall that when we first discussed logarithms, it was pointed out that we could not define the log of a negative number since there was no real number whose exponential was negative. Clearly all this is changed if we admit complex numbers, since we have for example $e^{i\pi}=-1$. Let us consider the ln function defined by its series
+\begin{equation}
+\ln(1+z)=\sum_1^\infty\frac{(-1)^{n+1}}{n}z^n \eqn{6.2.27}
+\end{equation}
+which defines a function within a circle of radius 1. (At the circumference is a branch point, to be discussed later.) Within this circle, the ln and exponential functions are inverses, that is to say, $e^{\ln(1+z)}=1+z$.
+
+\begin{problem}{6.2.7}
+Verify $e^{\ln(1+z)}=1+z$ to order $z^3$ by using the respective series.
+\end{problem}
+% Source PDF 132
+\noindent\origpage{122}%
+The equality of these two functions ($e^{\ln(1+z)}=1+z$) within the circle tells us they are forever equal, a point that will be elaborated on towards the end of this chapter. Replacing $1+z$ by $z$ everywhere we have
+\begin{equation}
+e^{\ln z}=z. \eqn{6.2.28}
+\end{equation}
+We originally introduced the ln function in our quest for arbitrary real powers of any given number. We found
+\begin{equation}
+a^x=e^{x\ln a}. \eqn{6.2.29}
+\end{equation}
+Since we could evaluate both the ln and exponential functions to any desired accuracy via their series, we could give an operational meaning to $a^x$.
+
+Let us now try to see how all this goes in the complex plane, first without invoking the logarithm. Let us begin with the square root of $z=re^{i\theta}$. It is clearly that number, which on multiplying by itself, gives us $z$. Since this process squares the modulus and doubles the phase,
+\begin{equation}
+z^{1/2}=r^{1/2}e^{i\theta/2} \eqn{6.2.30}
+\end{equation}
+does the job. Now let $z=4$. The above answer gives us $z^{1/2}=2$, which is fine. But we also know that there is one more solution, namely $-2$. How does that emerge from this approach? Perhaps, with the advent of complex numbers there are even more solutions for the square root?
+
+Starting with the former question, we first observe that we can write $z$ in two equivalent ways:
+\begin{equation}
+z=re^{i\theta}=re^{i\theta+2\pi i} \eqn{6.2.31}
+\end{equation}
+since adding $2\pi i$ to the phase does not affect anything. (Recall Euler's formula and the period of the sines and cosines.) But the second version gives us the other square root, for when we halve the phase there, we get an extra $\pi$, leading to
+\begin{equation}
+z^{1/2}=r^{1/2}e^{i\theta/2+i\pi}=-r^{1/2}e^{i\theta/2} \eqn{6.2.32}
+\end{equation}
+since $e^{i\pi}=-1$. What if we continue and start with $z=r\exp(i\theta+4\pi i)$? We do not get any new answers since halving this phase adds an extra $2\pi i$ to the phase in the square root and that makes no difference even to the square root. Thus a complex number has only two square roots. Let us ponder on this, focusing on the case $r=1$, i.e., the unimodular numbers, since $r\to r^{1/2}$ in all cases. Our starting number is $exp(i\theta)$, which makes an angle $\theta$ with the $x$ axis. One of its roots makes half the angle, so that when squared, it gives us the original number. The other has half the angle plus $\pi$, which puts it at the diametrically opposite point. When squared, doubling the $\pi$ becomes unobservable and we end up where we did when we squared the other root.
+
+It is clear what happens when we consider the cube root. There will be three of them. The first will have one-third the phase of $z$. The other two will be rotated
+% Source PDF 133
+\origpage{123}%
+by 120 degrees $(2\pi/3)$ and 240 degrees $(4\pi/3)$ relative to the first. These extra phase factors, which distinguish the roots, will all become invisible when the cube is taken.
+
+Let us consider as an example the cube roots of 8. By the preceding discussion, they are
+\begin{equation}
+z_1=2\qquad\quad z_2=2e^{2\pi i/3}=-1+i\sqrt{3}\qquad\quad z_3=2e^{-2\pi i/3}=-1-i\sqrt{3}. \eqn{6.2.33}
+\end{equation}
+The roots are plotted in Fig.~\fr{6.1}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-01}
+  \figcaption{6.1}{The three cube roots of $z=8$. Note that all have length 2 and phases that equal 0 modulo $2\pi$ when tripled.}
+\end{figure}
+
+\begin{problem}{6.2.8}[Important]
+Verify that the cubes of the roots of $8$ (in cartesian form) in the preceding equation indeed give $8$.
+\end{problem}
+\noindent Consider the function $f(z)=z^{1/2}$. Let us visualize at each point $z$ the associated value of the function. Starting with the real branch $f=\sqrt{r}$ on the positive real axis, let us go around the origin along the path $z=re^{i\theta}$. As we traverse this path, $f$ is given by $\sqrt{r}e^{i\theta/2}$. When we describe a full circle and return to the starting point, $f$ returns to the other root, $\sqrt{r}e^{i\pi}$. Thus the function is multiple valued: as we go around the branch point at the origin, $f$ changes from one branch to the other. Likewise, the function $\sqrt{1-z}$ has a branch point at $z=1$. Its Taylor series about the origin, which goes as
+\begin{equation}
+f(z)=1-\frac{1}{2}z-\frac{1}{8}z^2+\cdots \eqn{6.2.34}
+\end{equation}
+breaks down on the unit circle. This is because this power series of single valued terms cannot possibly reproduce the double-valuedness around the branch point.
+
+% Source PDF 134
+\origpage{124}%
+\begin{problem}{6.2.9}
+What do the $N$ roots of unity look like? Write down explicit cartesian forms for the sixth roots. What is the sum of all the six roots?
+\end{problem}
+
+\begin{problem}{6.2.10}
+Find the roots of $z^2-(15+9i)z+(16+63i)$. (Hint: the radical contains a perfect square.)
+\end{problem}
+
+Let us see how the multiple roots of a complex number emerge from the logarithm. Suppose we write
+\begin{equation}
+z=e^{\ln z} \eqn{6.2.35}
+\end{equation}
+and say
+\begin{equation}
+z^{1/N}=e^{\frac{1}{N}\ln z}; \eqn{6.2.36}
+\end{equation}
+where does the multiplicity of roots arise? It must come from the logarithm. What is $\ln z$? In polar form,
+\begin{equation}
+\ln z=\ln r+i\theta. \eqn{6.2.37}
+\end{equation}
+But we can add any integral multiple of $2\pi$ to the phase of $z$ without affecting it. But each such choice gives a different value for the logarithm:
+\begin{equation}
+\ln z=\ln r+i(\theta+2\pi n) \eqn{6.2.38}
+\end{equation}
+One says that there are infinitely many \emph{branches} of the logarithm. Thus there is no unique value associated with the logarithm of a given number---there is a lot of latitude! Why were we denied this freedom (along with many others) in high school? Because back then we insisted that the log be real, and there is just one branch. Stated differently, we asked for example: to what power must we raise $e$ to get say, 10? The answer was: roughly $2.303$. But there are other answers such as $2.303+2\pi i$.
+
+The function $\ln z$ clearly has a problem at the origin since $\ln z\to-\infty$ as we approach the origin from the right. But the problem there is not a pole but a branch point. By this one means the following. Start at $z=2$. Choose the branch which is real, i.e., has $\ln 2=.693$. Move along a circle of radius 2 and follow what is happening to the $\ln z$ function. Its real part will be fixed at $.693$ while its imaginary part will grow from $0$ to $2\pi$ as we return to our starting point. Thus the function does not have a unique value at every point in the plane: each time we go around the origin, the imaginary part of the logarithm goes up by $2\pi$. Note that a circuit that does not enclose the origin does not produce this effect. We say the function is multiple valued and that the origin is a branch point. To keep the function single valued, we must draw a line from the origin to infinity and agree never to cross it.
+
+Let us now see how the multiplicity of the logarithm leads to $N$ distinct $N$-th roots of $z$:
+% Source PDF 135
+\origpage{125}%
+\begin{align}
+z^{1/N} &= \exp\left[\frac{1}{N}\ln z\right] \eqn{6.2.39}\\
+ &= \exp\left[\frac{1}{N}[\ln r+i(\theta+2\pi n)]\right] \eqn{6.2.40}\\
+ &= r^{1/N}\exp\left[\frac{i\theta}{N}\right]\exp\left[\frac{2\pi in}{N}\right]\qquad[n=0,1,\ldots N-1]. \eqn{6.2.41}
+\end{align}
+
+We limit $n$ to take only $N$ values since after that we start repeating ourselves. This is a special property of the $N$-th root. We do not find this in the general case we now turn to: complex powers of complex numbers. We define these by
+\begin{equation}
+z^a=e^{a\ln z}. \eqn{6.2.42}
+\end{equation}
+Since the exponential and ln function are defined by their series, the above expression has an operationally well-defined meaning. This power $z^a$ can have infinitely many values because adding $2n\pi i$ to $\ln z$ upstairs can affect the left-hand side since $2n\pi a$ need not be a multiple of $2\pi$ for any $n$.\fn{Consider for example $(3+4i)^i=\exp[i(\log 5+i(2\pi n+\arctan(4/3))]=\exp[-(2\pi n+\arctan(4/3))]\exp[i\log 5]$ which has infinitely many values, one for each integer $n$.} That is the bad news. The good news is that it is still a complex number! By this I mean the following. We did not go looking for complex numbers. They were thrust upon us when we attempted to solve equations such as $x^2+1=0$, written entirely in terms of real numbers. Thus it is entirely reasonable to ask if equations with complex coefficients will force us to introduce something more bizarre. How about complex roots or powers of complex numbers? \emph{The answer to all this is that we will never go outside the realm of complex numbers by performing any of the algebraic operations of adding, multiplying, and taking roots.}
+
+There are however other ways to generalize complex numbers. We can look for some hyper-complex numbers $h$ which have several distinct separable parts (like the real and imaginary parts), absolute values which are real and nonnegative and vanish only if all components do, and multiply when the numbers are multiplied; and for which division by nonzero $h$ makes sense. There are two extensions possible: quaternions (which can store four bits of information but do not commute in general under multiplication, $h_1h_2\neq h_2h_1$) and octonions (which store eight pieces of information and are not even associative, i.e., $(h_1h_2)h_3\neq h_1(h_2h_3)$).
+
+\begin{problem}{6.2.11}
+Write down the two square roots of (i) $i$ and (ii) $3+4i$ in cartesian form.
+\end{problem}
+
+\begin{problem}{6.2.12}
+Find all the roots of $e^z+2=0$.
+\end{problem}
+
+% Source PDF 136
+\origpage{126}%
+\begin{problem}{6.2.13}
+Express the following in cartesian form: (i) $3^i$, (ii) $\ln\frac{1+i}{1-i}$. First express in polar form and take the square roots of: (iii) $(3+4i)(4+3i)$, (iv) $\frac{1+i\sqrt{3}}{1-i\sqrt{3}}$.
+\end{problem}
+
+\begin{problem}{6.2.14}
+(i) Find the roots of $z^4+2z^2+1=0$. How many roots do you expect? (ii) Repeat with $z^6+2z^3+1$.
+\end{problem}
+
+\begin{problem}{6.2.15}
+Write $1+i$ in polar form and find its cube roots in cartesian form. Check that their cubes do give the original number.
+\end{problem}
+
+\begin{problem}{6.2.16}
+Give all the values of $i^i$.
+\end{problem}
+
+\section{Calculus of Analytic Functions}\label{sec:6.3}
+Consider first the derivative of functions represented by infinite series. As in the real case, the function and the series are fully equivalent within the circle of convergence. If we multiply the series for two function we will get the series for the product function assuming we are within the common domain of convergence for all three.
+
+We will now argue that a \emph{power series may be differentiated term by term to obtain another series with the same radius of convergence.} The new series will converge to the derivative of the original function. Why is this true? Suppose
+\begin{align}
+f(z) &= \sum_0^\infty a_nz^n\ \text{ and} \eqn{6.3.1}\\
+\lim_{n\to\infty}\left\lvert\frac{a_n}{a_{n+1}}\right\rvert &= R. \eqn{6.3.2}
+\end{align}
+Consider now the term-by-term differentiation of the series. This sends $a_nz^n$ to $na_nz^{n-1}$ and $R\to\lim_{n\to\infty}R\frac{n}{n+1}=R$. What goes for the first derivative goes for all higher ones, since convergence properties of $f$ are clearly inherited by its derivative, which passes it on to the next, and so on.
+
+\begin{problem}{6.3.1}
+Verify that the derivative of the series for $\ln(1+z)$ gives the series for $1/(1+z)$. Verify that the derivative of the sine is the cosine by looking at the series. Make sure $R$ is the same for the function and the derivative.
+\end{problem}
+
+Consider now Fig.~\fr{6.2}A and the integration of a function $f(z)$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-02}
+  \figcaption{6.2}{Integration in the complex plane. (A) Here we observe that the integral along the closed path from $z_1$ to $z_2$ and back, is the difference of two integrals, in which we go from $z_1$ to $z_2$ along the two paths joining these end points. Thus if the integral on the loop vanishes, the integral along the two paths are equal. (B) Here we see that the sum of the integrals around two adjacent rectangles is the integral along a large one formed by gluing them and deleting the common edge. (C) We see how the (counterclockwise) integral around some closed contour is equal to the integral (counterclockwise) around the tiny rectangles that tile it. (D) The infinitesimal rectangle around which the analytic function is to be integrated. Since this vanishes by CRE, so does the integral around any bigger loop in the domain of analyticity.}
+\end{figure}
+
+We now define the integral of analytic functions in analogy with the real integral. First we pick two end points $z_1$ and $z_2$ in the complex plane. \emph{These two
+% Source PDF 137 (Fig. 6.2 only)
+\origpage{127}%
+% Source PDF 138
+\origpage{128}%
+can however be joined by a variety of paths, a freedom we did not have with a real variable.} So we pick some path $P_{12}$. We then chop this path into infinitesimal bits. We sum $f(z)\Delta z$ over all the segments, where $\Delta z=\Delta x+i\Delta y$ is the change in $z$ between the beginning and end of each segment. In the usual limit of vanishing $\Delta z$ we obtain the integral
+\begin{equation}
+F(z_1,z_2,P)=\int_{z_1}^{z_2}f(z)\,dz. \eqn{6.3.3}
+\end{equation}
+
+Let us perform one such integral. Let
+\begin{equation}
+f(x,y)=u(x,y)+iv(x,y) \eqn{6.3.4}
+\end{equation}
+be an analytic function. Let us consider the integral of this function from the origin to the point $z=1+i$ along some path. How is this path to be specified? A standard way is to parametrize points on it with a parameter, say $t$ and specify how $x$ and $y$ depend on $t$ as we move along the path. (You may think of $t$ as the time and the path as the trajectory of a fictitious particle as it moves along the plane from the origin to $(x=y=1)$. Here is a sample:
+\begin{align}
+x &= t^2 \eqn{6.3.5}\\
+y &= t^3 \eqn{6.3.6}
+\end{align}
+which describes motion along the curve $y=x^{3/2}$. As $t$ varies from 0 to 1, the point moves from the origin to $(x=y=1)$. As $t$ changes by $dt$, $z$ changes by
+\begin{equation}
+dz=dx+idy=(\od{x}{t}+i\od{y}{t})dt=[2t+3t^2i]dt \eqn{6.3.7}
+\end{equation}
+and the integral is just an ordinary integral over $t$:
+\begin{equation}
+F(z_1,z_2,P)=\int_0^{1+i}f(z)\,dz=\int_0^1[u(t^2,t^3)+iv(t^2,t^3)][2t+3t^2i]\,dt. \eqn{6.3.8}
+\end{equation}
+To proceed, we need to assume specific forms for $u$ and $v$. Let us say
+\begin{equation}
+u(x,y)=x^2-y^2\qquad v(x,y)=2xy. \eqn{6.3.9}
+\end{equation}
+Then
+\begin{equation}
+\int_0^{1+i}f(z)\,dz=\int_0^1[t^4-t^6+2it^5][2t+3t^2i]\,dt=-\frac{2}{3}+\frac{2}{3}i. \eqn{6.3.10}
+\end{equation}
+
+In some cases we can use $x$ or $y$ itself as a parameter instead of $t$. For example in the path $x=t,\ y=t^2$, we can get rid of $t$ and use just $x$: thus the path is given by $y=x^2$, on this path $dz=dx+i2xdx$ and $f(x,y)=f(x,x^2)$.\fn{Note that the integral is independent of the parametrization. Thus $x=4t^2,y=8t^3$ with $[0\leq t\leq 1/2]$ is also path $y=x^{3/2}$ joining the origin to $(1,1)$ and will give the same answer as Eqns.~(\ern{6.3.5}--\ern{6.3.6}).}
+
+% Source PDF 139
+\origpage{129}%
+Consider now a function which is analytic inside a \emph{simply connected domain $\mathcal{D}$.} We will now see that
+\begin{theorem}{6.1}
+The integral of $f(z)$ within a simply-connected domain $\mathcal{D}$ depends only on the end points and is path-independent.
+\end{theorem}
+
+\proofhead Let us first understand the condition ``simply connected'': it means that any closed curve in $\mathcal{D}$ must be contractible to a point without leaving $\mathcal{D}$. Thus the interior of a circle (or any smooth deformation of it) is simply connected whereas an annulus is not: a loop going all the way around cannot be collapsed to a point without leaving the domain.
+
+The proof will be provided in two stages.
+
+\emph{First it will be shown that}
+\begin{equation}
+\oint_{C\in D}f(z)\,dz=0 \eqn{6.3.11}
+\end{equation}
+\emph{which means the integral of $f$ around any closed path $C$ entirely in $\mathcal{D}$ vanishes.} Given this fact consider part A of Fig.~\fr{6.2}, which shows a closed contour with two points on it called $z_1$ and $z_2$. Clearly
+\begin{equation}
+\oint_C=\int_{P_{12}}+\int_{P'_{21}}=0\ \text{(given)} \eqn{6.3.12}
+\end{equation}
+which states that the closed contour equals the path from 1 to 2 along $P$ and back from 2 to 1 along $P'$. Using the fact that the integral changes sign when we reverse the path (since every $dz$ goes to $-dz$), we may rewrite the above equation as
+\begin{equation}
+\int_{P_{12}}=\int_{P'_{12}} \eqn{6.3.13}
+\end{equation}
+by reversing the path $P'$. This is the advertised result: the integral depends on only the end points and not the path if the integral on any closed loop vanishes. The converse is also true: if the integral is the same on all paths with the same end points, the integral around any closed path is zero. The proof is obtained by running the above proof backwards.
+
+We now have to prove Eqn.~\er{6.3.11}. We use the following general argument. Consider a rectangle $R$ obtained by gluing together two smaller rectangles $R_1$ and $R_2$ so that they share a common edge, as shown in part B of Fig.~\fr{6.2}, where the rectangles are slightly displaced for clarity. The integral of $f$ around the perimeter of $R$ equals the sum of the integrals around $R_1$ and $R_2$, all integrals being done counter-clockwise. This follows from the fact that when we add the separate contributions from the two rectangles, the common edge occurs twice, with opposite sign, since it's traversed in opposite directions.
+
+By gluing together more and more rectangles we will continue to find that the shared edges cancel, leaving behind only the exposed edges, i.e., the edges
+% Source PDF 140
+\origpage{130}%
+that line the perimeter of the composite object they form. \emph{Conversely, the integral around a closed curve is the sum of the contributions from smaller pieces that tile the interior of the given contour.} If we make these pieces arbitrarily small we can use them to tile the area enclosed by any contour $C$. This is schematically shown in part C of the figure. Thus to find the integral of $f$ around $C$, we need to know the integral around the tiny tiles that make up the area. We will now show that for an analytic function the contribution from every tiny rectangle is zero, which establishes our claim.
+
+Now to furnish this last link in our arguments, let us turn to part D of the figure wherein an infinitesimal rectangle is magnified for our benefit. The integral has four contributions from the four sides. Let us pair the contributions from segments $I$ and $III$ (which run in opposite directions) as follows:
+\begin{align}
+I+III &= \int_x^{x+dx}f(x,y)\,dx-\int_x^{x+dx}f(x,y+dy)\,dx \eqn{6.3.14}\\
+ &= \int_x^{x+dx}(-\pd{f(x,y)}{y}dy)\,dx \eqn{6.3.15}\\
+ &= -\pd{f(x,y)}{y}dx\,dy+O(\text{cubic}) \eqn{6.3.16}
+\end{align}
+In the penultimate equation we have used the definition of the partial derivative, while in the last we have used the fact that the integral of a function over an infinitesimal segment equals the integrand times the length of the segment. Where should the partial derivative be evaluated? The answer is: anywhere in the rectangle. The difference between any two choices will be proportional to the shift in location and make a contribution that is cubic in the differentials since we already have a factor $dxdy$. (Here is where we assume the continuity of the derivatives.) However in the sum over tiny areas (which will give the integral around the bounding contour $C$) only the contribution proportional to the area itself $(dx\,dy)$ will survive, (becoming the double integral over the enclosed area in the limit of infinitesimal areas) while higher powers will not. Recall the integral over a function of one variable where we divide the interval into $N$ slices of width $dx$ and form the product $f(x)dx$ in each slice and sum over slices. Assume each slice is of the same width for this argument. One can ask where within the slice the $x$ in $f(x)$ lies. We saw that it does not matter in the limit $N\to\infty$ and $dx\to 0$. If we expanded $f$ in a Taylor series at the left end of the interval $x=x_L$, $f(x)=f(x_L)+f'(x_L)(x-x_L)+\ldots$, and use $f(x_L)$ the additional terms shown are seen to be at least of order $f'(x_L)dx^2$ in each interval. In the limit $dx\to 0$, the sum over $fdx$ will approach the area and terms like $f'dx^2$ will be of order $dx\simeq 1/N$ times the area and vanish in the limit. In other words, although $dx$ and $dx^2$ are both going to zero, the former is going to zero as $1/N$ and is precisely compensated by the corresponding increase in $N$, the number of intervals or the number of terms in the sum, while the latter is going as $1/N^2$ and cannot be
+% Source PDF 141
+\origpage{131}%
+compensated by the growth in $N$. Likewise in our problem, $dx\,dy$ decreases like $1/N$, $N$ being the number of tiny squares, while $dx^2\,dy$ falls faster and make no contribution in the limit we are taking.
+
+Adding now the similar contribution from sides $II$ and $IV$, we find
+\begin{align}
+\oint &= I+III+II+IV \eqn{6.3.17}\\
+ &= (-f_y+if_x)dxdy \eqn{6.3.18}\\
+ &= [(-u_y-iv_y)+i(u_x+iv_x)]\,dxdy \eqn{6.3.19}\\
+ &= 0\text{ by Cauchy--Riemann. }\proofend \eqn{6.3.20}
+\end{align}
+
+\begin{problem}{6.3.2}
+Calculate the integral of $f=(x+iy)^2$ around a unit square with its lower left corner at the origin and obtain zero as you must.
+\end{problem}
+\noindent Let us explore the fact that the integral of $f(z)$ is path independent within the domain of analyticity. Consider the simple case of integrating $f(z)=z^2$ from the origin to the point $1+i$. Since $f$ is analytic for all finite $z$, we know the answer is the same for any path in the finite plane connecting these points. Let us try three paths. First let us go along the $x$-axis to $1+0i$, then up to $1+i$. In the first part $f=x^2-y^2+2ixy=x^2$ and $dz=dx+idy=dx$. Doing the $x$ integral gives
+\begin{equation}
+\int_0^1x^2\,dx=1/3. \eqn{6.3.21}
+\end{equation}
+In the second part $x=1$ and $y$ varies from 0 to 1 and $dz=dx+idy=idy$. Thus it contributes
+\begin{equation}
+\int_0^1(1^2-y^2+2i\cdot1\cdot y)i\,dy=i(\frac{2}{3}+i) \eqn{6.3.22}
+\end{equation}
+giving a total of $\frac{2}{3}(i-1)$. We have already seen that the same result obtains on the path $y=x^{3/2}$. The same result will obtain if we first go up the $y$-axis to $i$ and then turn right or go along the line at $45^\circ$, in which case we can write (since $x=y$), $f=x^2-x^2+2ixx$, $dz=dx(1+i)$. Having written everything in terms of $x$, we can do the $x$-integration from 0 to 1 and get the same result.
+
+\begin{problem}{6.3.3}
+Verify that the last two methods reproduce the answer derived above.
+\end{problem}
+\noindent There is a short cut for doing this. That is to treat $z$ just like we treat $x$ and write
+\begin{align}
+\int_{z_1}^{z_2}z^2\,dz &= \left.\frac{z^3}{3}\right|_{z_1}^{z_2} \eqn{6.3.23}\\
+ &= \frac{(1+i)^3}{3}=\frac{2}{3}(i-1) \eqn{6.3.24}
+\end{align}
+% Source PDF 142
+\origpage{132}%
+which reproduces the earlier result. This is not an accident. More generally we can assert that
+\begin{equation}
+\int^zf(z')\,dz'=F(z) \eqn{6.3.25}
+\end{equation}
+\emph{where $F(z)$ is any function whose derivative is $f(z)$.} The proof is as in the case of real integrals. We take the derivative of $F(z)$ by changing the upper limit by $dz$. The increment is then $f(z)dz$ and it follows $f=\od{F}{z}$. Thus $F(z)$ gives the right dependence of the integral on the upper limit. (The answer does not depend on the direction in which we change the upper limit. Thus $F$ has a nice direction-independent derivative at $z$ as an analytic function should.) The above $F$ is an indefinite integral; there is a free parameter in its definition corresponding to the free lower limit in the integral, just as in real integrals. \emph{But the possible dependence on path is gone, given the path independence of such integrals. Thus any two indefinite integrals can only differ by a constant.} Notice however that all this is true only if we are operating within $\mathcal{D}$, the domain of analyticity.
+
+\begin{problem}{6.3.4}
+Evaluate the integral of $z^2$ on a rectangular path going from $-1$ to $1$ to $1+i$ to $-1+i$ and back.
+\end{problem}
+
+\begin{problem}{6.3.5}
+Integrate $z^2-z^3$ from the origin to $1+i$ by first going to $z=1$ along the real axis and then moving vertically up. Compare to what you get going at $45^\circ$. Now compare this to the short cut in which you treat $z$ just like $x$.
+\end{problem}
+\noindent Once we know how to integrate $z^n$, we can integrate any function given by a power series. For example the integral of $1/(1+z)$ is $\ln(1+z)$. As for the constant of integration, it is chosen so that the integral vanishes when $z=0$, that is to say, the integral is from $0$ to $z$. \emph{Inside $\mathcal{D}$, the power series can be integrated term by term any number of times. The result will converge within the same $\mathcal{D}$ as can be seen by doing the ratio test.}
+
+\begin{problem}{6.3.6}
+Verify the above claim by carrying out the ratio test for the integral.
+\end{problem}
+
+\section{The Residue Theorem}\label{sec:6.4}
+We close this chapter with a very important result on the integral of a function with a pole. Consider $f(z)=1/z$ and a contour that goes around the origin along a circle of radius $r$ so that $z=re^{i\theta}$ on it. At fixed $r$, we also have $dz=re^{i\theta}i\,d\theta$. Thus
+\begin{align}
+\oint\frac{1}{z}\,dz &= \int_0^{2\pi}\frac{re^{i\theta}i\,d\theta}{re^{i\theta}} \eqn{6.4.1}\\
+ &= i\int_0^{2\pi}d\theta=2\pi i. \eqn{6.4.2}
+\end{align}
+% Source PDF 143
+\origpage{133}%
+\noindent First note that we got a nonzero integral. Are we not supposed to get zero when we integrate an analytic function around a closed loop, and isn't being an explicit function of just $z$ a criterion for analyticity? The point is that $f(z)=1/z$ is indeed a function of only $z$, but has no definite value at the origin, blowing up as we approach it, in different ways for different paths. For the theorem to work, $f$ must not only be a function of just $z$, it must have a unique and finite value. In other words, the CRE have no real meaning if $u_x$, $v_y$ etc., are infinite as is the case in our problem at the origin. It also follows that if the contour does not enclose the singular point at the origin, the integral indeed will be zero.
+
+Next note that the radius of the contour dropped out of the answer. Thus the integral is the same on circles of any radius surrounding the pole. In fact the answer is the same if we change the circle to any other shape that still encloses the origin. To understand this, start at some point $z_1$ on the circle, leave the circle in favor of another route and rejoin the circle at $z_2$, say by going along the chord joining these points. \emph{The contribution must be the same from the two paths joining $z_1$ and $z_2$ since they lie entirely within the domain of analyticity of this $f$.} Thus the integral on the circle is equal to that on the contour that differs from it between $z_1$ and $z_2$. Of course if we can do this once and get away with it, we can do it any number of times and vary the contour at will. We cannot however deform it so as to exclude the origin, for in doing so we will necessarily be dealing with two paths that enclose a nonanalytic point, i.e., two paths that do not lie entirely in $\mathcal{D}$.
+
+Consider a non-simply-connected domain $\mathcal{D}'$ that is shaped like an annulus centered at the origin, but such that the origin is excluded. The given $f$ is analytic in $\mathcal{D}'$ and yet its integral around a closed loop that goes all the way around the annulus is not zero. The reason is that the integral over this loop cannot be written as a sum over integrals around small tiles because the tiling will stop at the inner perimeter of the annulus which will be another uncanceled boundary in addition to the loop we started with.
+
+Returning to the main theme, is clear that if, for some constant $A$, we integrate $A/z$ around any contour that encloses the origin, the result will be $2\pi iA$ and that \emph{if we went around clockwise there would be a change of sign.}
+
+Consider finally a function $f$ which has several poles at points $z_i$ and a contour that encloses a subset of them. Here is an example:
+\begin{equation}
+f(z)=\frac{1}{(z+i)(z-i)}. \eqn{6.4.3}
+\end{equation}
+It has a pole at $z=\pm i$, with residues $\pm\frac{1}{2i}$. Recall that in general
+\begin{equation}
+f(z)\simeq\frac{R(z_i)}{z-z_i}\quad\text{near}\quad z=z_i \eqn{6.4.4}
+\end{equation}
+where $R(z_i)$ is the residue at the pole $z_i$. We are now ready to prove
+% Source PDF 144
+\origpage{134}%
+\begin{theorem}{6.2}\textup{\textbf{(Cauchy's Residue Theorem).}}\enspace
+If $f(z)$ is meromorphic and has only simple poles,
+\begin{equation}
+\oint_C f(z)\,dz=2\pi i\sum_{z_i\in C}R(z_i) \eqn{6.4.5}
+\end{equation}
+where $z_i\in C$ means the point $z_i$ is \emph{inside the contour} $C$ and the latter is traversed counterclockwise.
+\end{theorem}
+
+\proofhead Consider Fig.~\fr{6.3}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-03}
+  \figcaption{6.3}{Two equivalent contours. We shrink the first one to the second one without crossing any poles.}
+\end{figure}
+
+At the left we see the contour $C$ enclosing the poles marked by dots. Using the freedom to deform the contour \emph{without crossing any poles} we can modify $C$ to what we see in the top right of the figure. The circular paths around each pole can be made infinitesimal. Finally we can ignore the two way paths that connect the poles since they cancel going and coming. Thus we need to just go around each pole in an infinitesimally small circle. The contribution from each circle is deduced as follows. Given that $f$ has a pole at some $z_i$ we know that it must have the form
+\begin{equation}
+f(z)=\frac{R(z_i)}{z-z_i} \eqn{6.4.6}
+\end{equation}
+in the immediate vicinity of the pole. That is to say, the function factors into a part which has a pole $1/(z-z_i)$ and thus varies rapidly and a part (the residue) that is essentially constant over the infinitesimal circle around $z_i$. It is now clear that each pole makes a contribution that is $2\pi i$ times the residue there and Eqn.~\er{6.4.5} follows.~\proofend
+
+Once again consider $f(z)=1/[(z-i)(z+i)]$. If $C$ encloses the pole at $i$ but not the one at $-i$, the integral is $2\pi i\cdot\frac{1}{2i}$, while if it encloses the lower pole, the answer is reversed in sign. What if $C$ encloses both poles? Adding the two previous results, we get zero. This can also be obtained another way. Let us take this $C$ and go on enlarging it. The answer cannot change since we are running
+% Source PDF 145
+\origpage{135}%
+away from the only singularities the function has. But as we go to infinitely large $z$ the integrand approaches $1/z^2$ and on a circle of radius $R$,
+\begin{align}
+\oint_R &\simeq \int_0^{2\pi}\frac{Re^{i\theta}i\,d\theta}{R^2e^{2i\theta}} \eqn{6.4.7}\\
+ &= 0. \eqn{6.4.8}
+\end{align}
+The integral vanishes for two reasons. First, the whole thing falls like $1/R$ which kills it as $R\to\infty$. Secondly, the angular integral is identically zero since the final integrand $e^{-i\theta}$ integrates to zero between the limits $0$--$2\pi$. Thus we do not need the argument based on counting powers of $R$ here. It is provided in view of integrals where the range of $\theta$ is not the full circle and the integral in question vanishes only due to the inverse power(s) of $R$ as in the following example. Consider
+\begin{equation}
+\int_0^\infty\frac{dx}{1+x^2}. \eqn{6.4.9}
+\end{equation}
+We already know this equals $\pi/2$ by doing the integral with a trigonometric substitution. We will now rederive this result using the residue theorem. But this needs some ground work. First of all, we have a real integral and not a complex one in the complex plane. That is no problem since we can see the above as the integral of $f(z)=1/(1+z^2)$ on the real axis where $z=x$ and $dz=dx$. The next problem is that this is not an integral over a closed contour. This we remedy in two stages. First we extend the limits to $-\infty\leq z\leq\infty$ and compensate with a factor of $\frac{1}{2}$ since the integrand is an even function. We now have a contour going from one end of the real axis to the other, but it is not yet a closed contour. To fix this up, we add the contribution from a large semicircle of radius $R$ and argue that as $R\to\infty$, this will not affect the answer. To be precise we consider the contour shown in Fig.~\fr{6.4}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-04}
+  \figcaption{6.4}{Application of the residue theorem.}
+\end{figure}
+
+Now we have the good feature that the residue theorem applies, but the bad feature that this is not the contour given to us! Forging ahead, we find that the
+% Source PDF 146
+\origpage{136}%
+pole at $z=i$ gives us an answer $2\pi i\frac{1}{2i}=\pi$, independent of $R$ as long as it is large enough to enclose the pole at $i$. Now we let $R\to\infty$ and two nice things happen:
+\begin{itemize}
+\item The diameter approaches the entire real axis.
+\item The contribution from the semicircle, which falls as $1/R$, vanishes.
+\end{itemize}
+\noindent Dividing the answer by $2$ we regain the old result.
+
+What if we had added on a semicircle in the lower half-plane? The answer would have been the same because the semicircle would still make no contribution, and two minus signs, one due to the residue at the pole at $-i$ and the other due to the fact that the residue theorem has an extra sign if we go around the pole \emph{clockwise}, would cancel.
+
+Here is another important thing to remember when you use the residue theorem: the residue is the coefficient of $1/(z-z_0)$. Thus the function $1/(2z-4)$ has a pole at $z=2$, the residue there is $1/2$. We must always recast the pole so that $z$ has unit coefficient. In the example considered this means writing $1/(2z-4)=\frac{1/2}{z-2}$.
+\begin{problem}{6.4.1}
+What is $\oint_C\frac{e^{iz}\,dz}{z^2+1}$ where $C$ is a unit circle centered at $z=i$? Repeat when the center is at $z=-i$.
+\end{problem}
+\noindent Let us consider next an example that typifies a frequently encountered family:
+\begin{equation}
+\int_{-\infty}^{\infty}\frac{\cos x\,dx}{1+x^2}. \eqn{6.4.10}
+\end{equation}
+Let us view this as the integral of a complex function on the real axis. To use the residue theorem, we must be able to add on the semicircle at infinity. Now we have a problem. Without the cosine the integral vanishes like $1/R$. What does the cosine do? Let us examine the cosine in the complex plane:
+\begin{align}
+\cos z &= \frac{e^{iz}+e^{-iz}}{2} \eqn{6.4.11}\\
+ &= \frac{e^{ix-y}+e^{-ix+y}}{2}. \eqn{6.4.12}
+\end{align}
+Notice that whereas the first exponential blows up in the lower half plane and converges in the upper half plane, the second does the reverse. Thus no matter which half plane we add the semicircle in, its contribution is not negligible. The way out is the following. We replace the cosine in the given $x$ integral by $e^{ix}$, calculate the integral by closing the contour in the upper half plane and then take the real part of the answer. The pole at $i$ has a residue
+\begin{equation}
+R(z=i)=\frac{e^{-1}}{2i}, \eqn{6.4.13}
+\end{equation}
+which means the integral is $\pi/e$.
+% Source PDF 147
+\origpage{137}%
+\begin{problem}{6.4.2}
+There was no need to take the real part of this answer since it was already real. Can you argue using symmetries of the original integral that changing $\cos x$ to $e^{ix}$ does not change the integral? How would you deal with a function that had $\sin x$ in the numerator instead of cosine?
+\end{problem}
+\begin{problem}{6.4.3}[Excellent practice on closing contours]
+Show that
+\[
+\int_0^\infty\frac{\cos ax+x\sin ax}{1+x^2}\,dx=\pi e^{-a}\ \text{ if } a>0,\ \frac{\pi}{2}\ \text{ if } a=0,\ \text{0 if } a<0
+\]
+\end{problem}
+
+We finally consider another class of integrals which can be done by contour integration. Here is a concrete example:
+\begin{equation}
+I=\int_0^{2\pi}\frac{d\theta}{a+\cos\theta}\quad(a>1). \eqn{6.4.14}
+\end{equation}
+Where is the closed contour here? It appears if we interpret $\theta$ as the phase of a unimodular complex number $z=e^{i\theta}$. Consider an integral along the unit circle in the $z$-plane. We would have (\emph{on this circle})
+\begin{align}
+z &= e^{i\theta} \eqn{6.4.15}\\
+dz &= i\,d\theta\,e^{i\theta}=i\,d\theta\,z \eqn{6.4.16}\\
+\cos\theta &= \frac{e^{i\theta}+e^{-i\theta}}{2}=\frac{z+1/z}{2} \eqn{6.4.17}\\
+I &= \oint_{|z|=1}\frac{dz}{iz}\,\frac{1}{a+\frac{z+1/z}{2}} \eqn{6.4.18}\\
+ &= \oint_{|z|=1}\frac{-2i\,dz}{2az+z^2+1}. \eqn{6.4.19}
+\end{align}
+We must now look for the poles of the integrand that lie in the unit circle and evaluate the integral by residues. The roots of the quadratic function in the denominator are readily found and the result is
+\begin{equation}
+I=\frac{2\pi}{\sqrt{a^2-1}} \eqn{6.4.20}
+\end{equation}
+as detailed in the following exercise.
+\begin{problem}{6.4.4}
+Establish Eqn.~\er{6.4.20} as follows. First show that when $a>1$ the roots are real and their product is unity. Thus both roots must lie on the real axis, with one inside and one outside the unit circle. Using the contribution from the former obtain the above result. The case $a<1$ is much more complicated. Show that the roots form complex conjugate pairs lying on the unit circle. Integrals with poles on the contour are not well-defined. You should consider a more advanced book if you wish to pursue this. Look for words like \emph{Principal Value} in the index.
+\end{problem}
+% Source PDF 148
+\origpage{138}%
+\begin{problem}{6.4.5}
+Evaluate by the residue theorem:\\[.6ex]
+(i) $\int_0^\infty\frac{dx}{1+x^4}$,\\[.6ex]
+(ii) $\oint\frac{\sin z\,dz}{z-\pi}$ on $|z|=1,2$,\\[.6ex]
+(iii) $\int_0^\infty\frac{x^2\,dx}{(x^2+25)(x^2+16)}$,\\[.6ex]
+(iv) $\int_0^{2\pi}\frac{\cos\theta\,d\theta}{5+4\cos\theta}$,\\[.6ex]
+(v) $\int_0^{2\pi}\frac{\sin\theta\,d\theta}{5+4\cos\theta}$, and\\[.6ex]
+(vi) $\int_0^{2\pi}\frac{\sin^2\theta\,d\theta}{5+4\cos\theta}$.
+\end{problem}
+\begin{problem}{6.4.6}
+Show that
+\begin{alignat*}{2}
+&\text{(A)} \qquad & \int_{-\infty}^{\infty}\frac{x\sin x}{1+x^4}\,dx &= \pi e^{-1/\sqrt{2}}\sin\frac{1}{\sqrt{2}},\\
+&\text{(B)} & \int_0^\infty\frac{x\sin 3x}{x^2+9}\,dx &= \frac{\pi}{2}e^{-9},\\
+&\text{(C)} & \int_0^\infty\frac{x^2+1}{1+x^4}\,dx &= \frac{\pi}{\sqrt{2}},\\
+&\text{(D)} & \int_{-\infty}^{\infty}\frac{x\sin x}{x^2+2x+17}\,dx &= \frac{(4\cos 1+\sin 1)\pi}{4e^4}.
+\end{alignat*}
+Hints: (A) and (C): Find the roots of $z^4+1=0$. For all problems except (C) recall $\sin x=\Imag e^{ix}$. (B) and (D): The hard part here is to show that the big semicircle can be added for free. There are no inverse powers of $R$ as in the other two problems. Analyze the exponential function and show that it vanishes as $R\to\infty$ except for an infinitesimal angular region which makes an infinitesimal contribution.
+\end{problem}
+
+As a final application of the residue theorem, consider the equation
+\begin{equation}
+\frac{1}{2\pi i}\oint_{C\in D}\frac{f(z)\,dz}{z-z_0}=f(z_0). \eqn{6.4.21}
+\end{equation}
+which states that if $f(z)/2\pi i(z-z_0)$ is integrated over a contour $C$ entirely in the domain $\mathcal{D}$ of analyticity of $f$, the answer is $f(z_0)$. The result follows just from the residue theorem, since by construction, the integrand has only one pole, where we put it by hand, namely at $z_0$ with a residue $f(z_0)$.
+
+This is a remarkable result: \emph{given the values of an analytic function on a closed contour lying inside its domain of analyticity, its values inside the contour are fully determined.} But if we know the function inside, we also know in principle its derivatives. Indeed by taking the derivative of both sides with respect to $z_0$ we find
+\begin{equation}
+\frac{1}{2\pi i}\oint_{C\in D}\frac{f(z)\,dz}{(z-z_0)^2}=\frac{df(z_0)}{dz_0}. \eqn{6.4.22}
+\end{equation}
+% Source PDF 149
+\origpage{139}%
+\emph{In other words, the integral of $f$ around a double pole pulls out the} derivative \emph{of the residue.}
+
+If we take higher derivatives we will find a similar result:
+\begin{equation}
+\frac{n!}{2\pi i}\oint_{C\in D}\frac{f(z)\,dz}{(z-z_0)^{n+1}}=\frac{d^nf(z_0)}{dz_0^n}\equiv f^{(n)}(z_0). \eqn{6.4.23}
+\end{equation}
+
+Here is an illustration of Eqn.~\er{6.4.23}:
+\begin{equation}
+\oint_{|z|=1}\frac{\cos z\,dz}{z^3}=\frac{2\pi i}{2!}\left.\frac{d^2\cos z}{dz^2}\right|_0=-i\pi. \eqn{6.4.24}
+\end{equation}
+
+Note that the $n$-th derivative defined by Eqn.~\er{6.4.23} is well-behaved: the integrand is nonsingular since $f$ is bounded on $C\in D$ as is the factor $\frac{1}{(z-z_0)^{n+1}}$ since $z$ lies on the contour while $z_0$ is strictly in the interior. In the next subsection we will obtain a more precise bound on such integrals.
+\begin{problem}{6.4.7}
+Evaluate $\oint\frac{dz}{(z-2)^2z^3}$ on $|z-3|=2$ and $|z-1|=3$.
+\end{problem}
+
+When we first began with analytic functions, we demanded that they have a first derivative. Now we see that having a first derivative in a neighborhood implies having all derivatives therein.
+\begin{problem}{6.4.8}
+Evaluate $\int_0^\infty\frac{\cos x\,dx}{(x^2+9)^2}$.
+\end{problem}
+
+\section{Taylor Series for Analytic Functions}\label{sec:6.5}
+We have seen that within the radius of convergence $R$, a power series can be used to define an analytic function. We now consider the theorem which addresses the reverse question of whether every analytic function can be expanded in a Taylor series. We will first discuss the proof and then consider the importance of the result. Even if you are not planning to follow the proof in detail, you may wish to digest the discussion that follows it.
+\begin{theorem}{6.3}\textup{\textbf{(Taylor).}}\enspace
+Let $a$ be a point of analyticity of an analytic function $f(z)$ and $R$ the distance to the nearest singularity. Then $f$ can be expanded in a Taylor series centered at $z=a$ for $|z-a|<R$.
+\end{theorem}
+% Source PDF 150
+\origpage{140}%
+\begin{fineprint}
+\proofhead Let us consider a circle of radius $r<R$ centered at $a$ as shown in Fig.~\fr{6.5}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-05}
+  \figcaption{6.5}{Taylor series for $f(z)$ about $z=a$.}
+\end{figure}
+
+We then have due to Eqn.~\er{6.4.21}
+\begin{align}
+f(z)-f(a) &= \frac{1}{2\pi i}\int_{|z'-a|=r}f(z')\left[\frac{1}{z'-z}-\frac{1}{z'-a}\right]dz' \eqn{6.5.1}\\
+ &= \frac{z-a}{2\pi i}\int_{|z'-a|=r}f(z')\frac{1}{(z'-z)(z'-a)}\,dz'. \eqn{6.5.2}
+\end{align}
+Now we use
+\begin{align}
+\frac{1}{z'-z} &= \frac{1}{(z'-a)-(z-a)} \eqn{6.5.3}\\
+ &= \frac{1}{z'-a}\left[1+\frac{z-a}{z'-a}+\frac{(z-a)^2}{(z'-a)^2}+\cdots+\frac{(z-a)^{n-1}}{(z'-a)^{n-1}}+\frac{\left[\frac{z-a)}{z'-a}\right]^n}{1-\frac{z-a}{z'-a}}\right], \eqn{6.5.4}
+\end{align}
+where we have invoked an old result about series:
+\begin{equation}
+1+r+\cdots r^{n-1}=\frac{1}{1-r}-\frac{r^n}{1-r}. \eqn{6.5.5}
+\end{equation}
+Here we have chosen $r=(z-a)/(z'-a)$ and shifted the $r^n/(1-r)$ term to the left-hand side.
+
+If we now invoke Eqns.~(\ern{6.4.23}, \ern{6.5.2}) we find
+\begin{equation}
+f(z)-f(a)=(z-a)f^{(1)}(a)+\frac{1}{2!}(z-a)^2f^{(2)}(a)+\cdots+\frac{1}{n!}(z-a)^nf^{(n)}(a)+\mathcal{R}, \eqn{6.5.6}
+\end{equation}
+where the remainder $\mathcal{R}$ is given by:
+\begin{equation}
+\mathcal{R}=\frac{1}{2\pi i}\int_{|z'-a|=r}\frac{f(z')\,dz'}{z'-z}\left(\frac{z-a}{z'-a}\right)^{n+1}. \eqn{6.5.7}
+\end{equation}
+On the circle of integration $|z'-a|=r$, let us write $dz'=re^{i\theta'}$ and let $M$ be the largest absolute value of $f$.\ednote{In the expression for $dz'$ the book omits $i\,d\theta'$: on this circle $z'-a=re^{i\theta'}$, so that $dz'=ire^{i\theta'}\,d\theta'$.} Then
+\begin{equation}
+|\mathcal{R}|\leq\frac{M|z-a|^{n+1}r}{\bigl||z'-a|-|z-a|\bigr|r^{n+1}}. \eqn{6.5.8}
+\end{equation}
+The details are left to the following exercise.
+\begin{problem}{6.5.1}
+First recall that the sum of a set of complex numbers is bounded by the sum of the absolute values of the individual terms. Since the integral is a sum, this implies the integral is bounded by one in which we replace the integrand and $dz$ by their absolute values. You can now bound every factor in the integrand, calculate the length of the integration contour, and argue that $1/(|z-z'|)\leq\bigl||z'-a|-|z-a|\bigr|^{-1}$ by looking at Fig.~\fr{6.5}.
+\end{problem}
+
+% Source PDF 151
+\origpage{141}%
+Returning to Eqn.~\er{6.5.8}, since $|z-a|/r<1$, and
+\[
+\frac{Mr}{\bigl||z'-a|-|z-a|\bigr|}
+\]
+is bounded, we have a series expansion where the remainder after $n$ terms can be made arbitrarily small by sending $n\to\infty$, i.e., a genuine Taylor series.~\proofend
+
+Let us note the following points implied by this theorem:
+\begin{itemize}
+\item The Taylor series for a function fails to converge only when a singularity is encountered as we go outward from the point of expansion. There are no mysterious breakdowns of the series as in real variables: Why is the series for $f(x)=1/(1+x^2)$ ill behaved at and beyond $|x|=1$ when $f$ itself is perfectly well-behaved for $|x|=1$ and indeed for all $x$? (We don't have this query for $1/(1-x)$ which has a clear problem at $x=1$.) The answer is clear only when we see this function as $1/(1+z^2)$ evaluated on the real axis: $R=1$ because the function has poles at $z=\pm i$.
+
+Now, it is fairly clear why the series must break down at a pole: the function diverges there. But it must also break down at a branch point around which the function is not single valued. The breakdown of the series is mandated here because when the series is convergent, it is given by a finite single valued sum of single valued terms of the form $z^n$ which cannot reproduce the multiple valuedness around the branch point.
+\item Here is another mystery from the real axis. Recall the function $e^{-1/x^2}$. It has a well-defined limit and all its derivatives have a well-defined limit at $x=0$, namely zero. Thus the origin seems to be a nonsingular point. Yet we cannot develop the function in a Taylor series there: the function and all its derivatives vanish. The existence of such functions means that two different functions, $f(x)$ and $f(x)+e^{-1/x^2}$, can have the same derivatives (of all orders) at the origin. Once again we see the true picture only in the complex plane. There we are assured that every function has a Taylor expansion about any analytic point. What about the function $e^{-1/z^2}$, you say? How come it cannot be Taylor expanded at the origin, which seems like a very nice point? In turns out the origin is far from being a very nice point, it is home to one of the nastiest singularities, as can be seen in many equivalent ways. First, note that the function is defined by the series
+\begin{equation}
+e^{-1/z^2}=\sum_0^\infty\frac{(-1)^n}{z^{2n}n!}. \eqn{6.5.9}
+\end{equation}
+This is an expansion in the variable $1/z^2$ and the ratio test tells us it converges for all $1/z^2$ that are finite. In particular it does not converge at the origin: \emph{the origin is an essential singularity.} While we see no sign of this along the real axis, we see upon setting $z=iy$ that the function blows up as $e^{1/y^2}$ as we approach the origin from the imaginary direction. The same goes for all its derivatives along this axis. Thus the function really has no unique limit at the origin and its derivatives are likewise highly sensitive to the direction of approach. The vanishing $x$-derivatives are not the \emph{bona fide} direction-independent derivatives of an analytic function at a point of analyticity. Any notion that we can have a legitimate Taylor series at the origin is clearly a mistake that comes from looking along just one of infinitely possible directions in the complex plane. The origin is a singular point, and one has to go to the complex plane to appreciate that. In short, there are no exceptions to the rule that an analytic function can be expanded in a Taylor series about any point of analyticity. In particular, a function with all derivatives equal to zero at a point of analyticity is identically zero. For this reason, no two distinct functions can have the same Taylor series: it they did, their difference would have a vanishing Taylor series and would equal zero everywhere, i.e., the functions would be identical, contrary to the assumption.
+\item Consider the question of defining a function outside the radius of convergence of the Taylor series, taking as an example $f(z)=1/(1-z)$ whose Taylor series $1+z+z^2+\ldots$ converged only inside the unit disc, shown by $C_1$ in Fig.~\fr{6.6}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-06}
+  \figcaption{6.6}{Analytic continuation.}
+\end{figure}
+
+% Source PDF 152
+\origpage{142}%
+Inside the unit circle $C_1$, the series converges. It also reproduces the given function: since the Taylor series is a geometric series we can sum it (for $|z|<1$) and reproduce $1/(1-z)$. We know it diverges at some point(s) on the unit circle. Peeking into the closed form result, we know this happens at $z=1$. If we go outside the unit circle $C_1$, the series has no meaning, while we know the function itself has a meaning everywhere except at $z=1$. We generate the function outside the unit circle as follows. We first go to another point within the unit circle, say $z=-1/2$. Since we know $f$ (from the series) in the neighborhood of this point, we can compute in principle its derivatives and launch a new Taylor series centered at this point. The radius for this new series will be determined by the singularity nearest to this point. Peeking into the closed form solution, we know this is still the pole at $z=1$ which now lies $1.5$ units away. Thus the expansion will converge within a circle $C_{3/2}$ of radius $1.5$ centered at the new point. (If we did not have the closed form answer at hand, the ratio test would give us the new radius, but not the location of the singularity on the circumference.) The new series will agree with the old one within the unit circle and define the function in the nonoverlap region. We have clearly defined the function in a bigger patch of the complex plane, armed with just the Taylor series at the origin. But will this definition agree with any other, say the closed form expression? Yes, because the series centered at the origin, and the closed form expression $1/(1-z)$, are numerically equal in the entire unit circle and in particular at $z=-1/2$, \emph{as are all their derivatives.} (Imagine extracting the derivatives by surrounding the point $z=-1/2$ by a circle and using Eqn.~\er{6.4.23}. Thus the series representing the function and the closed form for it will generate the same Taylor series at the point $z=-1/2$ which therefore agree throughout the circle of radius $3/2$ centered there. This process can be continued indefinitely, as shown by a few other circles centered at various points. We will find in the end that $f$ can be defined everywhere except at $z=1$. In particular if we work our way to $z=2$, we will get the value $f(2)=-1$. Of course in the present problem we need not go to all this trouble: the closed form $f(z)=1/(1-z)$ defines it for all $z\neq 1$. But the main point has been to show that the Taylor series at the origin contains all the information that the closed form expression did, albeit in not such a compact and convenient form. This is very important since there are many functions which we know only through their series about some point.
+
+Here are some details on the Taylor expansion centered at $z=-1/2$. First let us use the closed form to generate the Taylor series. There is no need to compute all its derivatives there, we simply rewrite it to obtain the following Taylor expansion in the variable $z-(-\frac{1}{2})=$
+% Source PDF 153
+\origpage{143}%
+$z+\frac{1}{2}$:
+\begin{align}
+\frac{1}{1-z} &= \frac{1}{\frac{3}{2}-(z+\frac{1}{2})} \eqn{6.5.10}\\
+ &= \frac{\frac{2}{3}}{1-\frac{2}{3}(z+\frac{1}{2})} \eqn{6.5.11}\\
+ &= \frac{2}{3}\biggl[1+\frac{2}{3}\left[z+\frac{1}{2}\right]+\left[\frac{2}{3}(z+\frac{1}{2})\right]^2+\cdots \notag\\
+ &\mathrel{+} \left[\frac{2}{3}(z+\frac{1}{2})\right]^n+\cdots\biggr], \eqn{6.5.12}
+\end{align}
+which converges for $\frac{2}{3}|z+\frac{1}{2}|<1$ which is the circle of radius $3/2$ centered at $z=-\frac{1}{2}$ alluded to.
+
+Now we compare this to what we get from the power series at the origin. From the series for $f(z)$ we find its derivative
+\begin{equation}
+f^{(1)}(z)=\frac{d}{dz}[1+z+z^2+z^3+\cdots]=1+2z+3z^2+4z^3+..+nz^{n-1}+\ldots \eqn{6.5.13}
+\end{equation}
+The ratio test says the series for the derivative converges for
+\begin{equation}
+|z|<R=\lim_{n\to\infty}\frac{n}{n+1}=1, \eqn{6.5.14}
+\end{equation}
+i.e., again within the unit circle. Its value at $z=-\frac{1}{2}$ is
+\begin{equation}
+f^{(1)}(-1/2)=1-1+\frac{3}{4}-\frac{4}{8}+\frac{5}{16}-\frac{6}{32}+\frac{7}{64}\ldots=\frac{4}{9}. \eqn{6.5.15}
+\end{equation}
+This coincides with the first derivative in the expansion Eqn.~\er{6.5.12}. In other words, the derivative of the series for the function is the series for the derivative of the function within the unit circle. This will keep happening for every derivative. (We are simply using the result that the series for a function may be differentiated term by term to reproduce the series for its derivative, both series having the same radius of convergence.) Thus both schemes (based on the Taylor series at the origin and the closed form expression) will produce the same function inside $C_{3/2}$ and in all other continuations.
+\item We consider now the notion called the \emph{Permanence of Functional Relations.} Why does a relation like $\sin^2z+\cos^2z=1$ holds off the real axis given that it does on the real axis? To see this consider the function $f(z)=\sin^2z+\cos^2z-1$. It vanishes everywhere along the $x$-axis. Therefore so do all its derivatives along the $x$-axis, in particular, at the origin. But the origin is a point of analyticity of this function (which is made of the sine and cosine) and the $x$-derivatives in question are the direction independent $z$-derivatives. Therefore $f$ has a Taylor expansion and this expansion gives identically zero in the complex plane. Therefore $f$ will be identically zero, i.e., $\sin^2z$ will continue to equal $1-\cos^2z$ in the complex plane.
+
+More generally, if $f$ and $g$ are two functions which agree on a line segment which lies entirely within the domain of analyticity of both functions, their continuation outside this domain will also agree since the difference $f-g$ has a vanishing Taylor series (the derivatives being taken along the segment) and therefore vanishes. Equivalently, if we construct the Taylor series for $f$ and $g$ starting at some point on the segment, the series will be identical since the functions are numerically identical and hence possess identical derivatives. For this reason, the two series will have the same radius of convergence and run into the same singularities at the boundary. If we now move to another point in this circle and set up a new series to effect an analytical continuation, these new series will again be identical for the same reason as before, and the two functions will forever be equal. Thus given a relation like $\cosh x=(e^x+e^{-x})/2$ on the real axis, it follows that $\cosh z=(e^z+e^{-z})/2$ for all $z$.
+
+% Source PDF 154
+\origpage{144}%
+Let us note that the relation in question must be between \emph{analytic functions} before it can be analytically continued. Here is an example that is not analytic. Recall that for real $x$ we had
+\begin{equation}
+\cos x=\frac{\left[e^{ix}\right]+\left[e^{ix}\right]^*}{2}. \eqn{6.5.16}
+\end{equation}
+This is not a relation that is preserved upon continuation. In other words
+\begin{equation}
+\cos z\neq\frac{\left[e^{iz}\right]+\left[e^{iz}\right]^*}{2} \eqn{6.5.17}
+\end{equation}
+for $z$ off the real axis.
+\begin{problem}{6.5.2}
+Compare the two sides of the above relation on the imaginary axis $z=iy$ and show that they do not match.
+\end{problem}
+The problem is that the above relation involves complex conjugation which converts the allowed variable $z$ to the forbidden one $z^*$. Does this mean we cannot relate the exponential to the sines and cosines after continuation into the complex plane? Not so, as we have already seen. Instead of thinking of $e^{-ix}$ as the complex conjugate of $f(x)=e^{ix}$, think of it as $f(-x)$. Then we can view the above relation as
+\begin{equation}
+\cos z=\frac{e^{iz}+e^{-iz}}{2} \eqn{6.5.18}
+\end{equation}
+evaluated on the real axis. But now we have a relation between the analytic functions $\cos z$, $e^{\pm iz}$, valid in the complex plane.
+\end{itemize}
+\begin{problem}{6.5.3}
+On the real axis we had $e^{ix}=\cos x+i\sin x$. Is this an analytic relationship which will survive the continuation to complex $z$?
+\end{problem}
+\begin{problem}{6.5.4}
+On the real axis we have $\left[e^{ix}\right]\left[e^{ix}\right]^*=1$. Is it true that $\left[e^{iz}\right]\left[e^{iz}\right]^*=1$? Give reasons for your answer and then the supporting calculation.
+\end{problem}
+\end{fineprint}
+
+\section{Summary}\label{sec:6.6}
+The highlights of this chapter are as follows.
+\begin{itemize}
+\item The function $f(x,y)=u(x,y)+iv(x,y)$ is analytic in a domain $\mathcal{D}$ if the first partial derivatives of $u$ and $v$ are continuous and obey the Cauchy--Riemann equations:
+\[
+u_x=v_y\qquad u_y=-v_x.
+\]
+These merely ensure that $f(x,y)=f(x+iy)$. The functions $u$ and $v$ are then harmonic:
+\[
+u_{xx}+u_{yy}=v_{xx}+v_{yy}=0.
+\]
+% Source PDF 155
+\item \origpage{145}%
+An analytic function can have singularities at isolated points. At a pole it behaves as
+\[
+f(z)\to\frac{R(z_0)}{z-z_0},
+\]
+where the residue is given by
+\[
+R(z_0)=\lim_{z\to z_0}(z-z_0)f(z).
+\]
+You must know about the existence of higher-order poles, essential singularities and branch points.
+\item To differentiate a function $f(z)$ treat $z$ just like $x$ of real variable calculus. Thus $dz^n/dz=nz^{n-1}$. If $f$ is given in terms of $x$ and $y$, take the partial derivative with respect to $x$ or $iy$.
+\item The power series
+\[
+\sum_{n=0}^{\infty}a_nz^n
+\]
+converges within a radius
+\[
+R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|.
+\]
+Inside this circle of convergence it defines a function $f(z)$. The series may be differentiated any number of times to yield the series for the corresponding derivative of $f(z)$. It may likewise be integrated.
+\item \leavevmode
+\[
+e^z=\sum_0^\infty\frac{z^n}{n!}\qquad\quad[|z|<\infty]
+\]
+You must know the first few terms of this series as well as the series for hyperbolic and trigonometric functions which are related to the exponential exactly as in real variables.
+\item The logarithm is the inverse of the exponential
+\begin{gather*}
+z\equiv e^{\ln z}\\
+\ln(1+z)=z-\frac{z^2}{2}+\frac{z^3}{3}+\cdots
+\end{gather*}
+\item The $N$-th root of $z=re^{i\theta}$ has $N$ values given by\ednote{A factor $i$ is missing in the exponent of the book: $z^{1/N}=r^{1/N}\exp\bigl[\frac{i}{N}(\theta+2\pi m)\bigr]$.}
+\[
+z^{1/N}=r^{1/N}\exp[\frac{1}{N}(\theta+2\pi m)]\qquad m=0,1,..N-1,
+\]
+% Source PDF 156
+\item \origpage{146}%
+You must know how $\int f(z)\,dz$ along a path $P$ is defined (as the limit of a sum over tiny segments of $P$), and how to evaluate such integrals by parametrizing the path.
+\item Main properties of complex integrals:
+\[
+\int_{z_1}^{z_2}f(z)\,dz\ \text{is path independent}
+\]
+for paths lying entirely in the domain of analyticity $\mathcal{D}$.
+\[
+\int^z f(z)\,dz=F(z)+c,
+\]
+where $F(z)$ is any integral of $f$ and $c$ is a constant depending on the lower limit. Thus for example
+\[
+\int^z z^n\,dz=\frac{z^{n+1}}{n+1}+c.
+\]
+You must know Cauchy's Residue Theorem for a meromorphic function:
+\[
+\oint f(z)\,dz=2\pi i\sum_i R(z_i),
+\]
+where the contour goes counterclockwise and enclosed poles labeled $i$ at points $z_i$ with residues $R(z_i)$. A special case of the above is the result
+\[
+\oint\frac{f(z)}{z-z_0}\,dz=2\pi if(z_0)
+\]
+if the contour lies in $\mathcal{D}$, the domain of analyticity of $f(z)$. Thus a function is fully determined by its values on a contour surrounding the point $z_0$. By taking derivatives of both sides with respect to $z_0$ one can relate the derivatives at $z_0$ to integrals on the surrounding contour as per
+\[
+\frac{n!}{2\pi i}\oint_{C\in D}\frac{f(z)\,dz}{(z-z_0)^{n+1}}=\frac{d^nf(z_0)}{dz_0^n}\equiv f^{(n)}(z_0).
+\]
+\item To evaluate real integrals, try to first get the contour to run from $-\infty$ to $\infty$, using symmetries. For example the integral of an even function from $0$ to $\infty$ is half the integral from $-\infty$ to $\infty$. Then try to add on the semicircle at infinity. If only powers of $z$ are involved in the integrand, do a power counting to see if it is allowed. If the exponential is present, make sure it converges in the half-plane where you are adding on a semicircle. If trigonometric functions are involved, break them into exponentials and do the integrals in pieces or relate the original problem to the real or imaginary part of an exponential.
+% Source PDF 157
+\item \origpage{147}%
+Every function can be expanded in a Taylor series about a point of analyticity. The series will converge inside the circle that extends to the nearest singularity. Functional relations satisfied in a line segment (which lies within the region of analyticity) will continue to hold when the functions are analytically continued. Equivalently, if two analytic function coincide in such a segment, they coincide everywhere. Thus for example
+\[
+e^{iz}=\cos z+i\sin z\qquad\sin(-z)=-\sin z\qquad\sin^2z+\cos^2z=1
+\]
+and so on because these relations are true on the real axis.
+\end{itemize}
+

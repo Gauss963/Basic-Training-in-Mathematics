@@ -11,8 +11,8 @@
       --(25.2,83.5)--(36.3,55.5)--(40.8,52.3)--(55.5,53.5)--(58.3,54.4)--(61.8,56)--(65.6,59.8)--(71.5,70.5)
       --(72.8,79.5)--(75.2,81.8)--(78,81.8)--(82.8,90.5)--(79.3,119.8)--(75.4,130)--(67.5,137.7)--cycle;
     % arrowheads on the two sides
-    \draw[open] ($(36.3,55.5)!.5!(25.2,83.5)$)--(25.2,83.5);
-    \draw[open] (79.3,119.8)--($(82.8,90.5)!.33!(79.3,119.8)$);
+    \draw[open] ($(25.2,83.5)!.02!(36.3,55.5)$)--(25.2,83.5);
+    \draw[open] ($(82.8,90.5)!.35!(79.3,119.8)$)--($(82.8,90.5)!.33!(79.3,119.8)$);
     \fill (57.3,52.7) rectangle (59.3,56.1);
     \fill (64,136.5) rectangle (66,140.1);
     \node[above right,inner sep=3pt] at (58.6,53.2) {$z_2$};
@@ -20,7 +20,7 @@
     \node at (83.5,74) {$C$};
     \node[font=\normalsize] at (20,62) {$P'_{21}$};
     \node[font=\normalsize] at (92.5,103) {$P_{12}$};
-    \node at (49.3,165) {A Closed Contour};
+    \node at (52,165) {A Closed Contour};
     \node at (49.3,179) {A};
   \end{scope}
   % ---- B: law of composition
@@ -51,10 +51,10 @@
     \draw[axis] (58,145.5)--(58,14) node[above right,inner sep=2pt]{$y$};
     \draw[axis] (16.5,102.5)--(137,102.5) node[right=2pt]{$x$};
     \draw[line width=.8pt] \contour;
-    \draw[open] (89.7,102.7)--($(93.3,73.5)!.48!(89.7,102.7)$);
+    \draw[open] ($(93.3,73.5)!.50!(89.7,102.7)$)--($(93.3,73.5)!.48!(89.7,102.7)$);
     \node at (79.5,37) {$C$};
-    \node at (68,153) {Contour $C$ made up of smaller ones};
-    \node at (68,167) {C};
+    \node at (69,153) {Contour $C$ made up of smaller ones};
+    \node at (62,167) {C};
   \end{scope}
   % ---- D: an elementary contour
   \begin{scope}[shift={(219.7,293.1)}]
@@ -65,15 +65,15 @@
     \draw[full] (80,84.8)--(97,84.8);
     \draw[full] (72.2,55)--(72.2,68.8);
     \draw[full] (117.6,76)--(117.6,62.2);
-    \node at (69,39.5) {$x,y+dy$};
+    \node at (66.5,39.5) {$x,y+dy$};
     \node at (95,39.5) {$III$};
-    \node at (127.5,39.5) {$x+dx,y+dy$};
+    \node at (130.5,39.5) {$x+dx,y+dy$};
     \node at (63.5,65.5) {$IV$};
     \node at (126,65.5) {$II$};
     \node at (95,92.5) {$I$};
     \node at (69,92.5) {$x,y$};
     \node at (121,92.5) {$x+dx,y$};
-    \node at (80,166.3) {An elementary contour};
-    \node at (80,180.3) {D};
+    \node at (84,166.3) {An elementary contour};
+    \node at (84,180.3) {D};
   \end{scope}
 \end{tikzpicture}

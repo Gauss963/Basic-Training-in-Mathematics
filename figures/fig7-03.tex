@@ -1,10 +1,10 @@
 \begin{tikzpicture}[scan,x=1.4pt,y=-1.4pt,
-    step/.style={line width=1.1pt,-{Straight Barb[length=1.1mm,width=1.9mm]}}]
+    seg/.style={line width=1.1pt,-{Straight Barb[length=1.1mm,width=1.9mm]}}]
   \draw[axis](11,137)--(183,137) node[right,inner sep=4pt]{$x$};
   \draw[axis](34.5,159)--(34.5,17) node[above,inner sep=4pt]{$y$};
   \foreach \a/\b/\c/\d in {70/115/73.8/107.3, 73.8/107.3/77.8/98.5, 77.8/98.5/82/90.8,
       82/90.8/88/83.5, 95/75.8/101.5/68, 101.5/68/108/60.2, 108/60.2/115.7/53.2, 115.7/53.2/123.5/47.5}
-    \draw[step](\a,\b)--(\c,\d);
+    \draw[seg](\a,\b)--(\c,\d);
   \draw[line width=1.9pt,-{Straight Barb[length=1.4mm,width=2.4mm]}](88,83.5)--(95,75.8);
   \draw[line width=1.9pt,-{Straight Barb[length=1.8mm,width=2.9mm]}](88,83.5)--(82.5,53.5);
   \node[fill,inner sep=0pt,minimum size=1.9mm] at (70,115){};
@@ -13,5 +13,5 @@
   \node[right,inner sep=5pt] at (123.5,47){$2$};
   \node at (118.5,65.5){$P$};
   \node[above] at (85,53){$\vect{F}(\vect{r}_i)$};
-  \node at (103.5,84){$d\vect{r}_i$};
+  \node at (103.5,84){$\vect{dr}_i$};
 \end{tikzpicture}%

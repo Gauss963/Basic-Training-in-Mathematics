@@ -1,0 +1,14 @@
+% Fig. 6.6 (printed p. 142). C_1: |z|=1; C_{3/2}: |z+1/2|=3/2, touching C_1 at z=1. Unit = 33.
+\begin{tikzpicture}[scan,x=1.5pt,y=-1.5pt]
+  \coordinate (O) at (81.5,72);
+  \draw[axis,line width=.6pt] (18,72)--(160,72) (81.5,130)--(81.5,5);
+  \draw[heavy] (O) circle[radius=33];
+  \draw[heavy] (65,72) circle[radius=49.5];
+  \draw[axis,line width=.6pt] (84.3,35.8) circle[radius=27.8] (105.7,19.7) circle[radius=9.8];
+  \draw[axis,line width=.8pt] (63.7,70.3)--(66.3,73.7) (63.7,73.7)--(66.3,70.3);
+  \node[anchor=north,inner sep=3.5pt] at (65,73) {$-1/2$};
+  \node[anchor=north west,inner sep=3pt] at (114.8,72) {$1$};
+  \node[anchor=north east,inner sep=1pt] at ($(O)+(141:33)$) {$C_1$};
+  \node[anchor=north east,inner sep=2pt] at ($(65,72)+(105:49.5)$) {$C_{3/2}$};
+  \node[font=\large] at (129,31) {$z$};
+\end{tikzpicture}

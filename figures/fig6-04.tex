@@ -1,0 +1,12 @@
+% Fig. 6.4 (printed p. 135). Semicircle of radius 61 about the origin; the poles are at +-i.
+\begin{tikzpicture}[scan,x=1.4pt,y=-1.4pt]
+  \coordinate (O) at (93.5,95);
+  \draw[axis,line width=.8pt] (10,95)--(183.5,95);
+  \draw[axis,line width=.8pt] (93.5,117)--(93.5,6);
+  \draw[curve] (O) ++(-61,0) arc[start angle=-180,end angle=0,radius=61];
+  \draw[curve] (O) -- ++(-46.5:61) node[pos=.45,anchor=north west,inner sep=2.5pt]{$R$};
+  \draw[curve] (O) ++(-106.5:61) coordinate (T) +(-61.5:6.5) -- (T) -- +(28.5:6.5);
+  \draw[curve] (71,95) coordinate (T) +(140:6.5) -- (T) -- +(-140:6.5);
+  \foreach \y/\t in {84.5/i,105.5/-i}
+    \node[dot,minimum size=1.5mm,label={[inner sep=2pt]left:$\t$}] at (93.5,\y) {};
+\end{tikzpicture}

@@ -1,0 +1,1465 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 10 (printed pp. 305-349, scanned PDF pp. 313-357)
+% Source PDF 313
+\chapter{Differential Equations}\label{ch:10}
+\origpage{305}%
+\section{Introduction}\label{sec:10.1}
+The quadratic equation
+\begin{equation}
+ax^2+bx+c=0 \eqn{10.1.1}
+\end{equation}
+is an example of an \emph{algebraic equation}, one in which the unknown and powers of the unknown appear, and our task is to determine the unknown given this information. A \emph{differential equation} on the other hand, expresses a relation between a function and its derivatives, using which we are to deduce the function. We have encountered a few even before we got to this chapter. Here is a familiar example:
+\begin{equation}
+\odd{x}{t}+\omega^2x=0 \eqn{10.1.2}
+\end{equation}
+which describes simple harmonic motion. Another example is the wave equation for the vibrating string:
+\begin{equation}
+\frac{1}{v^2}\pdd{\psi}{t}-\pdd{\psi}{x}=0. \eqn{10.1.3}
+\end{equation}
+Another famous example, not discussed in this book is the sine-Gordon equation:
+\begin{equation}
+\frac{1}{v^2}\pdd{\psi}{t}-\pdd{\psi}{x}+\sin\psi=0. \eqn{10.1.4}
+\end{equation}
+
+In each example, we are to find some unknown function given some information relating the function and its derivatives. When we do this, we will have solved the differential equation. We will learn now to classify equations and to solve a few of the simpler ones. There are many tricks of the trade but nothing changes the following rule of the game: it doesn't matter how you get the solution: if you feed it into the equation and it satisfies it, you win.
+
+A differential equation is said to be \emph{a partial differential equation or PDE} if partial derivatives enter the equation. The wave equation and sine-Gordon equation are such equations. If only ordinary derivatives enter, as in the harmonic motion example, we have an \emph{ordinary differential equation or ODE.} A differential equation
+% Source PDF 314
+\origpage{306}%
+is \emph{linear} if the function and its derivatives appear linearly in the equation; if not, it is a \emph{nonlinear equation.} The sine-Gordon equation is nonlinear and the other two are linear. A differential equation can have constant coefficients (such as the $\omega^2$ in the harmonic example) or variable coefficients as in the following example:
+\begin{equation}
+\odd{x}{t}+t^2x=0 \eqn{10.1.5}
+\end{equation}
+where the coefficient of $x$ depends on the independent variable $t$. Finally the \emph{order of the equation} stands for the highest derivative occurring in the equation. All three equations discussed above are second order.
+
+In dealing with these equations, you must remember that $x$ can sometimes be the dependent variable and sometimes the independent variable. For example in the harmonic oscillator equation, it is the dependent variable depending on the independent variable $t$, whereas in the wave equation it is the independent variable (along with $t$) on which $\psi$ depends.
+
+We can of course combine adjectives: the harmonic oscillator example is an ordinary, linear, second-order equation with constant coefficients, while the sine-Gordon equation is a second-order nonlinear partial differential equation with constant coefficients.
+
+A property of linear equations that will be repeatedly invoked is the principle of superposition:
+
+\bigskip
+\textbf{Any linear combination of the solutions of a linear equation is also a solution.}
+
+\bigskip
+This principle is so important, we will go over it again despite having done so earlier in the book. We will work with a concrete example leaving its obvious generalization to you.
+
+Let us be given that
+\begin{align}
+\odd{x_1}{t}+t^2\od{x_1}{t}+5t^3x_1 &= 0 \eqn{10.1.6}\\
+\odd{x_2}{t}+t^2\od{x_2}{t}+5t^3x_2 &= 0 \eqn{10.1.7}
+\end{align}
+so that $x_1$ and $x_2$ are solutions to the same linear equation. If you multiply the first equation by a constant $c_1$ and the second by constant $c_2$ and add them, you can readily show that the linear combination $c_1x_1+c_2x_2$ satisfies the equation as well. All you need is the fact that taking derivatives is a linear operation: \emph{the derivative of the linear combination is the same linear combination of the derivatives.} Notice that even though there are non-linear terms in the \emph{dependent variable} $t$,\ednote{A slip for ``independent variable $t$''.} all that matters is that $x$ appears only linearly.
+
+% Source PDF 315
+\origpage{307}%
+The above equation is linear and \emph{homogeneous:} every term in the equation goes as the first power of $x$. The superposition principle can be generalized to the case where there are terms that go as the zeroth power of $x$. Thus if
+\begin{align}
+\odd{x_1}{t}+t^2\od{x_1}{t}+5t^3x_1 &= f_1(t) \eqn{10.1.8}\\
+\odd{x_2}{t}+t^2\od{x_2}{t}+5t^3x_2 &= f_2(t) \eqn{10.1.9}
+\end{align}
+then the same manipulations will tell us that $c_1x_1+c_2x_2$ will satisfy the equation with $c_1f_1+c_2f_2$ on the right-hand side. In the harmonic oscillator case such a nonzero right-hand side will stand for any external force acting on the mass in addition to the spring and friction. \emph{The principle of superposition tells us that the response to a sum of two forces is the sum of the responses.}
+
+\emph{Of all the adjectives, the most daunting is the word ``nonlinear,'' it implies we cannot form linear combinations of solutions to get new solutions, as we can in the case of linear equations.} We will hardly discuss these. As for the rest, the only cases we will discuss are those that you will encounter in the near future. No attempt will be made to get deep into this topic since books can be written on any one of the cases discussed above. The aim of this chapter is to ensure that you will recognize a differential equation when you see one, have an idea of how complicated it is, and in the simpler cases have a notion of how to go about solving it.
+
+\section{ODEs with Constant Coefficients}\label{sec:10.2}
+Let us begin with a simple example
+\begin{equation}
+\od{x}{t}=a. \eqn{10.2.1}
+\end{equation}
+The equations tells us that the function grows at a steady rate $a$. For example $x(t)$ could be the position of a particle traveling at steady speed $a$ or the money in my bank with $a$ the rate at which I make deposits. (In the latter case, the deposits are made not continuously but say once a week. Thus $x$ grows in fits. The differential equation approximates this into a steady growth. On a time scale much larger than one week, the equation will be a good description of reality.) The solution to the equation in any event is
+\begin{equation}
+x=at+c \eqn{10.2.2}
+\end{equation}
+where $c$ in an \emph{integration constant.} How did we find this solution? We can use any one of the tricks of the trade, but here we use the one alluded to earlier: simply
+% Source PDF 316
+\origpage{308}%
+guess it! The constant $c$ enters because the equation only tells us the rate of change of the function, and this is not enough to nail it down. For example if $a$ is the speed of a car and $x$ its position, we cannot find $x$ for all $t$ given just the speed; we have to know where it was at the outset, $t=0$. If this information, $x(0)$, is given to us we can feed that into the equation
+\begin{equation}
+x(0)=a\cdot 0+c \eqn{10.2.3}
+\end{equation}
+and infer that $c=x(0)$. Thus the solution obeying the given \emph{initial condition} is
+\begin{equation}
+x(t)=x(0)+at. \eqn{10.2.4}
+\end{equation}
+But you do not need to be given the position at $t=0$, you can be given $x(4)$, the position at time $t=4$. We then proceed as follows:
+\begin{align}
+x(4) &= a\cdot 4+c \eqn{10.2.5}\\
+c &= x(4)-4a \eqn{10.2.6}\\
+x(t) &= x(4)+a(t-4). \eqn{10.2.7}
+\end{align}
+At a formal level, the constant of integration enters because any constant gets annihilated by the derivative operation, and hence may be added with impunity.
+
+Suppose the equation is
+\begin{equation}
+\odd{y}{t}=g. \eqn{10.2.8}
+\end{equation}
+Here we want a function whose second derivative is a constant $g$. Since each derivative knocks off a power of $t$ we know we must begin with $t^2$. The coefficient is then adjusted to be $g/2$ to ensure we end up with $g$ on taking two derivatives. To this answer we can add anything that gets annihilated by the two derivatives: namely a function linear in time and a constant. Putting all this together, we obtain
+\begin{equation}
+y(t)=\frac{1}{2}gt^2+vt+c. \eqn{10.2.9}
+\end{equation}
+Now we have two free parameters whose formal origin was just explained. More physically, if $g$ is the acceleration of a falling rock, and $y$ its vertical coordinate, these parameters reflect the fact that its location cannot be determined unless we are given two extra pieces of information which will nail down $v$ and $c$. This stands to reason: Eqn.~\er{10.2.8} describes \emph{every} rock that falls under the earth's pull. If you want to know what happened to your pet rock you must add for example what its initial height $y(0)$ and velocity $\dot{y}(0)$ were. Then you will proceed as follows:
+\begin{align}
+y(0) &= \frac{1}{2}g\cdot 0^2+v\cdot 0+c=c \eqn{10.2.10}\\
+\dot{y}(0) &= g\cdot 0+v=v \quad\text{so that} \eqn{10.2.11}\\
+y(t) &= \frac{1}{2}gt^2+\dot{y}(0)t+y(0). \eqn{10.2.12}
+\end{align}
+% Source PDF 317
+\origpage{309}%
+\emph{The trend you are seeing is real: an $n$-th order equation will have $n$ free parameters in the solution.} We shall get a better understanding of this fact as we go along. (The parameters can enter the solution in various ways, additive constants, multiplicative constants, etc.) The general solution can then be tailor made to fit a given situation by imposing $n$ conditions that fix the parameters. A simple choice is to impose the value of the function and $n-1$ derivatives at the initial time. In some situations other choices suggest themselves. Consider a mass $m$ attached to a spring of force constant $k$ executing simple harmonic motion at frequency $\omega=\sqrt{k/m}$. The motion is described by Equation~\er{10.1.2}. By inspection we see that the solution is
+\begin{equation}
+x(t)=A\cos\omega t+B\sin\omega t. \eqn{10.2.13}
+\end{equation}
+We can of course nail down $A$ and $B$ in terms of the initial position and velocity. But consider the following problem from Lagrangian mechanics where we need to compute $S$, the \emph{action} defined as
+\begin{equation}
+S[x_1,t_1;x_2,t_2]=\int_{t_1}^{t_2}\left[\frac{m}{2}\dot{x}^2-\frac{m\omega^2}{2}x^2\right]dt, \eqn{10.2.14}
+\end{equation}
+\emph{where $x(t)$ is a trajectory that runs through point $x_1$ at $t_1$ and $x_2$ at $t_2$.} Thus we need to tune $A$ and $B$ such that the trajectory runs through the space--time points $(x_1,t_1)$ and $(x_2,t_2)$ and then evaluate $S$, as a function of these coordinates.
+
+\begin{problem}{10.2.1}[Difficult]
+Show that for the oscillator
+\[
+S[x_1,t_1;x_2,t_2]=\frac{m\omega}{2\sin\omega t}\left[(x_1^2+x_2^2)\cos\omega t-2x_1x_2\right].
+\]
+\end{problem}
+\begin{problem}{10.2.2}
+Consider the equation $\frac{dx}{dt}+Ax+B=0$. Show that if $x(t)$ is a solution, so is $x(t)+Ce^{-At}$, where $C$ is an arbitrary constant.
+\end{problem}
+\noindent Let us take a second look at
+\begin{equation}
+\odd{x}{t}+\omega^2x=0 \eqn{10.2.15}
+\end{equation}
+which we solved by inspection in terms of sines and cosines, and learn how to solve it by more systematic means. Let us rewrite this as
+\begin{equation}
+(D^2+\omega^2)x=0 \eqn{10.2.16}
+\end{equation}
+where $D$ is the derivative operator. Let us assume a solution of the form
+\begin{equation}
+x=Ae^{\alpha t}. \eqn{10.2.17}
+\end{equation}
+Feeding this into the differential equation we find (upon remembering that the exponential function is an eigenfunction of $D$)
+\begin{equation}
+(\alpha^2+\omega^2)Ae^{\alpha t}=0, \eqn{10.2.18}
+\end{equation}
+% Source PDF 318
+\origpage{310}%
+which tells us that if $A\neq 0$, then $\alpha$ must obey
+\begin{equation}
+\alpha^2+\omega^2=0 \eqn{10.2.19}
+\end{equation}
+or
+\begin{equation}
+\alpha=\pm i\omega. \eqn{10.2.20}
+\end{equation}
+Thus we find two solutions:
+\begin{equation}
+x_{\pm}=A_{\pm}e^{\pm i\omega t}, \eqn{10.2.21}
+\end{equation}
+where the parameters $A_{\pm}$ are arbitrary.\fn{If we want to describe a problem where $x(t)$ is real, we must choose these constants to be complex conjugates.} The most general solution is an arbitrary linear combination
+\begin{equation}
+x(t)=A_+e^{i\omega t}+A_-e^{-i\omega t}. \eqn{10.2.22}
+\end{equation}
+If we want, at this stage we can rewrite this in terms of sines and cosines as
+\begin{equation}
+x(t)=C\cos\omega t+D\sin\omega t \eqn{10.2.23}
+\end{equation}
+which in turn could be written as
+\begin{equation}
+x(t)=E\cos(\omega t-\phi). \eqn{10.2.24}
+\end{equation}
+\begin{problem}{10.2.3}
+Find $E$ and $\phi$ in terms of $C$ and $D$ above.
+\end{problem}
+\noindent Thus we see that \emph{the differential equation with constant coefficients can be reduced to an algebraic equation by looking for solutions of the exponential form.} Once again I remind you that this is possible because the action of $D$ on exponential functions, which are its eigenfunctions, is multiplicative. More generally if
+\begin{equation}
+(a_nD^n+a_{n-1}D^{n-1}+\cdots+a_0)x=0 \eqn{10.2.25}
+\end{equation}
+the answer is a sum of exponentials
+\begin{equation}
+x=\sum_{i=1}^{n}A_ie^{i\alpha_it}, \eqn{10.2.26}
+\end{equation}
+where $\alpha_i$ are the roots of the algebraic equation\ednote{The factor $i$ in the exponent of Eqn.~\er{10.2.26} should not be there: with $\alpha_i$ the roots of Eqn.~\er{10.2.27} the solutions are $e^{\alpha_it}$.}
+\begin{equation}
+(a_n\alpha^n+a_{n-1}\alpha^{n-1}+\cdots+a_0)=0. \eqn{10.2.27}
+\end{equation}
+\begin{problem}{10.2.4}
+Find the general solution to $(D^2-\omega^2)x=0$. Find the parameters that ensure that $x(0)=2$, $\dot{x}(0)=0$.
+\end{problem}
+\begin{problem}{10.2.5}
+Find the general solution of $(D^3-D^2+D-1)x=0$. (Find one root by inspection and then proceed.)
+\end{problem}
+% Source PDF 319
+\noindent\origpage{311}%
+There is clearly a problem when two of the $\alpha$'s become equal: we can only obtain one solution from our procedure. We proceed as follows. We argue that if $\alpha_1$ and $\alpha_2$ are roots then
+\begin{equation}
+\psi=\frac{e^{\alpha_1t}-e^{\alpha_2t}}{\alpha_1-\alpha_2} \eqn{10.2.28}
+\end{equation}
+is also a solution by linearity. In the limit of equal roots, this solution is finite and reduces to
+\begin{equation}
+\psi=\od{e^{\alpha t}}{\alpha}=te^{\alpha t}. \eqn{10.2.29}
+\end{equation}
+Thus the general solution when both roots equal $\alpha$, is the linear combination
+\begin{equation}
+x(t)=(A+Bt)e^{\alpha t}. \eqn{10.2.30}
+\end{equation}
+\begin{problem}{10.2.6}
+Verify that Eqn.~\er{10.2.30} is indeed a solution to $(D-\alpha)^2x=0$.
+\end{problem}
+
+There is another way to deal with the degenerate roots case which I mention because the same strategy works in many places when faced with a degeneracy. If $\alpha$ is a repeated root, so that $x_1=e^{\alpha t}$ is a solution, we look for another solution of the form
+\begin{equation}
+x_2(t)=x_1(t)f(t), \eqn{10.2.31}
+\end{equation}
+where $f(t)$ is to be determined by feeding this ansatz into the differential equation. The details are left to the following exercise.
+
+\begin{problem}{10.2.7}
+First show that $(D-\alpha)e^{\alpha t}f(t)=e^{\alpha t}Df$. Then show that $(D-\alpha)^2e^{\alpha t}f(t)=e^{\alpha t}D^2f$. Argue on the basis of the above that $(D-\alpha)^2x=0$ has a solution of the form $e^{\alpha t}f(t)$, where $D^2f=0$. Make contact with Eqn.~\er{10.2.30}.
+\end{problem}
+\begin{problem}{10.2.8}
+Find the solutions to
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{ccl}
+\text{(i)} & (D^2+2D+1)x(t)=0 & \text{with } x(0)=1,\ \dot{x}(0)=0\\
+\text{(ii)} & (D^4+1)x(t)=0 &\\
+\text{(iii)} & (D^3-3D^2-9D-5)x(t)=0 & \text{(5 is a root)}\\
+\text{(iv)} & (D+1)^2(D^4-256)x(t)=0 &
+\end{array}
+\]
+\end{problem}
+\noindent Let us study a problem of some physical interest in some detail. Consider the usual mass spring system with an additional frictional force $-2m\gamma\dot{x}$ so that the equation of motion is
+\begin{equation}
+(D^2+2\gamma D+\omega^2)x=0. \eqn{10.2.32}
+\end{equation}
+We will (i) find its general solution, (ii) analyze the different domains of parameter values.
+
+% Source PDF 320
+\origpage{312}%
+The roots now obey
+\begin{equation}
+\alpha^2+2\gamma\alpha+\omega^2=0 \eqn{10.2.33}
+\end{equation}
+and are hence given by
+\begin{equation}
+\alpha=-\gamma\pm\sqrt{\gamma^2-\omega^2}. \eqn{10.2.34}
+\end{equation}
+
+There are three classes of solutions.
+\begin{itemize}
+\item $\omega>\gamma$ underdamped
+\item $\omega=\gamma$ critically damped
+\item $\omega<\gamma$ overdamped
+\end{itemize}
+\noindent In the underdamped case the solutions are of the form
+\begin{align}
+x(t) &= e^{-\gamma t}[Ae^{i\omega't}+Be^{-i\omega't}] \eqn{10.2.35}\\
+ &= e^{-\gamma t}[C\cos\omega't+D\sin\omega't], \eqn{10.2.36}
+\end{align}
+where $A,B,C,D$ are free constants, $\omega'=\sqrt{\omega^2-\gamma^2}$, and I have written the answer both in terms of exponential and trigonometric functions.
+
+In any event, this solution corresponds to oscillations that get damped with time and become negligible for $\gamma t>>1$.
+
+In the case of critical damping, the roots are equal (to $-\gamma$) and the solution is
+\begin{equation}
+x(t)=(A+Bt)e^{-\gamma t}. \eqn{10.2.37}
+\end{equation}
+There are no oscillations.
+
+Finally, in the overdamped case, we have two falling exponentials:
+\begin{equation}
+x(t)=Ae^{-\gamma_+t}+Be^{-\gamma_-t}, \eqn{10.2.38}
+\end{equation}
+where
+\begin{equation}
+\gamma_{\pm}=\gamma\mp\sqrt{\gamma^2-\omega^2}. \eqn{10.2.39}
+\end{equation}
+
+Consider now an extension of Eqn.~\er{10.2.25} to the inhomogeneous version:
+\begin{equation}
+(a_nD^n+a_{n-1}D^{n-1}+\cdots+a_0)x=f(t). \eqn{10.2.40}
+\end{equation}
+In the mass spring case, this would correspond to turning on an external force $f$. Let us begin with a special case
+\begin{equation}
+f(t)=Fe^{i\Omega t} \eqn{10.2.41}
+\end{equation}
+with the usual understanding that the real part will be taken at the end. In this case we assume that $x(t)$ has the form
+\begin{equation}
+x(t)=x_0e^{i\Omega t} \eqn{10.2.42}
+\end{equation}
+% Source PDF 321
+\origpage{313}%
+and solve for the prefactor $x_0$. It is readily seen that
+\begin{equation}
+x=\frac{Fe^{i\Omega t}}{(a_n(i\Omega)^n+a_{n-1}(i\Omega)^{n-1}+\cdots+a_0)}. \eqn{10.2.43}
+\end{equation}
+\begin{problem}{10.2.9}
+Provide the missing steps in the above result.
+\end{problem}
+
+What happened to the $n$ free parameters expected in an $n$-th order equation? \emph{As explained towards the end of Chapter~\chr{5}, they are still lurking around, since we can add to this solution the solution when we had no $f(t)$: the linearity of the equation allows us to add the responses when we add the forces and we adding the response to the forces $f(t)$ and $0$.} The final answer is
+\begin{equation}
+x=x_p(t)+x_c(t), \eqn{10.2.44}
+\end{equation}
+where $x_p$, the \emph{particular solution} is given by the function in Eqn.~\er{10.2.43} and is dependent on the applied ``force'' $f(t)$, the \emph{complementary function} $x_c$ is specified by Eqns.~(\ern{10.2.26},\ern{10.2.27}) and is present even if $f$ is absent. In the mass spring case, the latter corresponds to what happens when we give the oscillator a kick and let it vibrate on its own. In the circuit case an example of a complementary function (or transient) occurs when we charge up a capacitor in an LCR circuit and close the switch.
+
+If the right-hand side is a sum of exponentials, we can again use linearity and add the corresponding particular solutions to get the net particular solution.
+
+Here is a simple example. Suppose we are to solve
+\begin{equation}
+\ddot{x}+3\dot{x}+2x=2\cosh 3t \eqn{10.2.45}
+\end{equation}
+The roots are $\alpha=-2,-1$ for the complementary part. As for the particular solution, let us use $2\cosh t=e^{3t}+e^{-3t}$ and deal with one exponential at a time.\ednote{The left-hand side of $2\cosh t=e^{3t}+e^{-3t}$ should be $2\cosh 3t$, as in Eqn.~\er{10.2.45}.} The particular solution to the problem
+\begin{equation}
+\ddot{x}+3\dot{x}+2x=e^{3t} \eqn{10.2.46}
+\end{equation}
+is (upon making the ansatz $x(t)=Ae^{3t}$),
+\begin{equation}
+x_p(t)=\frac{e^{3t}}{(3^2+3\cdot 3+2)}. \eqn{10.2.47}
+\end{equation}
+The solution for the other exponential is
+\begin{equation}
+x_p(t)=\frac{e^{-3t}}{((-3)^2+3\cdot(-3)+2)}. \eqn{10.2.48}
+\end{equation}
+Thus the general solution to the original problem is
+\begin{equation}
+x(t)=Be^{-t}+Ce^{-2t}+\frac{e^{3t}}{(3^2+3\cdot 3+2)}+\frac{e^{-3t}}{((-3)^2+3\cdot(-3)+2)}. \eqn{10.2.49}
+\end{equation}
+% Source PDF 322
+\origpage{314}%
+If we want to impose some initial conditions, such as $x(0)=5$, $\dot{x}(0)=0$, we may do so by imposing the conditions
+\begin{align}
+5 &= B+C+\frac{1}{(3^2+3\cdot 3+2)}+\frac{1}{((-3)^2+3\cdot(-3)+2)} \eqn{10.2.50}\\
+0 &= -B-2C+\frac{3}{(3^2+3\cdot 3+2)}-\frac{3}{((-3)^2+3\cdot(-3)+2)}. \eqn{10.2.51}
+\end{align}
+
+There is some problem obtaining the particular solution if the exponential on the right side of the equation is one of the complementary exponentials. Thus let us say we are looking at
+\begin{equation}
+(D-\alpha_1)\ldots(D-\alpha_n)x(t)=e^{\alpha t}. \eqn{10.2.52}
+\end{equation}
+If $\alpha\neq\alpha_i$, we can assume $x(t)=Ae^{\alpha t}$, where $A$ is a constant and solve for $A$ as usual:
+\begin{equation}
+A=\frac{1}{(\alpha-\alpha_1)\ldots(\alpha-\alpha_n)} \eqn{10.2.53}
+\end{equation}
+What are we to do if $\alpha=\alpha_i$ for some $i$? Let us say it happens for $i=n$. Now we make an ansatz $x(t)=A(t)e^{\alpha t}$. Note that $A$ now depends on $t$. We find
+\begin{equation}
+(D-\alpha_1)\ldots(D-\alpha)A(t)e^{\alpha t}=e^{\alpha t}. \eqn{10.2.54}
+\end{equation}
+Now note that
+\begin{equation}
+(D-\alpha)A(t)e^{\alpha t}=e^{\alpha t}[DA(t)] \eqn{10.2.55}
+\end{equation}
+(as you should verify by using the rule for the derivative of a product or recalling Problem~(\probr{10.2.7}.)). So we are down to
+\begin{equation}
+(D-\alpha_1)\ldots(D-\alpha_{n-1})e^{\alpha t}[DA(t)]=e^{\alpha t}. \eqn{10.2.56}
+\end{equation}
+We will now try to see if we can make the ansatz that $DA(t)$ is a constant $C$. In this case the $D$'s on the left act only on the exponential and turn into $\alpha$'s giving us
+\begin{equation}
+(\alpha-\alpha_1)\ldots(\alpha-\alpha_{n-1})Ce^{\alpha t}=e^{\alpha t}. \eqn{10.2.57}
+\end{equation}
+Cancelling the exponentials on both sides, we can solve for $C$ and obtain
+\begin{equation}
+C=\frac{1}{(\alpha-\alpha_1)\ldots(\alpha-\alpha_{n-1})}. \eqn{10.2.58}
+\end{equation}
+Given $DA(t)=C$, it means $A=Ct+B$ and
+\begin{equation}
+x(t)=\frac{te^{\alpha t}}{(\alpha-\alpha_1)\ldots(\alpha-\alpha_{n-1})}+x_c(t) \eqn{10.2.59}
+\end{equation}
+
+Note that I have not shown the part proportional to $B$: it can be absorbed in $x_c(t)$ which contains the function $e^{\alpha t}$.
+
+% Source PDF 323
+\begin{problem}{10.2.10}
+\origpage{315}%
+Consider a damped oscillator subject to a cosine force:
+\begin{equation}
+(D^2+2\gamma D+\omega_0^2)x=F\cos\Omega t \eqn{10.2.60}
+\end{equation}
+Show that the frequency at which the steady state solution has maximum amplitude, i.e., resonance, is given by $\Omega^2=\omega_0^2-2\gamma^2$. Let $F=25,\omega_0=1,\ 2\gamma=\Omega=2\omega_0$. (i) What can you say about the transient (complementary) part? (ii) Write down the solution that has initial displacement and velocity zero. (iii) Repeat for the case where the initial position is unity and velocity is zero and (iv) vice versa.
+\end{problem}
+\noindent Since any periodic function can be written in terms of exponentials, we can find the response to any periodic force. It follows that in any LCR circuit we can find the charge (or current) for any applied voltage since $Q$ and $x$ obey the same equations except for the change of notation ($Q\to x,\ I\to v$ etc.).
+
+\begin{problem}{10.2.11}
+Solve the following subject to $y(0)=1,\ \dot{y}(0)=0$
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{cc}
+\text{(i)} & \ddot{y}-\dot{y}-2y=e^{2x}\\
+\text{(ii)} & (D^2-2D+1)y=2\cos x\\
+\text{(iii)} & y''+16y=16\cos 4x\\
+\text{(iv)} & y''-y=\cosh x
+\end{array}
+\]
+\end{problem}
+
+\section{ODEs with Variable Coefficients: First Order}\label{sec:10.3}
+A common case has the form:
+\begin{equation}
+\od{y}{x}+p(x)y=0. \eqn{10.3.1}
+\end{equation}
+We solve this as follows:
+\begin{align}
+\frac{dy}{y} &= -p(x)\,dx \eqn{10.3.2}\\
+\int_{y_1}^{y_2}\frac{dy}{y} &= -\int_{x_1}^{x_2}p(x)\,dx \eqn{10.3.3}\\
+\ln\frac{y_2}{y_1} &= P(x_1)-P(x_2) \eqn{10.3.4}\\
+y_2\equiv y(x_2) &= y(x_1)e^{P(x_1)}e^{-P(x_2)}. \eqn{10.3.5}
+\end{align}
+% Source PDF 324
+\origpage{316}%
+In the above steps, $P(x)$ is the indefinite integral of $p(x)$. Notice that the constant of integration drops out in the difference $P(x_1)-P(x_2)$. Let us now call the upper limit $x_2$ simply as $x$ and write the solution as
+\begin{equation}
+y(x)=y(x_1)e^{P(x_1)}e^{-P(x)}\equiv Ae^{-P(x)}, \eqn{10.3.6}
+\end{equation}
+where we have lumped all the prefactors into a constant $A$. This is done to show that the first-order equation has one free parameter in the solution as it should. Alternately we could go back to the earlier form which relates the free constant to $y(x_1)$ which we are free to choose at will.
+
+Next consider the extension to the inhomogeneous case:
+\begin{equation}
+\od{y}{x}+p(x)y=q(x). \eqn{10.3.7}
+\end{equation}
+Now we look for a solution of the form:
+\begin{equation}
+y=e^{-P(x)}v(x) \eqn{10.3.8}
+\end{equation}
+and determine $v$ from the equation. Notice that this is getting to be a habit: whenever we are trying to solve a problem related to an earlier one, we make an ansatz in which the solution is the product of the old solution and an undetermined function. There is no loss of generality here since $v$ is unspecified. Indeed you can look for a solution of the form $V(x)\ \sin x$ and solve for $V$. But the hope is that my $v$ would be simpler than your $V$ since my $v$ had some relevant information (the solution to the homogeneous equation) built in.
+
+Feeding this ansatz in we find that $v$ obeys
+\begin{equation}
+\od{v}{x}=q(x)e^{P(x)} \eqn{10.3.9}
+\end{equation}
+which is readily solved to give
+\begin{align}
+v(x) &= \int^{x}q(x')e^{P(x')}\,dx'+c \eqn{10.3.10}\\
+y(x) &= e^{-P(x)}\left[\int^{x}q(x')e^{P(x')}\,dx'+c\right] \eqn{10.3.11}
+\end{align}
+Note that the solution has a free parameter $c$ as is expected of a first-order equation. What about the freedom to add a constant to $P(x)$, the indefinite integral of $p$? You may check that it merely redefines $c$. What about the lower limit in the integral over $x'$? When we change it, this too changes $c$. Thus our only real freedom is in the choice of $c$. Let us make this very explicit. Let $y=y_0$ at $x=x_0$. This tells us what $c$ is, and feeding that back we get
+\begin{equation}
+y(x)=e^{-P(x)}\left[\int_{x_0}^{x}q(x')e^{P(x')}\,dx'+y_0e^{P(x_0)}\right]. \eqn{10.3.12}
+\end{equation}
+% Source PDF 325
+\begin{problem}{10.3.1}
+\origpage{317}%
+Solve for $c$ and obtain this result. Verify that when $x=x_0$, $y$ indeed reduces to $y_0$. Verify also that adding a constant to $P$ makes no difference.
+\end{problem}
+
+As an example of this approach let us consider
+\begin{equation}
+y'+\frac{1+x}{x}y=\frac{e^{-x}}{x} \eqn{10.3.13}
+\end{equation}
+for which
+\begin{align}
+p &= 1+\frac{1}{x} \eqn{10.3.14}\\
+P &= x+\ln x \eqn{10.3.15}\\
+y &= e^{-x-\ln x}\left[\int^{x}e^{x'}x'\frac{e^{-x'}}{x'}\,dx'+C\right] \eqn{10.3.16}\\
+ &= \frac{e^{-x}}{x}(x+C) \eqn{10.3.17}
+\end{align}
+Suppose we want the boundary condition
+\begin{equation}
+y(1)=0. \eqn{10.3.18}
+\end{equation}
+This is achieved by demanding
+\begin{equation}
+0=\frac{1}{e}(1+C) \eqn{10.3.19}
+\end{equation}
+from which we obtain finally
+\begin{equation}
+y(x)=e^{-x}\left(1-\frac{1}{x}\right). \eqn{10.3.20}
+\end{equation}
+\begin{problem}{10.3.2}
+Show that the solution to
+\[
+\od{y}{x}-y=e^{2x}
+\]
+is
+\[
+y=ce^x+e^{2x}.
+\]
+\end{problem}
+\begin{problem}{10.3.3}
+Solve $x^2y'+2xy-x+1=0$ (where prime denotes differentiation) with $y(1)=0$.
+\end{problem}
+\begin{problem}{10.3.4}
+Solve $y'+y=(x+1)^2$ with $y(0)=0$.
+\end{problem}
+% Source PDF 326
+\begin{problem}{10.3.5}
+\origpage{318}%
+Solve $x^2y'+2xy=\sinh x$ with $y(1)=2$.
+\end{problem}
+\begin{problem}{10.3.6}
+Solve $y'+\frac{y}{1-x}+2x-x^2=0$.
+\end{problem}
+\begin{problem}{10.3.7}
+Solve $y'+\frac{y}{1-x}+x-x^2=0$
+\end{problem}
+\begin{problem}{10.3.8}
+Solve $(1+x^2)y'=1+xy$
+\end{problem}
+\begin{problem}{10.3.9}
+\emph{Bernoulli's equation.} We will make an exception and handle the following \emph{nonlinear} equation since it can be made linear by a trick:
+\[
+y'+p(x)y=q(x)y^m.
+\]
+Show that if we set $v(x)=y^{1-m}$, $v$ obeys a linear equation
+\[
+v'+(1-m)p(x)v=(1-m)q(x).
+\]
+Use this trick to solve
+\begin{gather*}
+a:y'+xy=xy^2\\
+b:3xy'+y+x^2y^4=0
+\end{gather*}
+\end{problem}
+
+\section{ODEs with Variable Coefficients: Second Order and Homogeneous}\label{sec:10.4}
+Many problems in physics reduce to the following differential equation:
+\begin{equation}
+y''+p(x)y'+q(x)y=0. \eqn{10.4.1}
+\end{equation}
+First consider the case where $p$ and $q$ are analytic at the origin $x=0$. The strategy is to follow \emph{the method of Frobenius:} assume the answer has a power series expansion about the origin and determine all the coefficients of the series using the equation. This will give us the answer within the radius of convergence of the series. To illustrate the method, let us consider a problem where we know the answer:
+\begin{equation}
+y''+\omega^2y=0. \eqn{10.4.2}
+\end{equation}
+Assume
+\begin{equation}
+y=\sum_{0}^{\infty}c_nx^n \eqn{10.4.3}
+\end{equation}
+% Source PDF 327
+\origpage{319}%
+and feed that into the equation to obtain:
+\begin{equation}
+\sum_{0}^{\infty}\left[n(n-1)x^{n-2}c_n+\omega^2c_nx^n\right]=0. \eqn{10.4.4}
+\end{equation}
+On the left we have sum over different powers of $x$ and on the right a zero. For this to work, each power must have zero net coefficient: this is because the functions $x^n$ are linearly independent (you cannot write one power of $x$ as a sum of other powers) and the only linear combination that adds up to zero is the trivial one. Let us now look at the various powers. The first term in the brackets seems to start out with $x^{-2}$ corresponding to $n=0$. However due to the factor $n(n-1)$, this one and the next one, $x^{-1}$ are both absent. Thus both series begin with $x^0$. Equating the coefficients of successive powers of $x$ to zero, we find the following infinite set of relations:
+\begin{align}
+x^0:\quad(2(2-1)c_2+\omega^2c_0) &= 0 \eqn{10.4.5}\\
+x^1:\quad(3(3-1)c_3+\omega^2c_1) &= 0 \eqn{10.4.6}\\
+\vdots\; &= 0 \notag\\
+x^{n-2}:\quad(n(n-1)c_n+\omega^2c_{n-2}) &= 0 \eqn{10.4.7}\\
+\vdots\; & \notag
+\end{align}
+The first of these equations relates $c_2$ to $c_0$:
+\begin{equation}
+c_2=-\frac{\omega^2}{2}c_0. \eqn{10.4.8}
+\end{equation}
+while the second relates $c_3$ to $c_1$:
+\begin{equation}
+c_3=-\frac{\omega^2}{6}c_1. \eqn{10.4.9}
+\end{equation}
+Thereafter every equation relates $c_n$ to $c_{n-2}$ by a \emph{recursion relation}:
+\begin{equation}
+c_n=-\frac{\omega^2}{n(n-1)}c_{n-2}=\frac{\omega^4}{n(n-1)(n-2)(n-3)}c_{n-4}\ldots \eqn{10.4.10}
+\end{equation}
+all the way back to $c_0$ or $c_1$ depending on whether $n$ is even or odd. We are completely free to pick $c_0$ and $c_1$; once this is done, the rest of the coefficients are fixed: $c_0$ fixes $c_2$, which in turn fixes $c_4$ and so on, while the odd coefficients are similarly slaved to $c_1$. The general solution is then
+\begin{equation}
+y=c_0(1-\frac{\omega^2x^2}{2}+\frac{\omega^4x^4}{4!}+\cdots+(-1)^n\frac{\omega^{2n}x^{2n}}{(2n)!}+\cdots)+c_1(x-\frac{\omega^3x^3}{3!}+\cdots+) \eqn{10.4.11}
+\end{equation}
+% Source PDF 328
+\origpage{320}%
+which we recognize to be an arbitrary linear combination of $\cos\omega x$ and $\sin\omega x$.\ednote{In the second series of Eqn.~\er{10.4.11} the factor $\omega^3$ should be $\omega^2$, by Eqn.~\er{10.4.9}; the series is then $(\sin\omega x)/\omega$. The final plus sign is also printed so.} Having found the solution this way, we must find the radius of convergence of the series. In the present case it is infinite. Of course it will be a long way from there to the other properties of these functions, such as their periodicity, functional identities ($\sin^2+\cos^2=1$) and so on.
+
+\begin{problem}{10.4.1}
+Solve the equation $y'+ay=0$ using this method.
+\end{problem}
+\noindent We will now consider a problem that arises in quantum mechanics. (Stop shaking now! You do not have to know any quantum mechanics to follow this discussion. The example is chosen to bring some drama into your life and to give a feeling for how real problems are solved by a combination of intuition and mathematical machinery.) Imagine a tiny particle like an electron that is attracted to some center by a potential $V=\frac{1}{2}kx^2$. In classical mechanics we know it will oscillate with an angular frequency $\omega^2=k/m$. As for its energy, it can have any value, depending on $x_0$, its amplitude of oscillation: $E=\frac{1}{2}kx_0^2=\frac{1}{2}m\omega^2x_0^2$. The lowest energy is zero, in which case the particle sits at the origin. In quantum theory the whole description is different. We are told that only certain energies are allowed and these are given by the solution to the following eigenvalue equation:
+\begin{equation}
+\psi''(y)-y^2\psi(y)=-2\varepsilon\psi(y) \eqn{10.4.12}
+\end{equation}
+In the above, $\varepsilon$ is the energy $E$ measured in some units appropriate to the problem:
+\begin{equation}
+\varepsilon=\frac{E}{\hbar\omega}, \eqn{10.4.13}
+\end{equation}
+where $\hbar$ is called \emph{Planck's constant}, and likewise $y$ is $x$ measured in some new units. Thus the allowed energies are (up to a factor $-2$) the eigenvalues of the operator $D^2-y^2$ whose action on any function is to take its second derivative and subtract from the result $y^2$ times the function. In general this sequence of operations will alter the input function in a serious way. But we are looking for eigenfunctions on which the effect will be simply rescaling. If the eigenvalue is the energy, what of the corresponding eigenfunction? Quantum theory tells us that the absolute value squared of the eigenfunction gives at each point $P(y)$, the probability density of finding the particle there. In other words $P(y)dy$ is the absolute probability of finding the particle between $y$ and $y+dy$. Since the overall scale of the eigenfunction is not determined by the eigenvalue equation, it will be chosen so that the total probability of finding the particle anywhere adds up to unity:
+\begin{equation}
+1=\int_{-\infty}^{\infty}P(y)\,dy=\int_{-\infty}^{\infty}\psi^2(y)\,dy. \eqn{10.4.14}
+\end{equation}
+
+If we try to solve Eqn.~\er{10.4.12} by the power series method, we will run into the following problem. If we feed the ansatz
+\begin{equation}
+\psi=\sum_{0}^{\infty}c_ny^n \eqn{10.4.15}
+\end{equation}
+% Source PDF 329
+\origpage{321}%
+into the differential equation we will find that a given power of $y$, say $y^n$ has the following coefficient for generic $n$:
+\begin{equation}
+((n+2)(n+1)c_{n+2}-c_{n-2}+2\varepsilon c_n) \eqn{10.4.16}
+\end{equation}
+which must vanish. This gives a \emph{three term recursion relation} relating three coefficients at a time. Since there are no negative powers of $y$ in the problem, the equations for $n=0,1$ will contain only two coefficients. For example when $n=0$ we will get a relation $\varepsilon c_0+c_2=0$. If we choose $c_0$ arbitrarily, we can solve for $c_2$ in terms of it. Armed with this, we can go the $n=2$ equation and solve for $c_4$ in terms $c_0,c_2$ and finally reduce it to an expression involving just $c_0$. Likewise we can build up all the odd coefficients in terms of $c_1$. But if you carry out the calculation, you will find that it gets very unwieldy in contrast to the case of the two term recursion relation where each $c_n$ is a factor times $c_{n-2}$, which in turn is a factor times $c_{n-4}$ and so on.
+
+\begin{problem}{10.4.2}
+Show that
+\begin{align}
+c_2 &= -\varepsilon c_0 \eqn{10.4.17}\\
+c_4 &= \frac{c_0-2\varepsilon c_2}{12}=\frac{1+2\varepsilon^2}{12}c_0 \eqn{10.4.18}
+\end{align}
+\end{problem}
+
+Thus we must find a way to convert this to an equation with a two term recursion relation. (That Eqn.~\er{10.4.12} would give a three term recursion relation is clear on inspection: in the first term on the left, taking $\psi''$, we lose two powers of $y$, in the second term we put in two extra powers of $y$, while in the right-hand side we simply multiply by a constant. It follows that a given power of $y$ then drags in three different $c$'s.)
+
+Now there is no simple trick for converting this problem to one with a two term recursion relation. However the following steps, which are pretty standard, lead to the desired goal. First we ask how the solution behaves at small and large $y$. At small $y$, we ignore the $y^2$ term in the equation and see that the answer is given by a superposition of sine and cosine. Neglecting terms of order $y^2$ and higher in the solution (as we did in the equation), we find the solution goes as $a+by$. At very large $y$, we ignore the right-hand side and are left with
+\begin{equation}
+\psi''=y^2\psi \eqn{10.4.19}
+\end{equation}
+which is solved in this limit by
+\begin{equation}
+\psi\simeq y^me^{\pm y^2/2}\ (m\ \text{finite}) \eqn{10.4.20}
+\end{equation}
+since
+\begin{align}
+\psi'' &= \lim_{y\to\infty}\left(y^{m+2}e^{\pm y^2/2}\left[1\pm\frac{2m+1}{y^2}+\frac{m(m-1)}{y^4}\right]\right) \eqn{10.4.21}\\
+ &\to y^2\psi \eqn{10.4.22}
+\end{align}
+% Source PDF 330
+\origpage{322}%
+We will reject the growing exponential since we wish to normalize the square integral of $\psi$ to unity and this is not possible if it blows up at infinity. We therefore write
+\begin{equation}
+\psi=u(y)e^{-y^2/2}, \eqn{10.4.23}
+\end{equation}
+where $u$ will go to a constant as we near the origin and grow as $y^m$ for large $y$. It is our hope that having fed all the extra information at various limits into the ansatz, the solution of $u$ will prove a lot easier. The equation for $u$ is easily seen to be
+\begin{equation}
+u''-2yu'+(2\varepsilon-1)u=0. \eqn{10.4.24}
+\end{equation}
+This does not look any easier, but if you have been following the earlier discussion you will see that it admits a two term recursion relation: the first term knocks out two powers of $y$, while the remaining two do not change the power -- the last one because it is simply multiplicative and the middle one because it reduces a power by differentiation and puts it right back when multiplying by $y$. The equation tells us that if
+\begin{equation}
+u=\sum_{0}^{\infty}a_ny^n \eqn{10.4.25}
+\end{equation}
+then
+\begin{equation}
+\sum_{0}^{\infty}\left[y^{n-2}(a_nn(n-1))+y^na_n(2\varepsilon-1-2n)\right]=0. \eqn{10.4.26}
+\end{equation}
+Due to the factor $n(n-1)$, the first sum (involving $y^{n-2}$) really begins with $n=2$. Defining a new label $m=n-2$, which runs from $0$ upwards the first sum becomes
+\begin{equation}
+\sum_{0}^{\infty}y^m(a_{m+2}(m+2)(m+1)). \eqn{10.4.27}
+\end{equation}
+Let us now change the dummy index $m$ into $n$ and combine the two sums to
+\begin{equation}
+\sum_{0}^{\infty}y^n\left[(a_{n+2}(n+2)(n+1)+a_n(2\varepsilon-1-2n)\right]=0 \eqn{10.4.28}
+\end{equation}
+from which we deduce the two term recursion relation valid for all $n$:\ednote{The first parenthesis inside the brackets of Eqn.~\er{10.4.28} is superfluous; it is never closed.}
+\begin{equation}
+a_{n+2}=\frac{1+2n-2\varepsilon}{(n+2)(n+1)}a_n. \eqn{10.4.29}
+\end{equation}
+As in the case of the sines and cosines, we can once again choose $a_0$ and $a_1$ arbitrarily and the rest will be determined by the above relation.
+
+This is fine as far as the equation goes, but the physics isn't quite right. You might have learned in elementary physics courses that the energy of a quantum oscillator is limited to some special values. In our solution we saw no restriction---indeed, $\varepsilon$ did not even have to be real!
+
+% Source PDF 331
+\origpage{323}%
+Now the inventors of quantum mechanics could not quote physics text books yet to be written! What did they do at this point? They responded to an internal alarm that goes off at this point. Suppose we continue with the process and try to choose the overall scale of the eigenfunction so that
+\begin{align}
+1 &= \int_{-\infty}^{\infty}P(y)\,dy \eqn{10.4.30}\\
+ &= \int_{-\infty}^{\infty}\psi^2(y)\,dy \eqn{10.4.31}\\
+ &= \int_{-\infty}^{\infty}e^{-y^2}u^2(y)\,dy. \eqn{10.4.32}
+\end{align}
+It is clear that no choice of overall prefactor will allow us to normalize the eigenfunction to unity if the integral of $\psi^2$ is divergent. Now the function $e^{-y^2}$ can overcome any finite power of $y$ at large $y$ and render the integral convergent. However our power series solution goes on forever. You may check for yourselves that the ratio of successive coefficients in both the even and odd series both series obey
+\begin{equation}
+\frac{a_{n+2}}{a_n}\to\frac{2}{n}\ \text{for large } n \eqn{10.4.33}
+\end{equation}
+which is exactly how the series for $e^{y^2}$ behaves. Thus $\psi$ is going like $e^{-y^2/2}u\simeq e^{-y^2/2}e^{y^2}=e^{y^2/2}$ which makes it impossible to normalize the probability. Now we have gone from riches to rags: from having two solutions at any energy, we are reduced to having none! Before reading on you should think what you would do if you had invented quantum mechanics and had come this far.
+
+The answer lies in the recursion relations Eqn.~\er{10.4.29}. Observe that \emph{if the energy $\varepsilon$ just happened to be a half integer, i.e., $2\varepsilon=2m+1$, where $m$ is an integer, then $a_{m+2}$ would vanish as would all subsequent coefficients that relied on it.} For example if $\varepsilon=7/2$, then $a_5=a_7=\cdots=0$ while if $\varepsilon=9/2$, we would have $a_6=a_8=\cdots=0$. The strategy is clear: if the even powers stop after $m$ terms, we kill the odd series by choosing $a_1=0$, while if the odd series is a polynomial, the even series is killed manually. In either case, we have quantization of the energy
+\begin{equation}
+E=\varepsilon\hbar\omega=(m+1/2)\hbar\omega \eqn{10.4.34}
+\end{equation}
+and a corresponding set of normalizable eigenfunctions. The polynomials we get as solutions for $v$\ednote{The function meant is $u$, defined in Eqn.~\er{10.4.23}.} are called \emph{Hermite polynomials} and these are denoted by $H_n(y)$.
+
+\begin{problem}{10.4.3}
+Show that the first four Hermite polynomials are
+\begin{align}
+H_0 &= 1 \eqn{10.4.35}\\
+H_1 &= 2y \eqn{10.4.36}\\
+% Source PDF 332
+\origpage{324}%
+H_2 &= -2(1-2y^2) \eqn{10.4.37}\\
+H_3 &= -12(y-\frac{2}{3}y^3) \eqn{10.4.38}
+\end{align}
+where the overall normalization (choice of $a_0$ or $a_1$) is as per some convention we need not get into. To compare your answers to the above, choose the starting coefficients to agree with the above. Show that
+\begin{equation}
+\int_{-\infty}^{\infty}e^{-y^2}H_n(y)H_m(y)\,dy=\delta_{nm}(\sqrt{\pi}2^nn!) \eqn{10.4.39}
+\end{equation}
+for the cases $m,n\leq 2$. Notice that the Hermite polynomials are not themselves orthogonal or even normalizable, we need the \emph{weight function} $e^{-y^2}$ in the integration measure. We understand this as follows: the exponential factor converts $u$'s to $\psi$'s, which are the eigenfunctions of a hermitian operator (hermitian with respect to normalizable functions that vanished at infinity) and hence orthogonal for different eigenvalues.
+\end{problem}
+\begin{problem}{10.4.4}
+Consider the \emph{Legendre Equation}
+\begin{equation}
+(1-x^2)y''-2xy'+l(l+1)y=0 \eqn{10.4.40}
+\end{equation}
+Argue that the power series method will lead to a two term recursion relation and find the latter. Show that if $l$ is an even (odd) integer, the even(odd) series will reduce to polynomials, called $P_l$, \emph{the Legendre polynomials} of order $l$. Show that
+\begin{align}
+P_0 &= 1 \eqn{10.4.41}\\
+P_1 &= x \eqn{10.4.42}\\
+P_2 &= \frac{1}{2}(3x^2-1) \eqn{10.4.43}\\
+P_3 &= \frac{1}{2}(5x^3-3x) \eqn{10.4.44}
+\end{align}
+(The overall scale of these functions is not defined by the equation, but by convention as above.) Pick any two of the above and show that they are orthogonal over the interval $-1\leq x\leq 1$.
+\end{problem}
+\begin{problem}{10.4.5}
+The functions $1,\ x,\ x^2,\cdots$ are linearly independent---there is no way, for example, to express $x^3$ in terms of sums of other powers. Use the Gram--Schmidt procedure to extract from this set the first four Legendre polynomials (up to normalization) known to be orthonormal in the interval $-1\leq x\leq 1$.
+\end{problem}
+
+% Source PDF 333
+\subsection{Frobenius method for singular coefficients}\label{sec:10.4.1}
+\origpage{325}%
+Consider now the differential equation
+\begin{equation}
+x^2y''+xy'+(4x^2-3)y=0. \eqn{10.4.45}
+\end{equation}
+The ansatz
+\begin{equation}
+y=\sum_{0}^{\infty}c_nx^n \eqn{10.4.46}
+\end{equation}
+leads to the conclusion that $c_0=c_1=0$ upon considering the coefficients of $x^0$ and $x$. Since the recursion relation relates $c_n$ to $c_{n+2}$, it follows that only a trivial solution (zero) of this form exists. On the other hand, the equation does have some nontrivial solutions. The point is that these are not analytic at the origin as was assumed in the ansatz. This becomes more manifest if we divide the whole equation by $x^2$ so that the coefficients of $y'$ and $y$ diverge as $1/x$ and $1/x^2$ at the origin. Frobenius's idea is to assume that a solution in the form of \emph{a generalized power series:}
+\begin{equation}
+y=x^s\sum_{0}^{\infty}c_nx^n \eqn{10.4.47}
+\end{equation}
+exists for some suitable $s$; that is to say, apart from one prefactor, the solution has a Taylor series. (Note that by definition $c_0\neq 0$, since if you say the series begins with $c_1$, you are merely shifting $s$ to $s+1$. Thus given that the smallest power in the series is $s$, we must have $c_0\neq 0$.) Proceeding as usual, we find:
+\begin{equation}
+\sum_{0}^{\infty}\left[(n+s)(n+s-1)+(n+s)-3\right]x^{n+s}c_n+4x^{n+s+2}c_n=0, \eqn{10.4.48}
+\end{equation}
+Setting the coefficients of $x^s$ and $x^{s+1}$ to zero we find
+\begin{align}
+(s^2-3)c_0 &= 0 \eqn{10.4.49}\\
+\left[(1+s)^2-3\right]c_1 &= 0 \eqn{10.4.50}
+\end{align}
+from which we see that
+\begin{align}
+s &= \pm\sqrt{3}, \eqn{10.4.51}\\
+c_1 &= 0. \eqn{10.4.52}
+\end{align}
+Equation~\er{10.4.49} which determines the value of $s$ is called the \emph{indicial equation.}
+
+Equating the coefficients of $x^{s+n},\ n\geq 2$, we find the recursion relation
+\begin{equation}
+c_{n+2}=-\frac{4}{(n+2+s)^2-3}c_n \eqn{10.4.53}
+\end{equation}
+and we get two solutions corresponding to the two choices of $s$.
+
+% Source PDF 334
+\begin{problem}{10.4.6}
+\origpage{326}%
+Write the general solution out to $c_5$.
+\end{problem}
+\noindent I will briefly discuss the general situation for equations of the form
+\begin{equation}
+x^2y''+xp(x)y'+q(x)y=0 \eqn{10.4.54}
+\end{equation}
+where $p(x),q(x)$ have a Taylor series at the origin.\fn{The series could be centered at any other point. We shift our coordinates until it becomes the origin.} Here is a list of possibilities when the indicial equation is solved.
+\begin{itemize}
+\item \emph{The indicial equation has} distinct \emph{roots, $s_1$ and $s_2$.} There will be two linearly independent solutions of the form $x^{s_1}$ or $x^{s_2}$ times a power series starting with the zeroth power of $x$. The coefficients of the series are to be found from the recursion relation. The starting coefficients will be arbitrary in each solution and constitute the two free parameters in the solution of this second-order equation.
+\item \emph{The roots are degenerate, $s_1=s_2=s$.} One solution $y_1$ will be of the assumed form, the generalized series, starting with $x^s$. The second solution will have the form
+\begin{equation}
+y_2=y_1\ln x+x^s\sum_{0}^{\infty}b_nx^n, \eqn{10.4.55}
+\end{equation}
+where the coefficients can be determined by feeding in this ansatz. We can see why the solution has this form and also how the coefficients of this solution are related to the general solution of the recursion relation as follows.
+
+Let us view the degenerate case as the limit of $s_1$ and $s_2$ that approach each other. Then the linear combination
+\begin{equation}
+y=\frac{x^{s_1}\sum_{0}^{\infty}a_n(s_1)x^n-x^{s_2}\sum_{0}^{\infty}a_n(s_2)x^n}{s_1-s_2} \eqn{10.4.56}
+\end{equation}
+is also a solution, where the coefficients $a_n(s_{1,2})$ are the solutions to the recursion relation for the cases $s_{1,2}$ with $a_0(s_1)=a_0(s_2)$. \emph{The latter is done so the coefficients in the two series approach each other as the roots do.} With this choice we see that the solution above is simply a derivative with respect to $s$:
+\begin{align}
+y_2 &= \frac{d}{ds}\left[x^s\sum_{0}^{\infty}a_n(s)x^n\right] \eqn{10.4.57}\\
+ &= \ln x\ x^s\sum_{0}^{\infty}a_n(s)x^n+x^s\sum_{0}^{\infty}\od{a_n(s)}{s}x^n \eqn{10.4.58}
+\end{align}
+% Source PDF 335
+\origpage{327}%
+which has the form stated in Eqn.~\er{10.4.55}. We are of course free to multiply the whole solution by any overall factor and also add to it any multiple of $y_1$.
+\item \emph{The roots differ by an integer.} What can be the problem now? Can we not use the recursion relations and get two solutions each beginning with different powers, and obviously linearly independent? Not always! This will now be illustrated via \emph{Bessel's equation}
+\begin{equation}
+x^2y''+xy'+(x^2-\nu^2)y=0. \eqn{10.4.59}
+\end{equation}
+Feeding in the series we find
+\begin{equation}
+\sum_{0}a_n[(n+s)^2-\nu^2]x^{n+s}+\sum_{n}a_nx^{n+s+2}=0. \eqn{10.4.60}
+\end{equation}
+Equating the coefficient of $x^s$ and $x^{s+1}$ we find from the indicial equation
+\begin{equation}
+s=\pm\nu,\quad a_1=0. \eqn{10.4.61}
+\end{equation}
+If $\nu$ is not an integer, we get two linearly independent solutions, called $J_{\pm\nu}(x)$, the \emph{Bessel functions of the first kind and of order $\pm\nu$.}
+
+Let us look at the general recursion relation
+\begin{equation}
+a_n=-\frac{a_{n-2}}{(n+s)^2-\nu^2} \eqn{10.4.62}
+\end{equation}
+for the case $\nu$ an integer and the choice $s=s_2=-\nu$, the smaller root. \emph{Notice that when $n=2\nu$, (which is the difference between the two roots), $a_n$ blows up!} To avoid this we must choose all the preceding coefficients $a_0,a_2\ldots a_{n-2}$ to be equal to zero. It follows that the solution $y_2$ actually begins with $x^{-\nu+2\nu}=x^{\nu}$ and coincides with $y_1$.
+
+If one chooses the coefficients continuously in $\nu$ one finds in fact that
+\begin{equation}
+J_n(x)=(-1)^nJ_{-n}(x). \eqn{10.4.63}
+\end{equation}
+To find the second solution for $\nu=n$, called the \emph{Neumann Function} we must form the linear combination
+\begin{equation}
+N_n(x)=\lim_{\nu\to n}\frac{\cos(\pi\nu)J_{\nu}-J_{-\nu}}{\sin(\pi\nu)}. \eqn{10.4.64}
+\end{equation}
+These functions are singular at the origin. When you learn about Bessel functions later, you will surely delve deeper into these points.
+
+Let us return to the general case of $s_1=s_2+m$, focusing on the solution $y_2$ corresponding to the smaller root. You can show (see the following exercise)
+% Source PDF 336
+\origpage{328}%
+that if we proceed naively $a_m$ will blow up, (just as in the case of the Bessel functions), since the formula for it will involve dividing by the left-hand-side of the indicial equation with the replacement $s_2\to s_2+m=s_1$. Unless a compensating zero occurs miraculously in the numerator (in which case we can proceed naively) the following modification is needed: one must assume
+\[
+y_2(x)=Ay_1(x)\ln(x)+x^{s_2}\sum_{0}^{\infty}a_nx^n
+\]
+and solve for $a_n$ and $A$. The latter will vanish in the miraculous case alluded to, as in part $c$ of Problem~(\probr{10.4.8}.). Also, in some cases the coefficients in $a_n$ will not be totally determined. Do not worry when this happens (as in parts $g$ and $h$ of Problem~(\probr{10.4.8}.)): the indeterminate parts will define a function proportional to $y_1$, which can always be added to any valid $y_2$. (In the answers given at the end, this part is ignored, or if you want, lumped with $y_1$.)
+\end{itemize}
+\begin{problem}{10.4.7}
+Consider the case where $p(x)=\sum_np_nx^n$, $q(x)=\sum_nq_nx^n$ in Eqn.~\er{10.4.54}. Solve for the indicial equation and the recursion relation for $a_m$ for the smaller root and verify the claims made in the previous discussion.
+\end{problem}
+\begin{problem}{10.4.8}
+Solve the following equations by the method of indicial equations. Go up to $x^4$ or to all orders if a pattern is found.
+\begin{align*}
+a:\quad x(x+1)^2y''+(1-x^2)y'+(x-1)y &= 0\\
+b:\quad x(1-x)y''+2(1-2x)y'-2y &= 0\\
+c:\quad x^2y''+xy'-9y &= 0\\
+d:\quad xy''+\frac{1}{2}y'+2y &= 0\\
+e:\quad x^2y''-xy'+y &= 0\\
+f:\quad 2xy''-y'+2y &= 0\\
+g:\quad xy''+xy'-2y &= 0\\
+h:\quad x(x-1)^2y''-2y &= 0
+\end{align*}
+\end{problem}
+\begin{problem}{10.4.9}
+Solve the following equations both ways: using Eqn.~\er{10.3.11} as well as generalized power series:
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{rl}
+\text{(i):} & y'-\frac{2y}{x}-x^2=0,\\
+\text{(ii):} & y'+\frac{2y}{x}-x^3=0.
+\end{array}
+\]
+\end{problem}
+% Source PDF 337
+\begin{problem}{10.4.10}
+\origpage{329}%
+Solve \emph{Laguerre's Equation} which enters the solution of the hydrogen atom problem in quantum mechanics (after premultiplying both sides by $x$)
+\begin{equation}
+xy''+(1-x)y'+my=0 \eqn{10.4.65}
+\end{equation}
+by the power series method. Show that there is a repeated root and focus on the solution which is regular at the origin. Show that this reduces to a polynomial when $m$ is an integer. These are the \emph{Laguerre polynomials} $L_m$. Find the first four polynomials choosing $c_0=1$. Show that $L_1$ and $L_2$ are orthogonal in the interval $0\leq x\leq\infty$ with a weight function $e^{-x}$. (Recall the gamma function.)
+\end{problem}
+
+\section{Partial Differential Equations}\label{sec:10.5}
+In this section we will discuss just a few of the linear partial differential equations that you will encounter, once again with the view that you are not trying to learn all the equations you will ever encounter (there will be enough time for that) but just a few so as to get a feeling for the subject.
+
+\subsection{The wave equation in one and two space dimensions}\label{sec:10.5.1}
+Let us begin with the wave equation which we have discussed at some length in the chapter on vector spaces. We will approach it in a different way here. The wave equation and boundary conditions for a string of length $L$ are given by
+\begin{align}
+\frac{1}{v^2}\pdd{\psi}{t} &= \pdd{\psi}{x} \eqn{10.5.1}\\
+\psi(x=0,t)=\psi(x=L,t) &= 0, \eqn{10.5.2}
+\end{align}
+where $v$ is the velocity of propagation of waves in the string. Now we use the trick called \emph{separation of variables} which lies at the heart of most of what we shall do with PDEs. We look for a solution of the form
+\begin{equation}
+\psi(x,t)=X(x)T(t). \eqn{10.5.3}
+\end{equation}
+While this is not the most general solution, let us see how far we can go with this. Feeding in this \emph{ansatz} we find from the wave equation:
+\begin{equation}
+X(x)\frac{1}{v^2}\odd{T}{t}=T(t)\odd{X}{x}. \eqn{10.5.4}
+\end{equation}
+% Source PDF 338
+\origpage{330}%
+Note that partial derivatives have disappeared and ordinary derivatives have taken their place since the functions in question depend on just one variable. Dividing both sides by $XT$ (since it is not identically zero) we find
+\begin{equation}
+\frac{1}{T}\frac{1}{v^2}\odd{T}{t}=\frac{1}{X}\odd{X}{x}. \eqn{10.5.5}
+\end{equation}
+Next we argue that since the left-hand side is a function only of $t$, and this equals the right-hand side, which has no idea of $t$, the left-hand side is likewise $t$-independent. By the same logic the right-hand side cannot depend on $x$. Thus both must equal some constant, which we call with some foresight, $-k^2$. Thus we have a pair of ordinary differential equations in place of the original PDE:
+\begin{align}
+\frac{1}{T}\frac{1}{v^2}\odd{T}{t} &= -k^2 \eqn{10.5.6}\\
+\frac{1}{X}\odd{X}{x} &= -k^2. \eqn{10.5.7}
+\end{align}
+The solution to the first, with zero initial velocity (a convenient choice, but not a necessity for this approach to work) is
+\begin{equation}
+T(t)=A\cos vkt. \eqn{10.5.8}
+\end{equation}
+The solution to the second, with the condition that $X$ vanish at $x=0,L$ is
+\begin{equation}
+X(x)=A\sin kx\quad k=\frac{n\pi}{L}\quad n=1,2,3,\ldots\;. \eqn{10.5.9}
+\end{equation}
+Thus we have found an infinite number of solutions of the product form:
+\begin{equation}
+\psi_n(x,t)=A_n\sin\frac{n\pi x}{L}\cos\frac{nv\pi t}{L}. \eqn{10.5.10}
+\end{equation}
+By linearity any linear combination
+\begin{equation}
+\psi(x,t)=\sum_{1}^{\infty}A_n\sin\frac{n\pi x}{L}\cos\frac{nv\pi t}{L}. \eqn{10.5.11}
+\end{equation}
+is also a solution. Consider now some initial value data $\psi(x,0)$ that is given. This allows us to solve for the $A_n$'s:
+\begin{equation}
+\psi(x,0)=\sum_{1}^{\infty}A_n\sin\frac{n\pi x}{L} \eqn{10.5.12}
+\end{equation}
+Since the sines form a complete basis for functions that vanish at both ends, we can fit any given initial profile with some set of $A_n$'s. Given this the future state
+% Source PDF 339
+\origpage{331}%
+of the string follows uniquely. We will not discuss this case further since you have seen it in Chapter~\chr{9}.
+
+Let us instead consider wave propagation in a membrane such as a drumhead. First consider a square drum of sides $L$, the type you will find in any physics party. The wave equation and boundary conditions for the displacement $\psi(x,y,t)$ are
+\begin{gather}
+\frac{1}{v^2}\pdd{\psi}{t}=\pdd{\psi}{x}+\pdd{\psi}{y}\equiv\nabla^2\psi \eqn{10.5.13}\\[1ex]
+\psi(x=0,y,t)=\psi(x=L,y,t)=\psi(x,y=0,t)=\psi(x,y=L,t)=0. \eqn{10.5.14}
+\end{gather}
+(The drum head has one corner at the origin and lies in the first quadrant.) Now we look for solutions of the form
+\begin{equation}
+\psi(x,y,t)=X(x)Y(y)T(t). \eqn{10.5.15}
+\end{equation}
+Feeding this in and dividing by $XYT$, we find
+\begin{equation}
+\frac{1}{T}\frac{1}{v^2}\odd{T}{t}=\frac{1}{X}\odd{X}{x}+\frac{1}{Y}\odd{Y}{y} \eqn{10.5.16}
+\end{equation}
+Once again we argue that the functions of $t,x,y$ that appear above cannot depend on their arguments since they are equal to sums (or differences) of two other functions that do not depend on them. Thus we write
+\begin{equation}
+\underbrace{\frac{1}{T}\frac{1}{v^2}\odd{T}{t}}_{=-k_x^2-k_y^2}=\underbrace{\frac{1}{X}\odd{X}{x}}_{=-k_x^2}+\underbrace{\frac{1}{Y}\odd{Y}{y}}_{-k_y^2}. \eqn{10.5.17}
+\end{equation}
+We are thus left with three ODEs in place of the original PDE:
+\begin{align}
+T''+\omega^2T &= 0\quad \omega^2=(k_x^2+k_y^2)v^2 \eqn{10.5.18}\\
+X''+k_x^2X &= 0 \eqn{10.5.19}\\
+Y''+k_y^2Y &= 0. \eqn{10.5.20}
+\end{align}
+Solving the equations subject to the boundary conditions we find that the most general solution is
+\begin{equation}
+\psi(x,y,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}A_{nm}\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L}\cos(v\sqrt{(n\pi/L)^2+(m\pi/L)^2}\;t). \eqn{10.5.21}
+\end{equation}
+\begin{problem}{10.5.1}
+Provide the steps leading to the above equation.
+\end{problem}
+% Source PDF 340
+\noindent
+\origpage{332}%
+The initial value data will be expanded as follows:
+\begin{equation}
+\psi(x,y,0)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}A_{nm}\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L}. \eqn{10.5.22}
+\end{equation}
+The double sine series can be used to expand any function of $x$ and $y$ vanishing at the boundary according to the following argument. First hold $y$ fixed and expand the function of $x$ using the sines in $x$ with $y$-dependent coefficients:
+\begin{equation}
+\psi(x,y,0)=\sum_{n=1}^{\infty}A_n(y)\sin\frac{n\pi x}{L}. \eqn{10.5.23}
+\end{equation}
+Since the functions $A_n(y)$ themselves vanish at $y=0,L$ they may be expanded as
+\begin{equation}
+A_n(y)=\sum_{m=1}^{\infty}A_{nm}\sin\frac{m\pi y}{L}. \eqn{10.5.24}
+\end{equation}
+Combining the preceding two equations, the double series follows. To find the coefficient $A_{nm}$ we multiply both sides by $\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L}$ and integrate, remembering that these functions are not normalized.
+
+For example, let
+\begin{equation}
+\psi(x,y,0)=x(L-x)y(L-y). \eqn{10.5.25}
+\end{equation}
+Then
+\begin{align}
+A_{nm}\left[\frac{L}{2}\right]^2 &= \int_0^L\int_0^L dx\,dy\;x(L-x)y(L-y)\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L} \notag\\
+ &= \left[\int_0^L dx\;x(L-x)\,\sin\frac{n\pi x}{L}\right]\cdot[x\to y,n\to m] \notag\\
+ &= \frac{4L^3}{n^3\pi^3}\frac{4L^3}{m^3\pi^3}\qquad[n,\,m,\text{ odd}] \eqn{10.5.26}
+\end{align}
+leading to the solution
+\begin{equation}
+\psi(x,y,t)=\frac{64L^4}{\pi^6}\sum_{n=\text{odd}}\sum_{m=\text{odd}}\frac{1}{n^3m^3}\sin\frac{n\pi x}{L}\sin\frac{m\pi y}{L}\cos\left[\frac{\pi vt}{L}\sqrt{m^2+n^2}\right]. \eqn{10.5.27}
+\end{equation}
+Figure~(\fr{10.1}) shows the vibrations of the membrane. Unlike in the case of the string, the frequencies in the sum are not all multiples of a fundamental frequency. Hence the motion will generally not be periodic.
+% Source PDF 341
+\begin{figure}[htbp]
+  \origpage{333}%
+  \centering\input{figures/fig10-01}
+  \figcaption{10.1}{The vibrating membrane with $L=v=1$ and initial condition $\psi(x,y,0)=x(L-x)y(L-y)$ for selected times. Note the change of scale in the last plot.}
+\end{figure}
+\begin{problem}{10.5.2}
+Show that $A_{nm}$ has the value quoted in Eqn.~\er{10.5.26} by doing the integrals.
+\end{problem}
+% Source PDF 342
+\begin{problem}{10.5.3}
+\origpage{334}%
+What is the lowest frequency of vibration in the square membrane described above? What is the corresponding $\psi(x,y,t)$? Is there any degeneracy in the frequencies?
+\end{problem}
+
+Consider now a drumhead that is more realistic: a circle of radius $a$. While it is permissible to use cartesian coordinates, it is not wise to do so. Even though the equations separate into three ODEs as before, the boundary conditions on the solutions will mix the coordinates up. Whereas in the square membrane, the condition on $X(x)$ was independent of $y$ (and likewise for $Y(y)$), this will no longer be true for the circle. We must clearly go to polar coordinates where the boundary condition is that $\psi(r=a,\phi,t)=0$ for all $\phi$.
+
+To this end we must write the Laplacian in polar coordinates and begin with
+\begin{equation}
+\frac{1}{v^2}\pdd{\psi}{t}=\frac{1}{r}\pd{}{r}\left(r\pd{\psi}{r}\right)+\frac{1}{r^2}\pdd{\psi}{\phi}. \eqn{10.5.28}
+\end{equation}
+The ansatz
+\begin{equation}
+\psi(r,\phi,t)=R(r)\Phi(\phi)T(t) \eqn{10.5.29}
+\end{equation}
+gives as usual
+\begin{align}
+T''+v^2k^2T &= 0 \eqn{10.5.30}\\
+\frac{1}{R}\frac{1}{r}\od{}{r}\left(r\od{R}{r}\right)+\frac{1}{\Phi}\frac{1}{r^2}\odd{\Phi}{\phi}+k^2 &= 0. \eqn{10.5.31}
+\end{align}
+Once again the solution for $T$ is
+\begin{equation}
+T(t)=A\cos vkt. \eqn{10.5.32}
+\end{equation}
+Look at the equation for $R$ and $\Phi$. In its present form the $\phi$ dependent part is contaminated by the factor $1/r^2$. So we multiply both sides by $r^2$ and end up with something that separates as follows:
+\begin{equation}
+\underbrace{\frac{r}{R}\od{}{r}\left(r\od{R}{r}\right)+k^2r^2}_{=m^2}+\underbrace{\frac{1}{\Phi}\odd{\Phi}{\phi}}_{=-m^2}=0, \eqn{10.5.33}
+\end{equation}
+where the separation constant has a form that anticipates what is about to develop. The two ODEs are then
+\begin{align}
+r\od{}{r}\left(r\od{R}{r}\right)+(k^2r^2-m^2)R &= 0 \eqn{10.5.34}\\
+\odd{\Phi}{\phi}+m^2\Phi &= 0. \eqn{10.5.35}
+\end{align}
+% Source PDF 343
+\origpage{335}%
+The solution to the $\phi$ equation is
+\begin{equation}
+\Phi_m=A_me^{im\phi}+B_me^{-im\phi}, \eqn{10.5.36}
+\end{equation}
+where $m$ must be an integer for the solution to be unaffected by the change $\phi\to\phi+2\pi$ which should make no physical difference. (If this condition is not satisfied we will not be assigning a unique value for the displacement of the membrane at each point on its surface.) We are then left with the radial equation
+\begin{equation}
+r^2R''+rR'+(k^2r^2-m^2)R=0. \eqn{10.5.37}
+\end{equation}
+Changing from $r$ to $x=kr$ we get
+\begin{equation}
+x^2R''+xR'+(x^2-m^2)R=0 \eqn{10.5.38}
+\end{equation}
+(where primes now denote derivatives with respect to $x$), which we recognize to be Bessel's equation \er{10.4.59} with $\nu=m$. Since roots of the indicial equation are $s=\pm m$, we will have the regular solution which goes as $x^s$ times a power series and the singular one, the Neumann function which blows up at the origin. We set the coefficient of the latter to zero since the membrane distortion is finite at the origin. Thus the solution regular at the origin is
+\begin{equation}
+\psi(r,\phi,t)=J_m(kr)(Ae^{im\phi}+Be^{-im\phi})\cos vkt. \eqn{10.5.39}
+\end{equation}
+\begin{problem}{10.5.4}
+\emph{First and second-order Bessel functions.} Show, by going back to Eqn.~\er{10.4.62} that
+\begin{align}
+J_0(x) &= \sum_{0}^{\infty}\frac{(-1)^n}{(n!)^2}\left(\frac{x}{2}\right)^{2n} \eqn{10.5.40}\\
+J_1(x) &= \sum_{0}^{\infty}\frac{(-1)^n}{n!(n+1)!}\left(\frac{x}{2}\right)^{2n+1}. \eqn{10.5.41}
+\end{align}
+Observe that $J_0$ does not vanish at the origin and is even while $J_1$ is odd and hence vanishes at the origin. Look at Fig.~\fr{10.2}.
+\end{problem}
+
+We have so far not addressed the boundary condition that $\psi=0$ at $r=a$. Now the Bessel function $J_m(x)$ is known to have an infinite number of zeros at the points $x_{mj}$. These are however not evenly spaced as in the trigonometric functions as is clear from Fig.~\fr{10.2}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-02}
+  \figcaption{10.2}{The first two Bessel functions $J_0$ and $J_1$. Note that the zeros are not evenly placed as in trigonometric functions.}
+\end{figure}
+
+We must then demand that at each $m$,
+\begin{equation}
+k=k_{mj}=\frac{x_{mj}}{a} \eqn{10.5.42}
+\end{equation}
+% Source PDF 344
+\origpage{336}%
+which in turn controls the allowed frequencies
+\begin{equation}
+\omega=vk=\frac{vx_{mj}}{a}. \eqn{10.5.43}
+\end{equation}
+For example if $m=0$, $J_0$ has its first zero at $x_{01}\simeq 2.4$ so that the lowest frequency of vibration is
+\begin{equation}
+\omega=(2.4v)/a. \eqn{10.5.44}
+\end{equation}
+From the linearity of the equation, the general solution is some linear combination of these solutions (Eqn.~\er{10.5.39}).
+\begin{problem}{10.5.5}
+In quantum mechanics one defines a box as a region to which the particle is confined. Consider a square box in two dimensions of sides $L$ with its lower left corner at the origin. The allowed energies for the particle of mass $m$ are given by $E$, which is defined by the following eigenvalue equation:
+\begin{equation}
+-\frac{\hbar^2}{2m}\nabla^2\psi=E\psi \eqn{10.5.45}
+\end{equation}
+and the boundary condition that $\psi=0$ at the walls of the box. Show that the allowed energies are $E=\frac{\hbar^2\pi^2(n_x^2+n_y^2)}{2mL^2}$, where $n$'s are positive integers. Find the lowest energy state in this box. Assuming the solution is rotationally invariant, show that the lowest energy state in a circular box of radius $a$ is $E=\frac{\hbar^2x_{01}^2}{2ma^2}$, where $x_{01}\simeq 2.4$ is the first zero of $J_0(x)$.
+\end{problem}
+
+% Source PDF 345
+\subsection{The heat equation in one and two dimensions}\label{sec:10.5.2}
+\origpage{337}%
+Consider a homogeneous body in three dimensions. Let $u(x,y,z,t)$ be the temperature at time $t$ at the point $(x,y,z)$. I will sketch the derivation of the heat equation, which governs the evolution of $u$. First it is clear that any decline in $u$ with time is due to the net outflow of heat from the vicinity of the point in question, which in turn is given by the divergence of $\vect{j}$, the heat flux or current (in calories per unit area per second). In other words, we have the equation of continuity:
+\begin{equation}
+\pd{u}{t}+\del\cdot\vect{j}=0, \eqn{10.5.46}
+\end{equation}
+where all positive constants of proportionality have been set to unity. Next we ask why heat ever flows: it flows in response to a temperature gradient, from hot to the cold regions. In other words
+\begin{equation}
+\vect{j}=-\del u, \eqn{10.5.47}
+\end{equation}
+where once again all positive constants of proportionality have been set to unity and the minus sign tells us that the current flows from hot to cold, i.e., opposite to the gradient. Combining this with the continuity equation we get the \emph{heat equation}
+\begin{equation}
+\pd{u}{t}=\nabla^2u. \eqn{10.5.48}
+\end{equation}
+We will study this equation in one and two spatial dimensions to learn the basics. In one dimension
+\begin{equation}
+\pd{u}{t}=\pdd{u}{x}. \eqn{10.5.49}
+\end{equation}
+
+Let us apply this to a rod of length $L$ whose ends are held at some fixed temperature $u_{r/l}$ at the right and left ends. Let us assume that the rod is in equilibrium so that nothing is changing with time. In this case (since $u$ depends only on $x$),
+\begin{align}
+\odd{u}{x} &= 0 \eqn{10.5.50}\\
+u &= a+bx \eqn{10.5.51}\\
+ &= u_l+\frac{u_r-u_l}{L}x. \eqn{10.5.52}
+\end{align}
+(You may wish to think about how one solves for the free parameters $a$ and $b$ in terms of $u_{r/l}$.) Observe that the temperature rises linearly from one end to the other.
+
+Consider now the following nonequilibrium problem. At $t=0$, the rod has some temperature distribution $u(x,0)$. At this instant its ends are jammed into
+% Source PDF 346
+\origpage{338}%
+ice trays at $u=0$. It is clear that asymptotically the whole rod will reach zero temperature. The question is how this limit is approached in time. This is what the heat equation will tell us.
+
+First we look for solutions to Eqn.~\er{10.5.49} of the form:
+\begin{equation}
+u(x,t)=X(x)T(t). \eqn{10.5.53}
+\end{equation}
+Following the same routine and using a separation constant $-k^2$ we get two ODEs:
+\begin{align}
+\od{T}{t} &= -k^2T \eqn{10.5.54}\\
+X''+k^2X &= 0. \eqn{10.5.55}
+\end{align}
+The first equation has an exponential solution while second equation has the usual solution
+\begin{equation}
+X=\sin kx\qquad k=n\pi/L \eqn{10.5.56}
+\end{equation}
+when we insist $u$ vanish at the ends. This gives us the general solution
+\begin{equation}
+u(x,t)=\sum_{1}^{\infty}u_n\sin\frac{n\pi x}{L}e^{-(n\pi/L)^2t}. \eqn{10.5.57}
+\end{equation}
+Now we proceed as we did with the string and fit the initial value data $u(x,0)$ to a sum of sines with appropriate coefficients. The subsequent evolution is given by the expansion above with these coefficients.
+
+Let us consider an example. Say a rod of length 100 has its ends at zero degrees and starts with the following temperature distribution:
+\begin{align}
+u(x,0) &= 150^\circ\qquad 0<x\leq 50 \eqn{10.5.58}\\
+ &= 0^\circ\qquad\;\; 50<x\leq 100. \eqn{10.5.59}
+\end{align}
+At $t=0$ its ends are jammed into ice trays at zero degrees.
+
+Our goal is to find $u(x,t)$. All we need is $a_n$ of Eqn.~\er{10.5.57}.\ednote{The coefficients called $a_n$ here are the $u_n$ of Eqn.~\er{10.5.57}.} Multiplying both sides of it by $\sin\frac{n\pi x}{100}$ at $t=0$ and integrating, we see (upon recalling that the sine-squared averages to a half over half a period),
+\begin{equation}
+a_n\cdot\frac{100}{2}=\int_0^{100}u(x,0)\sin\frac{n\pi x}{100}dx \eqn{10.5.60}
+\end{equation}
+Thus
+\begin{equation}
+a_n=\frac{1}{50}\int_0^{50}150\sin\frac{n\pi x}{100}dx=\frac{300}{n\pi}\left[1-\cos\frac{n\pi}{2}\right] \eqn{10.5.61}
+\end{equation}
+so that
+\begin{equation}
+u(x,t)=\sum_{1}^{\infty}\frac{300}{n\pi}\left[1-\cos\frac{n\pi}{2}\right]\sin\frac{n\pi x}{L}e^{-(n\pi/L)^2t}. \eqn{10.5.62}
+\end{equation}
+% Source PDF 347
+\origpage{339}%
+Rather than show the cooling of the rod with time, I show in Fig.~\fr{10.3} what happens when we try to fit the initial condition to a sum of sine waves.\ednote{The curves of Fig.~\fr{10.3} have been recomputed from Eqn.~\er{10.5.62} at $t=0$, with $x$ in units of $L$. In the printed figure they were drawn through too few points: the overshoot just before $x=0.5$ is cut off there.} Note that the series has a hard time with the discontinuities. As we increase the number of terms in the sum, there is overshoot equal to roughly 9\% of the jump or discontinuity in the function. By bringing in more terms, we can reduce the width of these ``Gibbs Oscillations'' but not eliminate them.
+% Source PDF 348
+\begin{figure}[htbp]
+  \origpage{340}%
+  \centering\input{figures/fig10-03}
+  \figcaption{10.3}{The sum of sines is not able to really deal with the discontinuous initial condition. No matter how many terms there are, there will always be an overshoot at the discontinuity points of about 9\%. This is called the Gibbs phenomenon.}
+\end{figure}
+\begin{problem}{10.5.6}
+Consider a bar of length $L$. Given $u(x,0)$ rises linearly from $0$ at the left end to $U$ at the middle and comes down linearly to zero at the right end, find $u(x,t)$ for all future times. (The ends are jammed into ice trays that hold them fixed at zero degrees.) Note that the sines are not normalized to unity in Eqn.~\er{10.5.57}.
+\end{problem}
+\noindent
+Consider now a variation of the problem where at $t=0$ the two ends are placed in contact with reservoirs at temperatures $u_l$ and $u_r$, respectively. Now the limiting temperature at infinite time is
+\begin{equation}
+u(x,\infty)=u_r+\frac{u_r-u_l}{L}x. \eqn{10.5.63}
+\end{equation}
+Since the ends are no longer at zero temperature so that it appears as if the old solutions with vanishing temperature at the ends are no longer appropriate.\ednote{The first $u_r$ on the right-hand side of Eqn.~\er{10.5.63} should be $u_l$, as in Eqn.~\er{10.5.52}.} But the following trick allows us to use the old solutions. First define
+\begin{equation}
+v(x,t)=u(x,t)-u(x,\infty) \eqn{10.5.64}
+\end{equation}
+and observe that
+\begin{itemize}
+\item $v(x,t)$ obeys the heat equation since is a difference of two functions which do.
+\item $v$ tend to zero as $t\to\infty$.
+\item For all positive times, $v(0,t)=v(L,t)=0$ since the values $u$ is forced to take by the reservoirs placed at the ends coincide with the values that will prevail at $t=\infty$.
+\end{itemize}
+\noindent
+\emph{What all this means is that we may apply to $v$ the solution we previously used for $u$.} Thus
+\begin{equation}
+v(x,t)=\sum_{1}^{\infty}v_n\sin\frac{n\pi x}{L}e^{-(n\pi/L)^2t}. \eqn{10.5.65}
+\end{equation}
+If you want to see it all in terms of $u$, here it is:
+\begin{equation}
+u(x,t)=u(x,\infty)+\sum_{1}^{\infty}v_n\sin\frac{n\pi x}{L}e^{-(n\pi/L)^2t}, \eqn{10.5.66}
+\end{equation}
+where $v_n$ is the expansion coefficient of $v(x,0)=u(x,0)-u(x,\infty)$.
+% Source PDF 349
+\begin{problem}{10.5.7}
+\origpage{341}%
+Consider once again the initial temperature given in problem (\probr{10.5.6}.) (isosceles triangle of height $U$) but assume that at $t=0$ the reservoirs connected at the left and right ends are at $u=0$ and $u=2U$ respectively. Find the temperature for all future times. Remember that the sines are not normalized to unity in Eqn.~\er{10.5.66}.
+\end{problem}
+\noindent
+Consider finally the heat equation in two dimensions but in equilibrium, so that the operative equation becomes Laplace's equation:
+\begin{equation}
+\pdd{u}{x}+\pdd{u}{y}=0. \eqn{10.5.67}
+\end{equation}
+Consider a two-dimensional region of width $L$ in the $x$-direction and semi-infinite in the $y$-direction, with its lower left-hand corner at the origin. We are given that the edge at $y=0$ is held at some distribution $u(x,0)$ and the other two edges parallel to the $y$-axis (at $x=0$ and $x=L$) as well as the edge at $y=\infty$ are at zero temperature. We are to determine $u$ in the interior given this boundary condition and the heat equation.
+
+Separation of variables gives us:
+\begin{equation}
+\underbrace{\frac{1}{X}X''}_{-k^2}+\underbrace{\frac{1}{Y}Y''}_{k^2}=0 \eqn{10.5.68}
+\end{equation}
+with the solutions
+\begin{align}
+X(x) &= A\sin kx\qquad k=n\pi/L\quad n=1,2.. \eqn{10.5.69}\\
+Y(y) &= e^{-ky}. \eqn{10.5.70}
+\end{align}
+Notice that we reject the exponentially growing solution in $y$ since $u$ must vanish as $y\to\infty$. (Note also that had we chosen hyperbolic functions for the $x$-direction and trigonometric functions for the $y$-direction, we would not have been able to meet the boundary conditions.)
+
+The general solution is then
+\begin{equation}
+u(x,y)=\sum_{1}^{\infty}a_n\sin\frac{n\pi x}{L}\;e^{-n\pi y/L}, \eqn{10.5.71}
+\end{equation}
+where $a_n$ are the Fourier coefficients of $u(x,0)$. Let us consider an example where
+\begin{equation}
+u(x,0)=x(L-x) \eqn{10.5.72}
+\end{equation}
+We already know from Eqns.~(\ern{10.5.25}-\ern{10.5.26}) that
+\begin{equation}
+a_n=\frac{8L^2}{n^3\pi^3}\qquad[n\text{ odd}] \eqn{10.5.73}
+\end{equation}
+% Source PDF 350
+\origpage{342}%
+from which it follows that
+\begin{equation}
+u(x,y)=\sum_{n=\text{odd}}^{\infty}\frac{8L^2}{n^3\pi^3}\sin\frac{n\pi x}{L}\;e^{-n\pi y/L} \eqn{10.5.74}
+\end{equation}
+The solution is depicted in Fig.~\fr{10.4}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-04}
+  \figcaption{10.4}{The temperature distribution in a square sheet with $L=1$ and boundary condition $u(x,0)=x(L-x)$ and $u=0$ on the other sides.}
+\end{figure}
+\begin{problem}{10.5.8}
+Consider the problem of the semi-infinite strip of width $L$ given above. (i) Given $u(x,0)=x$, and $u=0$ on the other three sides, find $u$ at all interior points. (ii) Repeat with $u(x,0)=\cos(x\pi/L)$. Hint: In integrating trigonometric functions, write them in terms of exponentials, use $\sin x=\Imag e^{ix}$.
+\end{problem}
+
+There are more and more variations possible such as the case where the two-dimensional body is finite in both directions or that the temperature is non-zero on two edges. But we move on to the next topic, leaving the interested to try the following problems.
+\begin{problem}{10.5.9}
+Consider a sheet of width $a$ along the $x$ axis and $b$ along the $y$-axis, with its lower left corner at the origin. You are given that the edge at $y=b$ is at $u(x,b)=100$ and that the other edges are at zero degrees. Find the temperature
+% Source PDF 351
+\origpage{343}%
+in the interior. Here are some suggestions: Use separation of variables, in the $y$-direction admit a superposition of hyperbolic functions and finally kill the $\cosh y$ part using the conditions at $y=0$ to reach an expansion of the form
+\[
+u(x,y)=\sum A_n\sin(n\pi x/a)\sinh(n\pi y/b).
+\]
+Set $y=b$, use the boundary conditions and solve for $A_n$.\ednote{The argument of the hyperbolic sine should be $n\pi y/a$, as in the answer given at the end of the book.}
+\end{problem}
+\begin{problem}{10.5.10}
+So far we have only considered cases where the sheet has nonzero temperature on only one of its edges. What about a plate which has $T\neq 0$ on all four edges? We simply solve four problems in each of which $T\neq 0$ on just one edge and then we \emph{add these solutions.} It is clear that the sum has the right boundary conditions and satisfies the heat equation due to linearity.
+
+Consider a square plate of edge $10$ with its lower left corner at the origin and with $T=100$ on the edges running along the axes and $T=0$ on the other two. Show that
+\[
+u(x,y)=\frac{100}{\pi}\sum_{\text{odd}}\frac{1}{n}\left[\frac{\sinh(n\pi(10-y)/10)}{\sinh n\pi}\right]\sin[n\pi x/10]+[x\to y]\,.
+\]
+\end{problem}
+\noindent
+Consider finally the solution of the \emph{heat equation in polar coordinates.}\ednote{In the last formula of Problem~\probr{10.5.10} the factor $100/\pi$ should be $400/\pi$: the sine series of the constant 100 is $(400/\pi)\sum_{n\text{ odd}}(1/n)\sin(n\pi x/10)$.} Let us say we have a circular sheet of radius $a$ with a temperature distribution $u(a,\theta)$ on the circumference. This determines the temperature inside. Laplace's equation for the radial function is (for assumed angular dependence $e^{im\theta}$)
+\begin{equation}
+r^2R''+rR'-m^2R=0, \eqn{10.5.75}
+\end{equation}
+the solution to which is
+\begin{equation}
+R(r)=Ar^{|m|}+Br^{-|m|} \eqn{10.5.76}
+\end{equation}
+The details are left to the following exercise.
+\begin{problem}{10.5.11}
+Derive the above equation by trying a series solution. Only one term will survive. Notice that the equation has \emph{scale invariance}: it is unaffected by $r\to\alpha r$. This means that if $R(r)$ is a solution, so is $R(\alpha r)$. Pure powers have this property. Analyze the special case $m=0$ separately. Show that the general solution is $(A+B\ln r)(C+D\theta)$. In other words, besides $r^0$, $\ln r$ is a possible solution for the radial function $R(r)$ and likewise, the angular function for $m=0$ is not just $e^0$ but of the form $A+B\theta$. Why must we choose $B=D=0$?
+\end{problem}
+\noindent
+Returning to the Eqn.~\er{10.5.76}, we drop the negative powers since they blow up at the origin. The general solution is then
+\begin{equation}
+u(r,\theta)=\sum_{-\infty}^{\infty}A_mr^{|m|}e^{im\theta} \eqn{10.5.77}
+\end{equation}
+% Source PDF 352
+\origpage{344}%
+where
+\begin{equation}
+A_m=a^{-|m|}\frac{1}{2\pi}\int_0^{2\pi}u(a,\theta')e^{-im\theta'}\frac{d\theta'}{2\pi}, \eqn{10.5.78}
+\end{equation}
+which we get by setting $r=a$ in Eqn.~\er{10.5.77} and dotting both sides with the exponential function.\ednote{The factor $1/2\pi$ appears twice in Eqn.~\er{10.5.78}, where it belongs once, and is missing in Eqn.~\er{10.5.79}. Eqn.~\er{10.5.80} is correct.}
+
+If we feed this result into Eqn.~\er{10.5.77} we find
+\begin{equation}
+u(r,\theta)=\sum_{-\infty}^{\infty}(r/a)^{|m|}\int_0^{2\pi}e^{im[\theta-\theta']}u(a,\theta')d\theta'. \eqn{10.5.79}
+\end{equation}
+It is straightforward to do the geometric sum over $m$ and to obtain
+\begin{equation}
+u(r,\theta)=\frac{1}{2\pi}\int_0^{2\pi}\left[\frac{a^2-r^2}{a^2+r^2-2ra\cos(\theta-\theta')}\right]u(a,\theta')d\theta', \eqn{10.5.80}
+\end{equation}
+which is a result due to Poisson.
+\begin{problem}{10.5.12}
+Do the sum over the geometric series to obtain the above formula.
+\end{problem}
+\noindent
+Note that the above formula expresses $u$ in the interior of the circle in terms of its values at the boundary. This sounds like complex variables are at work, and they indeed are! Recall that the real and imaginary parts of an analytic function $f=u+iv$ obey Laplace's equation and that an analytic function is determined inside a closed contour by its values on the boundary. Let this boundary be our circle of radius $a$. Then
+\begin{equation}
+f(re^{i\theta})=\frac{1}{2\pi i}\int_0^{2\pi}\frac{f(ae^{i\theta'})}{ae^{i\theta'}-re^{i\theta}}[ae^{i\theta'}id\theta']. \eqn{10.5.81}
+\end{equation}
+At this point you may be tempted to take the real part of both sides to obtain a formula for $u(re^{i\theta})$. Unfortunately the real part in the integral will involve both $u$ and the imaginary part $v$. We get around this as follows. We note that if we replace $re^{i\theta}$ in the denominator of the right-hand side by another number which lies \emph{outside the circle of radius $a$}, the integral will give zero by Cauchy's Theorem, since there are no singularities inside the contour of integration. So we can subtract such an integral for free. Let choose for the outside point one at $a^2/(re^{-i\theta})$. By subtracting the corresponding integral (which is zero) from the right side of Eqn.~\er{10.5.81}, we will obtain Poisson's formula.
+\begin{problem}{10.5.13}
+Provide the missing steps between Eqn.~\er{10.5.81} and the Poisson formula.
+\end{problem}
+
+% Source PDF 353
+\section{Green's Function Method}\label{sec:10.6}
+\origpage{345}%
+\begin{fineprint}
+\noindent
+When we combine the Maxwell equation
+\begin{equation}
+\del\cdot\vect{E}=\frac{\rho}{\varepsilon_0} \eqn{10.6.1}
+\end{equation}
+with
+\begin{equation}
+\vect{E}=-\del\phi-\pd{\vect{A}}{t} \eqn{10.6.2}
+\end{equation}
+in the static case we find \emph{Poisson's Equation}
+\begin{equation}
+-\nabla^2\phi=\frac{\rho}{\varepsilon_0} \eqn{10.6.3}
+\end{equation}
+relating the scalar potential to the charge density that produces it. A generalization of this equation is the \emph{Screened Poisson Equation}
+\begin{equation}
+(-\nabla^2+m^2)\phi=\frac{\rho}{\varepsilon_0}. \eqn{10.6.4}
+\end{equation}
+(Note that $m$ is not an integer here.)
+
+Our goal is to find $\phi$ corresponding to a given $\rho$. Suppose we can find a \emph{Green's Function} $G(\vect{r}-\vect{r}')$ such that
+\begin{equation}
+(-\nabla^2+m^2)G(\vect{r}-\vect{r}')=\delta^3(\vect{r}-\vect{r}') \eqn{10.6.5}
+\end{equation}
+where
+\begin{equation}
+\delta^3(\vect{r}-\vect{r}')=\delta(x-x')\delta(y-y')\delta(z-z') \eqn{10.6.6}
+\end{equation}
+vanishes unless all $\vect{r}=\vect{r}'$ in which case it blows up in such a way that
+\begin{equation}
+\int\delta^3(\vect{r}-\vect{r}')d^3r'=1 \eqn{10.6.7}
+\end{equation}
+assuming the region of integration includes $\vect{r}$. \emph{Thus the Green's function $G(\vect{r}-\vect{r}'))$ is, up to a factor $\varepsilon_0$, the potential at $\vect{r}$ due to a point charge at $\vect{r}'$.}
+
+Given $G$ we can write down the solution to the problem as follows:
+\begin{equation}
+\phi(\vect{r})=\int G(\vect{r}-\vect{r}')\frac{\rho(\vect{r}')}{\varepsilon_0}d^3r'. \eqn{10.6.8}
+\end{equation}
+To verify this act on both sides with $(-\nabla^2+m^2)$, where $\nabla$ acts on the variable $r$. On the right-hand side this operator goes into the integral (where $r$ enters as a parameter) and acts on $G(\vect{r}-\vect{r}')$ to give $\delta^3(\vect{r}-\vect{r}')$, which pulls out $\frac{\rho(\vect{r})}{\varepsilon_0}$ upon doing the $r'$ integration.
+
+So let us find the Green's function obeying
+\begin{equation}
+(-\nabla^2+m^2)G(\vect{r}-\vect{r}')=\delta^3(\vect{r}-\vect{r}'). \eqn{10.6.9}
+\end{equation}
+Since everything depends on just $\vect{r}-\vect{r}'$, let us choose $\vect{r}'=0$. Next we write $G$ and the delta function in terms of their Fourier integrals:\fn{We are using the obvious generalization of the one-dimensional Fourier transform to three dimensions.}
+\begin{align}
+G(\vect{r}) &= \int\frac{d^3k}{(2\pi)^3}G(\vect{k})e^{i\vect{k}\cdot\vect{r}} \eqn{10.6.10}\\
+\delta^3(\vect{r}) &= \int\frac{d^3k}{(2\pi)^3}e^{i\vect{k}\cdot\vect{r}}. \eqn{10.6.11}
+\end{align}
+% Source PDF 354
+\origpage{346}%
+We now feed these expressions into Eqn.~\er{10.6.8} and use the fact that\ednote{The equation meant is \er{10.6.9}.}
+\begin{equation}
+-\nabla^2e^{i\vect{k}\cdot\vect{r}}=k^2e^{i\vect{k}\cdot\vect{r}} \eqn{10.6.12}
+\end{equation}
+to arrive at
+\begin{equation}
+\int\frac{d^3k}{(2\pi)^3}(k^2+m^2)G(\vect{k})e^{i\vect{k}\cdot\vect{r}}=\int\frac{d^3k}{(2\pi)^3}e^{i\vect{k}\cdot\vect{r}}. \eqn{10.6.13}
+\end{equation}
+Since the exponentials at different $\vect{k}$ are linearly independent, we may equate their coefficients on both sides:
+\begin{align}
+(k^2+m^2)G(\vect{k}) &= 1 \eqn{10.6.14}\\
+G(\vect{k}) &= \frac{1}{k^2+m^2} \eqn{10.6.15}
+\end{align}
+which gives us the transform of $G$. We just have to invert the transform and go back to $G(\vect{r})$ using
+\begin{equation}
+G(\vect{r})=\int\frac{d^3k}{(2\pi)^3}\frac{1}{k^2+m^2}e^{i\vect{k}\cdot\vect{r}}. \eqn{10.6.16}
+\end{equation}
+We are trying to do an integral in $k$-space. Let us choose the $k_z$-axis along the direction of $\vect{r}$ so that $\vect{k}\cdot\vect{r}=krz$, where $z\equiv\cos\theta$. Since nothing depends on $\phi$ we can do that integral knocking off a $2\pi$ to get
+\begin{equation}
+G(r)=\int\frac{k^2dkdz}{(2\pi)^2}\frac{1}{k^2+m^2}e^{ikrz}, \eqn{10.6.17}
+\end{equation}
+where we write $G(r)$ instead of $G(\vect{r})$ since the answer is seen to depend only on $r$. Doing the $z$-integral between $-1$ and $1$, we obtain
+\begin{equation}
+G(r)=\frac{1}{2\pi^2}\int_0^{\infty}\frac{k^2dk}{k^2+m^2}\frac{\sin kr}{kr} \eqn{10.6.18}
+\end{equation}
+We now use the fact that the integrand is even to extend the limits to $\pm\infty$ (taking care to divide by 2) and evaluate the integral by the residue theorem to obtain:
+\begin{equation}
+G(r)=\frac{e^{-mr}}{4\pi r}. \eqn{10.6.19}
+\end{equation}
+\begin{problem}{10.6.1}
+Provide the missing steps involving contour integrations that link Eqn.~\er{10.6.18} to Eqn.~\er{10.6.19}. First write the integral in question as the imaginary part of an integral with $e^{ikr}$ instead of $\sin kr$. Note that for large $k$, the integrand behaves as $e^{ikr}/kr$. Argue that on a semicircle in the upper-half-plane of radius $R\to\infty$, the exponential kills the integrand except in an infinitesimal angular range near the real axis which makes an infinitesimal contribution.
+\end{problem}
+\noindent
+To get the Green's function for Poisson's equation we set $m=0$ above and obtain
+\begin{equation}
+G(r)=\frac{1}{4\pi r} \eqn{10.6.20}
+\end{equation}
+so that the potential corresponding to a given charge density is
+\begin{equation}
+\phi(\vect{r})=\int\frac{1}{4\pi\varepsilon_0|\vect{r}-\vect{r}'|}\rho(\vect{r}')d^3r'. \eqn{10.6.21}
+\end{equation}
+Let us test this on a unit point charge sitting at the origin:
+\begin{equation}
+\rho(\vect{r}')=\delta^3(\vect{r}'). \eqn{10.6.22}
+\end{equation}
+Feeding this into the $r'$ integral we find
+\begin{equation}
+\phi(\vect{r})=\frac{1}{4\pi\varepsilon_0r}, \eqn{10.6.23}
+\end{equation}
+which agrees with Coulomb's law and the idea that $G$ is the potential of a point charge.
+\end{fineprint}
+
+% Source PDF 355
+\section{Summary}\label{sec:10.7}
+\origpage{347}%
+Here are the highlights of Chapter~\chr{10}.
+\begin{itemize}
+\item Learn to identify the nature of the differential equation. If the dependent variable and its derivatives occur linearly, it is a linear equation and a superposition of solutions with constant coefficients is also a solution. If it is nonlinear, go find another problem.
+\item If the equation has constant coefficients and is of the form
+\[
+(a_nD^n+a_{n-1}D^{n-1}+\cdots+a_0)x(t)=0
+\]
+then the solution is
+\[
+x(t)=\sum_{i=1}^{n}A_ie^{i\alpha_it}
+\]
+where $A_i$ are constants and $\alpha_i$ are the roots of the algebraic equation\ednote{The exponent should be $\alpha_it$, without the factor $i$.}
+\[
+(a_n\alpha^n+a_{n-1}\alpha^{n-1}+\cdots+a_0)=0.
+\]
+If $\alpha_1=\alpha_2$, the solution is of the form $(A+Bt)e^{\alpha t}$.
+\item If the equation is inhomogeneous, i.e., has nonzero function $f(t)$ on the right-hand side, the solution is a sum $x(t)=x_c(t)+x_p(t)$, where $x_c$, the complementary function, is the solution with $f=0$; and the particular solution $x_p$, which is the response to $f$. The latter can be found easily if $f(t)$ is a sum of exponentials. Thus if
+\[
+(D-\alpha_1)\ldots(D-\alpha_n)x(t)=e^{\alpha t}
+\]
+we can assume $x_P(t)=Ae^{\alpha t}$, where $A$ is a constant and solve for $A$:
+\[
+A=\frac{1}{(\alpha-\alpha_1)\ldots(\alpha-\alpha_n)}
+\]
+as long as $\alpha\neq\alpha_i$. If it is,
+\[
+x(t)=\frac{te^{\alpha t}}{(\alpha-\alpha_1)\ldots(\alpha-\alpha_{n-1})}+x_c(t).
+\]
+\item The solution to
+\[
+\od{y}{x}+p(x)y=q(x)
+\]
+is
+\[
+y(x)=e^{-P(x)}\left[\int_{x_0}^{x}q(x')e^{P(x')}dx'+y_0e^{P(x_0)}\right],
+\]
+where $P(x)=\int^xp(x')dx'$.
+% Source PDF 356
+\item \origpage{348}%
+If the equation is of the form
+\[
+y''+p(x)y'+q(x)y=0
+\]
+and $p$ and $q$ are analytic at the origin, try a solution of the form $y=\sum_0^{\infty}c_nx^n$. Find a recursion relation between coefficients. If you are lucky, it will be a two-term relation so that given $c_0$ and $c_1$, the rest will follow. In many physical problems the requirement that the solution behave well all over the region of interest may require the parameters in the equation to be quantized to some special values that turn the infinite series into a polynomial.
+\item If
+\[
+x^2y''+xp(x)y'+q(x)y=0
+\]
+and $p$ and $q$ are analytic at the origin, try a generalized series $y=x^s\sum_0^{\infty}c_nx^n$. Solve the indicial equation for $s$. If you get two distinct roots, not differing by an integer, you are done---you have your two solutions. If the roots coincide or differ by an integer, go back to some book (like this one) and see what is to be done.
+\item Let us recall the partial differential equations we have discussed
+\begin{gather*}
+\frac{1}{v^2}\pdd{\psi}{t}=\pdd{\psi}{x}\\
+\psi(x=0,t)=\psi(x=L,t)=0,
+\end{gather*}
+which is the one-dimensional wave equation for a string of length $L$,
+\begin{gather*}
+\frac{1}{v^2}\pdd{\psi}{t}=\pdd{\psi}{x}+\pdd{\psi}{y}\equiv\nabla^2\psi\\[1ex]
+\psi(x=0,yt)=\psi(x=L,y,t)=\psi(x,y=0,t)=\psi(x,y=L,t)=0,
+\end{gather*}
+which is the two-dimensional wave equation for a square membrane of sides $L$,\ednote{A comma is missing in the first term of the boundary condition: $\psi(x=0,y,t)$.}
+\[
+\frac{1}{v^2}\pdd{\psi}{t}=\frac{1}{r}\pd{}{r}\left(r\pd{\psi}{r}\right)+\frac{1}{r^2}\pdd{\psi}{\phi},
+\]
+which is the membrane equation, but in polar coordinates,
+\[
+\pd{u}{t}=\nabla^2u,
+\]
+which is the heat equation in its general form. (The Laplacian will assume different forms in different dimensions in different coordinate systems.)
+
+% Source PDF 357
+\origpage{349}%
+There is just one set of rules for dealing with them. Assume a solution of the product form. For example in the case of $\psi(x,y,z,t)$ assume
+\[
+\psi(x,y,z,t)=X(x)Y(y)Z(z)T(t).
+\]
+Feed into the equation and decouple it into ordinary differential equations, one for each factor. Solve each one subject to the boundary conditions. Throw out options that blow up in the region of interest (at the origin, at infinity etc.). The most general solution is a linear superposition of such factorized solutions. The coefficients in the linear superposition are determined by boundary conditions.
+\end{itemize}
+

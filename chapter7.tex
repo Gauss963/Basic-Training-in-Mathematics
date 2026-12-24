@@ -1,0 +1,1571 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 7 (printed pp. 149-204, scanned PDF pp. 158-213)
+% Source PDF 158
+\chapter{Vector Calculus}\label{ch:7}
+\origpage{149}%
+In this chapter we will combine elementary notions from vector analysis and calculus. We begin with a review of the former topic.
+
+\section{Review of Vectors Analysis}\label{sec:7.1}
+In Chapter~\chr{9} we will discuss vectors in great detail and generality. For the present we need just the primitive notions you must be familiar with. Let us begin with the notion of a vector as an arrow, that is, an object with a magnitude and direction. The example we will often use is that of a displacement vector. Let us assume first that the vectors lie in a plane, the $x-y$ plane.
+
+The next notion is that of adding two vectors $\vect{A}$ and $\vect{B}$. The rule for defining their sum comes naturally if we recall how two displacements combine and is as follows: place the tail of $\vect{B}$ at the tip of $\vect{A}$ and draw a vector which runs from the tail of $\vect{A}$ to the tip of $\vect{B}$ to obtain their sum $\vect{A}+\vect{B}$.
+
+The next notion is that of multiplying a vector by a number $c$. Consider first $\vect{A}+\vect{A}$. By our rule this is a vector that is parallel to $\vect{A}$ and twice as long. Since it is natural to call the new vector $2\vect{A}$, it is natural to define $c\vect{A}$ to be $\vect{A}$ stretched out by a factor $c$ if $c>0$. We will discuss shortly the case $c<0$.
+
+We define the \emph{null vector} $\vect{0}$ to be vector of zero length. It is clear that adding $\vect{0}$ to any vector does not change the vector. Consider now the vector $-\vect{A}$ defined to be the reversed version of $\vect{A}$, with tail and tip interchanged. Our addition rule tells us that $\vect{A}+(-\vect{A})=\vect{0}$. In view of this it is natural to identify reversing the vector with multiplication by $-1$. It follows that multiplying by $c<0$ reverses the vector and rescales it by $|c|$.
+
+Consider now two \emph{unit vectors}: $\vect{i}$ and $\vect{j}$ pointing along the $x$ and $y$ axes and of unit length. We say $\vect{i}$ and $\vect{j}$ form an \emph{orthonormal basis} meaning they are mutually orthogonal, their \emph{norm} or length is unity. Any vector in the plane can be written in terms of them:
+\begin{equation}
+\vect{A}=A_x\vect{i}+A_y\vect{j}. \eqn{7.1.1}
+\end{equation}
+% Source PDF 159
+\origpage{150}%
+Clearly $\vect{A}$ is a vector obtained by adding a piece of length $A_x$ along the $x$-axis with a piece of length $A_y$ along the $y$-axis. We refer to $A_x$ and $A_y$ as the \emph{components of} $\vect{A}$. Note that the components of $\vect{A}$ are sensitive to the choice of coordinate axes. For example if we switch to $x'-y'$ axes, as in Fig.~\fr{7.1}A, rotated with respect to the $x-y$ axes by an angle $\theta$ in the counterclockwise direction, with unit vectors $\vect{i}'$ and $\vect{j}'$ along $x'$ and $y'$ axes, (not shown), the same vector will have different components:
+\begin{align}
+A_x' &= A_x\cos\theta+A_y\sin\theta \eqn{7.1.2}\\
+A_y' &= -A_x\sin\theta+A_y\cos\theta. \eqn{7.1.3}
+\end{align}
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-01}
+  \figcaption{7.1}{\textbf{A.} Two coordinate systems in two dimensions for describing the vector $\vect{A}$. Not shown are unit vectors $\vect{i}$ and $\vect{j}$ along $x$ and $y$ axes and $\vect{i}'$ and $\vect{j}'$ along $x'$ and $y'$ axes. \textbf{B.} A right handed system in three dimensions for defining the cross product.}
+\end{figure}
+
+On the other hand, the length of the vector, denoted by $|A|$, and determined by the Pythagoras theorem, will be unaffected by the rotation:
+\begin{equation}
+|A|^2=A_x^2+A_y^2=(A_x')^2+(A_y')^2. \eqn{7.1.4}
+\end{equation}
+
+\begin{problem}{7.1.1}
+Prove Eqns.~(\ern{7.1.2}--\ern{7.1.4}). First draw a sketch of the coordinate systems and a vector $\vect{A}$ starting from the origin and terminating at the point $(A_x,A_y)$ in the first system to obtain the coordinate transformation in the first two equations. Now check the last one algebraically.
+\end{problem}
+
+These ideas generalize to three dimensions. We introduce a third unit vector $\vect{k}$ perpendicular to the other two and oriented along the positive $z$-axis of a \emph{right handed coordinate system} shown in Fig.~\fr{7.1}B.
+
+The adjective \emph{right-handed} means that if you grab the $z$-axis with your right hand, your thumb will point along $\vect{k}$ and the other four fingers will curl from $\vect{i}$ to $\vect{j}$.
+
+% Source PDF 160
+\origpage{151}%
+So far we have discussed addition and scalar multiplication of vectors. We now consider two kinds of products between a pair of vectors: the \emph{dot product} which yields a scalar and the \emph{cross product} which yields a vector.
+
+The dot product of two vectors $\vect{A}\cdot\vect{B}$ is a number whose value is given by
+\begin{equation}
+\vect{A}\cdot\vect{B}=|A||B|\cos\theta_{AB} \eqn{7.1.5}
+\end{equation}
+where $|W|$ is the length of vector $\vect{W}$ and $\theta_{AB}$ is the angle between $\vect{A}$ and $\vect{B}$, measured in the plane containing both. (It does not matter to the cosine whether you measure the angle from $\vect{A}$ to $\vect{B}$ or vice versa.) The subscript on the angle will be suppressed if there is no room for confusion.
+
+The dot product is equivalently given as the length of one vector times the projection of the other in its direction
+\begin{equation}
+\vect{A}\cdot\vect{B}=|A|_B|B| \eqn{7.1.6}
+\end{equation}
+where $|A|_B=|A|\cos\theta_{AB}$ stands for the projection of $\vect{A}$ along $\vect{B}$.
+
+Note that the dot product is a \emph{scalar}: its value is unaffected by rotating the coordinate system. Under such a rotation the components of $\vect{A}$ and $\vect{B}$ will change, but $|A|$, $|B|$, and $\cos\theta_{AB}$ will not.
+
+A special case of the dot product where the vectors are equal gives us:
+\begin{equation}
+\vect{A}\cdot\vect{A}=|A|^2. \eqn{7.1.7}
+\end{equation}
+
+The dot product has a very important \emph{distributive property}:
+\begin{equation}
+\vect{A}\cdot(\vect{B}+\vect{C})=\vect{A}\cdot\vect{B}+\vect{A}\cdot\vect{C}. \eqn{7.1.8}
+\end{equation}
+\begin{problem}{7.1.2}
+Draw a sketch to verify that the projection of $\vect{B}+\vect{C}$ along $\vect{A}$ equals the sum of the projections of $\vect{B}$ and $\vect{C}$ along $\vect{A}$. Proceed to prove the distributive property of the dot product.
+\end{problem}
+\noindent The distributive property allows us to express the dot product of two vectors in terms of their components. Given
+\begin{equation}
+\vect{i}\cdot\vect{i}=\vect{j}\cdot\vect{j}=1 \eqn{7.1.9}
+\end{equation}
+and
+\begin{equation}
+\vect{i}\cdot\vect{j}=0, \eqn{7.1.10}
+\end{equation}
+we find
+\begin{align}
+\vect{A}\cdot\vect{B} &= (A_x\vect{i}+A_y\vect{j})\cdot(B_x\vect{i}+B_y\vect{j}) \eqn{7.1.11}\\
+ &= A_xB_x+A_yB_y. \eqn{7.1.12}
+\end{align}
+\emph{Notice that of the four possible terms that could arise on opening up the brackets, only two survive due to the orthogonality of the basis vectors.}
+
+% Source PDF 161
+\origpage{152}%
+In three dimensions, where every vector has an expansion of the form
+\begin{equation}
+\vect{A}=A_x\vect{i}+A_y\vect{j}+A_z\vect{k}, \eqn{7.1.13}
+\end{equation}
+the result generalizes to
+\begin{equation}
+\vect{A}\cdot\vect{B}=A_xB_x+A_yB_y+A_zB_z. \eqn{7.1.14}
+\end{equation}
+
+If the vectors are chosen to be the same we get as a special case,
+\begin{equation}
+\vect{A}\cdot\vect{A}=|A|^2=A_x^2+A_y^2+A_z^2 \eqn{7.1.15}
+\end{equation}
+in agreement with the Pythagoras theorem.
+
+Suppose we want to write some vector $\vect{A}$ in the plane in terms of a different set of basis vectors $\vect{i}'$ and $\vect{j}'$ associated with a rotated system of coordinates as in Fig.~\fr{7.1}A. From the figure it is clear that
+\begin{align}
+\vect{i}' &= \vect{i}\cos\theta+\vect{j}\sin\theta \eqn{7.1.16}\\
+\vect{j}' &= -\vect{i}\sin\theta+\vect{j}\cos\theta. \eqn{7.1.17}
+\end{align}
+Using the dot product we can easily find out the new components. Starting with the assumed expansion
+\begin{equation}
+\vect{A}=A_x'\vect{i}'+A_y'\vect{j}' \eqn{7.1.18}
+\end{equation}
+we get, on taking the dot product of both sides with $\vect{i}'$,
+\begin{equation}
+\vect{i}'\cdot\vect{A}=A_x'\vect{i}'\cdot\vect{i}'+A_y'\vect{i}'\cdot\vect{j}'=A_x', \eqn{7.1.19}
+\end{equation}
+where we have used the orthonormal nature of the basis vectors. Thus we find
+\begin{equation}
+A_x'=\vect{i}'\cdot\vect{A}=(\vect{i}\cos\theta+\vect{j}\sin\theta)\cdot(A_x\vect{i}+A_y\vect{j})=A_x\cos\theta+A_y'\sin\theta \eqn{7.1.20}
+\end{equation}
+as in Eqn.~\er{7.1.2} and a similar result for $A_y$, as given in Eqn.~\er{7.1.3}.\ednote{The prime has slipped: the last term of \er{7.1.20} should read $A_y\sin\theta$, and the similar result is the one for $A_y'$.} The generalization to three (or more) dimensions is obvious. This simple idea will be central to a lot of manipulations we will perform later on, and you must make sure you understand it well.
+
+When you encounter a new concept such as the dot product you should not only learn all the definitions and rules, but also ask why they are natural, i.e., why or how would anyone think of them. In some cases, such as the invention of analytic functions, the answer is the deep mathematical intuition of the inventors. However, in most of the cases we study in this book, the origin can be traced to some problem in physics where the concept arises naturally. In some cases, such as matrix theory, it is both: the mathematicians invented
+% Source PDF 162
+\origpage{153}%
+them from their intuition and physicists rediscovered them independently to describe a physics problem.
+
+As an example of how the dot product arises in physics, let us begin by considering how $T=\frac{1}{2}mv^2$, the kinetic energy of a body of mass $m$ moving in one dimension with velocity $v$, changes with time when a force $F$ acts:
+\begin{equation}
+\od{T}{t}=mv\od{v}{t}=vF, \eqn{7.1.21}
+\end{equation}
+where we have used the one-dimensional version of Newton's Second Law $\vect{F}=m(\vect{dv}/dt)$. Consider next motion in two dimensions. The kinetic energy is
+\[
+T=\frac{1}{2}mv^2=\frac{1}{2}m(v_x^2+v_y^2)
+\]
+and its rate of change is
+\begin{equation}
+\od{T}{t}=m\Bigl(v_x\od{v_x}{t}+v_y\od{v_y}{t}\Bigr)=\vect{v}\cdot\vect{F}. \eqn{7.1.22}
+\end{equation}
+Notice how the final formula for the rate of change of kinetic energy very naturally involves the dot product. One implication of the formula is that if a force acts perpendicular to the velocity, the kinetic energy is unaffected. An example is the force a string exerts on a mass as the latter is twirled in a circle.
+
+Later in this chapter we will run into other examples of the dot product that naturally arise in physics.
+
+Consider next the \emph{cross product of two vectors:} $\vect{A}\times\vect{B}$, defined to be a vector of magnitude
+\begin{equation}
+|\vect{A}\times\vect{B}|=|A||B||\sin\theta_{AB}| \eqn{7.1.23}
+\end{equation}
+and direction perpendicular to the plane containing $\vect{A}$ and $\vect{B}$. (From now on the subscript on $\theta_{AB}$ will be dropped.) Since the plane containing the vectors can have two perpendiculars differing by a sign, we introduce the \emph{screw rule}: turn a screw driver in the sense going from $\vect{A}$ to $\vect{B}$ and take the direction of advance of the screw as the direction of $\vect{A}\times\vect{B}$. Now, for a pair of vectors $\vect{A}$ and $\vect{B}$ there are always two ways to rotate from $\vect{A}$ to $\vect{B}$. \emph{It will be understood that the shortest route, i.e., the smallest rotation angle is chosen.} This makes the sense of rotation unique and one will never have to rotate by more than $180^\circ$. If the vectors are at $180^\circ$ there is an ambiguity, but the cross product vanishes in this case.
+
+This rule is also called the \emph{right hand rule}: if you curl your four fingers from $\vect{A}$ to $\vect{B}$, (again along the quickest way to go from $\vect{A}$ to $\vect{B}$), your thumb points along their cross product. Note that while the dot product is proportional to the projection of one vector along the other, the cross product is proportional to the projection of one vector perpendicular to the other.
+
+% Source PDF 163
+\origpage{154}%
+The cross product changes sign when we reverse the order of the factors:
+\begin{equation}
+\vect{A}\times\vect{B}=-\vect{B}\times\vect{A} \eqn{7.1.24}
+\end{equation}
+which follows from the right hand rule or screw rule in the definition.
+
+The cross product also is distributive:
+\begin{equation}
+\vect{A}\times(\vect{B}+\vect{C})=\vect{A}\times\vect{B}+\vect{A}\times\vect{C} \eqn{7.1.25}
+\end{equation}
+which follows from the fact that the projection of $(\vect{B}+\vect{C})$ \emph{perpendicular} to $\vect{A}$ is the sum of the projections of $\vect{B}$ and $\vect{C}$ separately in that direction.
+
+Once again classical mechanics illustrates the naturalness of the concept in question. Suppose you are trying to open a door by pulling on the knob. It is clear that the further the knob is from the hinge, the more effective any applied force will be. It is also clear that any applied force will be most effective if it is applied perpendicular to the plane of the door (unless you are trying to rip it off the hinges). Thus the real turning ability of the force is measured by the \emph{torque}, which is the product of the force, the distance from the knob to the hinge and the sine of the angle between the force and the vector connecting the hinge and knob. This leads us to define the torque as the vector
+\begin{equation}
+\bvec{\tau}=\vect{r}\times\vect{F}. \eqn{7.1.26}
+\end{equation}
+
+The magnetic force on a moving charge provides another example. Experiments tell us that the magnetic field is experienced only by moving charges. Thus the magnetic force $\vect{F}$ depends on the charge $q$, its velocity $\vect{v}$ and the magnetic field $\vect{B}$. So are seeking a vector $\vect{F}$ that is given by two other vectors $\vect{v}$ and $\vect{B}$. Experiments further tell us that
+\begin{equation}
+\vect{F}=q\vect{v}\times\vect{B} \eqn{7.1.27}
+\end{equation}
+showing once again that the cross product is not just a sterile definition but a preferred notion singled out by nature to express her laws. Notice also that many implications follow from the force above: for example, since the magnetic force is perpendicular to the velocity (involving as it does the cross product of the velocity and the field) it does not change the kinetic energy of the particle.
+
+Consider finally a parallelogram with adjacent sides given by vectors $\vect{A}$ and $\vect{B}$. Elementary geometry tells us the area of the figure is $|A||B||\sin\theta|$. If we define a vector $\vect{S}=\vect{A}\times\vect{B}$, its length is the area of the figure bounded by these vectors. How about the fact that $\vect{S}$ also has a direction (pointing perpendicular to the plane of the area)? The fact that the area appears as the length of a \emph{vector} suggests that it is more natural to associate a vector and not a scalar with an area, at least a planar one. This is indeed the right thing to do and we shall exploit this possibility later in the chapter. But you must note
+% Source PDF 164
+\origpage{155}%
+that only in three dimensions is it possible to define a product of two vectors that equals another, or to associate an area with a vector. The reason is that only in three dimensions do two non-coplanar vectors define a unique direction, namely the direction perpendicular to the plane they define.\ednote{Two vectors always lie in a plane; vectors that are not parallel are meant.} For example in four dimensions, with coordinates $(x,y,z,t)$; given two vectors in the $x-y$ plane, any vector in the $z-t$ plane is perpendicular to them.
+
+\begin{problem}{7.1.3}
+Consider now three vectors $\vect{a},\vect{b},\vect{c}$ not in the same plane. Show that the \emph{box product} (also called the \emph{scalar triple product}) $\vect{c}\cdot\vect{a}\times\vect{b}$ gives the volume of the parallelepiped with these vectors as three adjacent edges. At least verify this for the case when the $\vect{c}$ is perpendicular to the $\vect{a}-\vect{b}$ plane. Show that $\vect{a}\cdot\vect{b}\times\vect{c}=\vect{b}\cdot\vect{c}\times\vect{a}=\vect{c}\cdot\vect{a}\times\vect{b}$ either geometrically or algebraically. What happens to the box product when two of the vectors are parallel?
+\end{problem}
+
+We now turn to the practical computation of cross products. Recall that in the case of the dot product, we could either compute the product of the lengths and the cosine of the angle between the vectors, or if the components were known in any orthonormal basis, write
+\begin{equation}
+\vect{A}\cdot\vect{B}=A_xB_x+A_yB_y+A_zB_z \eqn{7.1.28}
+\end{equation}
+where the result follows from expanding the vectors in the chosen basis and using the distributive property of the dot product. We now wish to do the same for the cross product. Let us now compute the cross product of the basis vectors. Eqn.~\er{7.1.23} gives
+\begin{equation}
+\vect{i}\times\vect{j}=\vect{k}\;\;\textit{et cycl} \eqn{7.1.29}
+\end{equation}
+where \emph{et cycl} means in cyclic permutation: that is we replace $\vect{i}$ by $\vect{j}$, $\vect{j}$ by $\vect{k}$, and $\vect{k}$ by $\vect{i}$ and get two more relations.
+
+Using the distributive property of the cross product property we can write
+\begin{align}
+\vect{A}\times\vect{B} &= (A_x\vect{i}+A_y\vect{j}+A_z\vect{k}) \notag\\
+ &\mathrel{\times} (B_x\vect{i}+B_y\vect{j}+B_z\vect{k}) \eqn{7.1.30}\\
+ &= \vect{i}(A_yB_z-A_zB_y)+\textit{et cycl.} \eqn{7.1.31}
+\end{align}
+
+\section{Time Derivatives of Vectors}\label{sec:7.2}
+Consider a particle moving in the $x-y$ plane along some trajectory shown by the thick line in Fig.~\fr{7.2}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-02}
+  \figcaption{7.2}{Kinematics in two dimensions.}
+\end{figure}
+
+% Source PDF 165
+\origpage{156}%
+In terms of the unit vectors $\vect{i}$ and $\vect{j}$, we may write the particle's \emph{position vector} $\vect{r}(t)$ as
+\begin{equation}
+\vect{r}(t)=x(t)\vect{i}+y(t)\vect{j} \eqn{7.2.1}
+\end{equation}
+at time $t$ and
+\begin{equation}
+\vect{r}(t+dt)=x(t+dt)\vect{i}+y(t+dt)\vect{j}\equiv\vect{r}+\bvec{\Delta}\vect{r} \eqn{7.2.2}
+\end{equation}
+at time $t+dt$.
+
+We define the rate of change or \emph{velocity vector} as
+\begin{align}
+\vect{v} &= \lim_{\Delta t\to 0}\frac{\bvec{\Delta}\vect{r}}{\Delta t}= \eqn{7.2.3}\\
+ &= \od{x}{t}\vect{i}+\od{y}{t}\vect{j}. \eqn{7.2.4}
+\end{align}
+To obtain this result more quickly we simply differentiate both sides of Eqn.~\er{7.2.1} remembering that the unit vectors are constant in time and only the components vary.
+
+Sometimes we like to use a different set of unit vectors in place of $\vect{i}$ and $\vect{j}$. In polar coordinates one uses unit vectors $\vect{e}_r$ and $\vect{e}_\theta$ which point in the direction of increasing $r$ and $\theta$ at each point, as shown in Fig.~\fr{7.2}.
+
+Unlike $\vect{i}$ and $\vect{j}$, these vectors vary from point to point since the directions of increasing $r$ and $\theta$ do (unlike the directions of increasing $x$ and $y$). The position vector of the particle looks very simple in this system:
+\begin{equation}
+\vect{r}=r\vect{e}_r. \eqn{7.2.5}
+\end{equation}
+
+% Source PDF 166
+\origpage{157}%
+How about the velocity? There are two ways to proceed. First we argue that if the coordinates change by $dr$ and $d\theta$ in time $dt$, then the position vector change is a sum of two parts, (see Fig.~\fr{7.2}), one in the radial and one in the angular direction:
+\begin{align}
+\vect{dr} &= dr\,\vect{e}_r+r\,d\theta\,\vect{e}_\theta\quad\text{so that} \eqn{7.2.6}\\
+\od{\vect{r}}{t} &= \od{r}{t}\vect{e}_r+r\od{\theta}{t}\vect{e}_\theta. \eqn{7.2.7}
+\end{align}
+Another way to obtain this result is to go about differentiating Eqn.~\er{7.2.5}, taking into account that the unit vector $\vect{e}_r$ itself changes with the particle's position which changes with time. Thus
+\begin{equation}
+\frac{\vect{dr}}{dt}=\od{r}{t}\vect{e}_r+r\frac{\vect{de}_r}{dt}. \eqn{7.2.8}
+\end{equation}
+
+To proceed we must determine $\frac{\vect{de}_r}{dt}$. Consider two nearby points. The unit vectors in the radial direction are different only because of the difference $d\theta$; had the points differed only in $r$, the radial direction and hence unit vectors would have been the same. As for the change due to $d\theta$, it is clear that the new unit vector is obtained by rotating the old one by angle $d\theta$. This clearly amounts to adding an infinitesimal vector of length $1\cdot d\theta$ in the angular direction:
+\begin{equation}
+\vect{e}_r(r+dr,\theta+d\theta)=\vect{e}_r(r,\theta)+d\theta\,\vect{e}_\theta \eqn{7.2.9}
+\end{equation}
+so that
+\begin{align}
+\frac{\vect{de}_r}{dt} &= \od{\theta}{t}\vect{e}_\theta\quad\text{and} \eqn{7.2.10}\\
+\frac{\vect{dr}}{dt} &= \od{r}{t}\vect{e}_r+r\omega\vect{e}_\theta=\vect{v} \eqn{7.2.11}
+\end{align}
+where
+\begin{equation}
+\omega=\od{\theta}{t}. \eqn{7.2.12}
+\end{equation}
+To obtain the acceleration we need to differentiate once more and invoke the additional relation
+\begin{equation}
+\frac{\vect{de}_\theta}{dt}=-\od{\theta}{t}\vect{e}_r \eqn{7.2.13}
+\end{equation}
+which can be derived the same way we derived Eqn.~\er{7.2.10}. The result is
+\begin{align}
+\vect{a} &= \frac{\vect{dv}}{dt} \eqn{7.2.14}\\
+ &= \Bigl(\odd{r}{t}-\omega^2r\Bigr)\vect{e}_r+\Bigl(2\omega\od{r}{t}+r\od{\omega}{t}\Bigr)\vect{e}_\theta. \eqn{7.2.15}
+\end{align}
+The physics behind the various terms is left to the physics courses.
+
+% Source PDF 167
+\origpage{158}%
+\begin{problem}{7.2.1}
+Fill in the missing steps in the derivation of the preceding formula.
+\end{problem}
+\noindent I have assumed that the topics discussed so far are not new to you, and hence not many exercises were given. Here are a few, just to let you know where you stand. If you have problems with these, you should check out a book on this topic and deal with this material.
+\begin{problem}{7.2.2}
+Show that $\vect{V}=\vect{i}-\vect{j}+2\vect{k}$, $\vect{W}=4\vect{j}+2\vect{k}$ and $\vect{Z}=-10\vect{i}-2\vect{j}+4\vect{k}$ are mutually orthogonal. Find $|\vect{V}\times\vect{W}|$, $|\vect{W}\times\vect{Z}|$, and $|\vect{Z}\times\vect{V}|$ using Eqn.~\er{7.1.31} to compute the cross products.
+\end{problem}
+\begin{problem}{7.2.3}
+Show that the triple product of $\vect{i}+2\vect{k}$, $4\vect{i}+6\vect{j}+2\vect{k}$, and $3\vect{i}+3\vect{j}-6\vect{k}$ is $-54$.
+\end{problem}
+\begin{problem}{7.2.4}
+A particle has a position vector $\vect{r}=\vect{i}\cos\omega t+\vect{j}\sin\omega t$. Describe its motion in cartesian coordinates with a sketch, and in words. Compute its velocity and acceleration. Find the magnitudes of both. Now switch to polar coordinates. What are $r$ and $\theta$ for this problem? What is $\vect{a}$ as per Eqn.~\er{7.2.15}?
+\end{problem}
+
+\section{Scalar and Vector Fields}\label{sec:7.3}
+We just reviewed the dynamics of a single particle, described by the single vector $\vect{r}(t)$. This notion is readily extended to many particles, labeled by some index $i$ so that $\vect{r}_i$ describes particle numbered $i$. Now we turn to a more complicated object called a \emph{field}. A field has infinite degrees of freedom. Here is a simple example: to each point $(x,y,z)$ is associated a temperature $T(x,y,z)$. The function $T(x,y,z)$ is a \emph{scalar field}. The term ``scalar'' signifies that at each point is defined just one number (as compared to say a vector) and this number does not change as we rotate our axes. If we rotate our axes, the point that used to be called $(x,y,z)$ will now bear a new name $(x',y',z')$ but the \emph{numerical value} attached to that physical point will still be the same, say $87^\circ$ in the case of the temperature field. Other examples of scalar fields are $P(x,y,z)$, the pressure at each point; or $N(x,y,z)$, the density of pollen spores at each point. \emph{Note that unlike in the case of particle dynamics, $(x,y,z)$ do not stand for the dynamical degrees of freedom, but are simply labels for the field variable, like the label $i$ on $\vect{r}_i$.} Thus for example, the pressure $P$ is a dynamical variable, and it is labeled by its values at each point in space and in particular has the value $P(x,y,z)$ at the point $(x,y,z)$.
+
+% Source PDF 168
+\origpage{159}%
+We will assume throughout this chapter that the coordinates go over all of three-dimensional space, or if we restrict ourselves to two dimensions, to all of the $x-y$ plane. More fancy three-dimensional regions like three dimensional space minus some points will not be discussed. Likewise when we speak of a surface, we will mean something like the surface of a sphere or hemisphere; fancier surfaces like a M\"obius strip or Klein bottle will not be discussed. If you do not know what these are, you are in good shape since you will not get into trouble trying to apply the results of this chapter to these fancy cases.
+
+Consider now a \emph{vector field} $\vect{W}(x,y,z)$, which associates with each point a vector, say the wind velocity or the strength of the electric or magnetic field. Not only do we associate three numbers at each point now; when described in a rotated system, the three components associated with one and the same point will change in numerical value. For example the velocity vector which was all in the old $x$-direction could now have an $x$ and $y$ component in the new system.
+
+We will now learn how to characterize and describe various scalar and vector fields. The fields could also depend on time in addition to the three spatial coordinates, though we will emphasize the latter here.
+
+\section{Line and Surface Integrals}\label{sec:7.4}
+In this section we define and illustrate the very important ideas of line and surface integrals of vector fields.
+
+\finehead{Line integrals}
+Let $\vect{F}$ be a vector field. It assigns to each point in space a vector. Take for definiteness the following field in two dimensions:
+\begin{equation}
+\vect{F}=2xy^2\vect{i}+x^2\vect{j} \eqn{7.4.1}
+\end{equation}
+which assigns, for example, the value $8\vect{i}+\vect{j}$ to the point $(1,2)$. In a physics problem, this could be a force field. Let us now pick a path $P$ joining end points $\vect{r}_1\equiv 1$ and $\vect{r}_2\equiv 2$ as in Fig.~\fr{7.3}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-03}
+  \figcaption{7.3}{Line integral of $\vect{F}$ along path $P$.}
+\end{figure}
+
+We imagine this path as made up of tiny arrows $[\vect{dr}_i|i=1\ldots n]$ laid tip to tail. We then form the dot product $\vect{F}(\vect{r}_i)\cdot\vect{dr}_i$ at each segment. (The vector $\vect{F}$ is assumed to be a constant over the tiny arrow.) In the physics example this would be the work done by the force over this tiny segment.
+\begin{definition}{7.1}
+The \emph{Line Integral} of $\vect{F}$ along $P$ joining points $1$ and $2$ (where
+% Source PDF 169
+\origpage{160}%
+$1$ and $2$ are short for $\vect{r}_1$ and $\vect{r}_2$ respectively) is defined as
+\begin{equation}
+\int_1^2\vect{F}(\vect{r})\cdot\vect{dr}=\lim_{n\to\infty}\sum_{i=1}^{n}\vect{F}(\vect{r}_i)\cdot\vect{dr}_i, \eqn{7.4.2}
+\end{equation}
+i.e., in the limit in which each segment is of vanishing size.
+\end{definition}
+
+The evaluation of line integrals is very similar to the evaluations of integrals in the complex plane: one must parametrize the path and reduce everything to an integral over the parameter $t$. Here is an example from two dimensions.
+
+Let once again
+\begin{equation}
+\vect{F}=2xy^2\vect{i}+x^2\vect{j} \eqn{7.4.3}
+\end{equation}
+be the vector field and let us integrate it from the origin to the point $(1,1)$ along the curve $x=y^2$.
+
+The first step is to \emph{parametrize} the path with a variable $t$, i.e., make up functions $x(t)$ and $y(t)$ such that as $t$ varies, the locus of points traces out the curve in question. If you wish you may pretend that $t$ is really the time and the curve describes the trajectory of some fictitious particle moving in the $x-y$ plane. In our problem the following choice will do:
+\begin{equation}
+y=t\qquad x=t^2\qquad [0\leq t\leq 1] \eqn{7.4.4}
+\end{equation}
+which describes motion along the curve $x=y^2$. This choice now leads to
+\begin{align}
+\vect{r}(t) &= \vect{i}t^2+\vect{j}t \eqn{7.4.5}\\[1ex]
+% Source PDF 170
+\origpage{161}%
+\frac{\vect{dr}}{dt} &= 2t\vect{i}+\vect{j} \eqn{7.4.6}\\
+\int_{\vect{r}_1}^{\vect{r}_2}\vect{F}\cdot\vect{dr} &= \int_{t_1}^{t_2}\vect{F}\cdot\frac{\vect{dr}}{dt}\,dt \eqn{7.4.7}\\
+ &= \int_{t=0}^{t=1}(2t^2t^2\vect{i}+t^4\vect{j})\cdot(2t\vect{i}+\vect{j})\,dt \eqn{7.4.8}\\
+ &= \int_0^1(4t^5+t^4)\,dt \eqn{7.4.9}\\
+ &= \frac{13}{15}. \eqn{7.4.10}
+\end{align}
+Note that even though the curve lives in high dimensions, it is still one dimensional and the line integral can therefore be mapped into an ordinary integral in the variable $t$. It is the integrand that is calculated from higher dimensional considerations, i.e., by evaluating the dot product of the vector field with the displacement. In the physics case the parametrization has a direct meaning. We are trying to find the work done by the force as it drags some particle from $1$ to $2$ along $P$. If we imagine the motion as taking place in real time, $\vect{F}\cdot\frac{\vect{dr}}{dt}$ stands for the \emph{power} expended by the force and its integral over time is the work done. Thus the line integral becomes the ordinary integral over $t$ of the power $\vect{F}\cdot\frac{\vect{dr}}{dt}$ between $t_1=0$ and $t_2=1$.
+
+The extension of this notion to vector fields in three dimensions is straightforward.
+
+As with integrals in the complex plane, integrals over a closed curve will be denoted by $\oint_P$.
+
+The line integral is generally path dependent. For example if we join the same end points by a line at $45^\circ$, i.e., the line $x=y$, the result will be $5/6$. The details are left to the following exercise.
+\begin{problem}{7.4.1}
+Verify that the line integral of $\vect{F}=2xy^2\vect{i}+x^2\vect{j}$ between the origin and $(1,1)$ along the line $x=y$ is 5/6. Note that you can use $x$ itself as a parameter. Show the integral along a path that first goes horizontally (i.e., $\vect{dr}=\vect{i}\,dx$, $y=0$) to $(1,0)$ and then straight up to $(1,1)$, ($\vect{dr}=\vect{j}\,dy$, $x=1$) is $1$. Show the answer is the same for a path that first goes up to $(0,1)$ and then horizontally to $(1,1)$.
+\end{problem}
+\begin{problem}{7.4.2}
+Show that the line integral of $\vect{F}=\vect{i}y^2+\vect{j}xy+\vect{k}xz$ from the origin to the point $(1,1,1)$ along a straight line connecting the end points equals unity and along the curve $x=t$, $y=t^2$, $z=t^3$ equals $\frac{36}{35}$.
+\end{problem}
+% Source PDF 171
+\origpage{162}%
+\begin{definition}{7.2}
+Given any vector field $\vect{F}$, if the line integral is dependent on just the end points and not the path we say the field is \emph{conservative}. An equivalent definition of a conservative field is that
+\begin{equation}
+\oint\vect{F}\cdot\vect{dr}=0 \eqn{7.4.11}
+\end{equation}
+for any closed path.
+\end{definition}
+\noindent The equivalence of the two definitions is exactly as it was in the case of integration in the complex plane.
+\begin{problem}{7.4.3}
+(i) Calculate the line integral of $\vect{F}=\vect{i}2xy^2+\vect{j}x^2$ between $(0,0)$ and $(1,1)$ but along $y=x^2$. (ii) What is the line integral around a unit circle centered at the origin? First make a sensible choice for the parameter $t$ that will move the coordinates along the circle. Note that even for a nonconservative field the line integral along \emph{certain} closed paths can vanish.
+\end{problem}
+
+\finehead{Surface integrals}
+Imagine a steady stream of particles moving via a pipe of rectangular cross section, along the $x$-axis with a velocity $\vect{v}=\vect{i}v_x$, as shown in Fig.~\fr{7.4}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-04}
+  \figcaption{7.4}{The flux.}
+\end{figure}
+
+Let the density be $\rho$ particles per unit volume. The \emph{current density} is defined as
+\begin{equation}
+\vect{j}=\rho\vect{v}, \eqn{7.4.12}
+\end{equation}
+and is given by
+\begin{equation}
+\vect{j}=\vect{i}j_x \eqn{7.4.13}
+\end{equation}
+in our problem. Consider an area (denoted by $\vect{S}$ in the figure) of size $S$, that lies transverse to this flow, i.e., in the $y-z$ plane. The number of particles going through the area \emph{in one second} is called $\Phi$, the \emph{flux} through the area. To find it, let us follow the particles that cross it at $t=0$. At the end of this period, they would have gone a distance $L=v_x$. Thus all the particles that crossed the area in the last one second lie inside a parallelepiped of base $S$ and length $L=v_x$. The flux is then
+\begin{equation}
+\Phi=\rho v_xS=j_xS. \eqn{7.4.14}
+\end{equation}
+% Source PDF 172
+\origpage{163}%
+Now the flux is a scalar, a number. We are obtaining it from a vector, $\vect{j}$, and an area. Since one usually gets a scalar from taking the dot product of two vectors, we ask if we can represent the area as a vector. (I have already hinted at this possibility earlier.) Given a planar area as in this case, we can associate a vector with it of magnitude equal to the numerical value of the area and direction perpendicular to the plane of the area, i.e., the normal. But we can draw two normals to any plane. So we assign an \emph{orientation to the area as follows.} We draw arrows around the perimeter of the area in such a way that as a person walks around the area along the arrows, she sees the area always to her left or right. For each choice, we choose the normal vector to point as per the screw rule: the normal points along the direction of advance of a screw as the screw driver is turned in the same sense as the arrows along the perimeter.\fn{An area without this orientation specified is like a vector from which we have erased the head and tail. Note also that only in three space dimensions can we represent an area as a vector, using that fact the area (assumed planar) has a unique direction perpendicular to it (up to a sign) which we can assign to the vector. In four dimensions for example an area in the $x-y$ plane can have an infinity of distinct vectors perpendicular to it. An analogous statement is that in two dimensions we can define a unique normal to a curve at each point (up to a sign) while in three dimensions the normal can rotate in the plane perpendicular to the line at that point.} Thus the area vector in the figure is given by an arrow parallel to the current for the given choice of arrows along its edges. (If you stand upstream of the area and look at it, the arrows along the edges will run counterclockwise.)\ednote{Seen from upstream the arrows of Fig.~\fr{7.4} run clockwise, as the screw rule requires for a normal pointing away from the observer; they run counterclockwise when seen from downstream.} Using this convention for representing areas as vectors, we can write the area vector as
+\begin{equation}
+\vect{S}=\vect{i}S \eqn{7.4.15}
+\end{equation}
+and the flux as
+\begin{equation}
+\Phi=Sj_x=\vect{S}\cdot\vect{j} \eqn{7.4.16}
+\end{equation}
+using the fact that $Sj_x$ is really the dot product of two vectors which happen to lie entirely in the $x$-direction. But the above equation implies more than that. Suppose we tilt the area so that it no longer lies transverse to the flow of particles, i.e., so that its area vector does not lie parallel to the velocity, but enlarge it so that it still intercepts all the particles that flow in the pipe. The new area called $S'$ in the figure is bigger by a factor $1/\cos\theta$, $\theta$ being the tilt. By construction the flux through it is the same as through $S$. Equation~\er{7.4.16} would say the flux through $S'$ is $\vect{S}'\cdot\vect{j}$, which is correct, since the increased area of $S'$ is exactly offset by the cosine of the angle between the area vector and the current vector.
+
+\emph{Thus the dot product of a current density vector and the area vector gives the flux of particles penetrating the area.} We use the word flux for the dot product of any vector with an area even if it does not stand for the flow of anything. For example if $\vect{B}$ is the magnetic field vector, its dot product with an area is called the \emph{magnetic flux}.
+
+% Source PDF 173
+\origpage{164}%
+Note that the flux is given by the above formula only if the area is planar and the current a constant over its extent. But we can generalize the notion of flux as follows. First, we note that any infinitesimal area can be approximated by a plane and specified by the above convention. It will be referred to as $\vect{dS}$. For example an area of size $10^{-8}$ m$^2$, sitting at the north pole of a sphere centered at the origin, with its normal pointing outward, will be denoted by $\vect{dS}=10^{-8}\vect{k}$. Next we learn how to build up a macroscopic area by patching together little ones. Recall how the path $P$ was built out of oriented line segments placed end-to-end. Each arrow was a directed segment with a beginning (tail) and an end (tip), i.e., with two boundaries. Whenever two arrows were so joined tip-to-tail, one boundary of the first arrow (its tip) was neutralized by one of the next (its tail) leading to a segment whose boundaries were the tail of the first and the tip of the second. We similarly glue areas, each with its boundaries marked by arrows running around in a definite sense. We bring together two tiny areas and place them next to each other so that on the adjacent edges the orienting arrows run oppositely as in Fig.~\fr{6.2}B. (That is, the area vectors are roughly parallel and not antiparallel.) Thus the common perimeter gets neutralized and we get a bigger area with a new boundary that is the ``sum'' of the old boundaries (where in the sum the common edges have canceled). In this fashion we build up an undulating surface in three dimensions whose boundary is made up of the exposed edges of the pieces that tile it. A sample is shown in Fig.~\fr{7.5}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-05}
+  \figcaption{7.5}{An undulating surface built out of smaller planar patches. The orientation of the patches is specified by the normals instead of arrows running along the perimeter. If you looked at the surface from above, these arrows would run counterclockwise.}
+\end{figure}
+
+We now define the surface integral:
+% Source PDF 174
+\origpage{165}%
+\begin{definition}{7.3}
+The surface integral of a vector field $\vect{V}$ over the surface $S$ is given by
+\begin{equation}
+\int_S\vect{V}\cdot\vect{dS}=\lim_{n\to\infty}\sum_{i=1}^{n}\vect{V}(\vect{r}_i)\cdot\vect{dS}_i \eqn{7.4.17}
+\end{equation}
+where $i$ labels the patches, all of which become vanishingly small as $i\to\infty$.\ednote{The limit is that of \er{7.4.17}, $n\to\infty$.}
+\end{definition}
+
+Note that even though the integration is over a two-dimensional region we use only one integration symbol. This is a simplification that should not cause any confusion. If the surface in question is closed (like a sphere) we will use the symbol $\oint_S$.
+
+Imagine a point source of alpha particles at the origin. If we surround it with a surface and calculate the particle flux, i.e., the surface integral of the current density, (with area vectors pointing outward) we will get a nonzero number, determined by the emission rate. On the other hand, if we calculate the net flux out of a surface not enclosing the origin, we will get zero, since what comes in goes out. Likewise if the origin has a sink which absorbs particles, we will get a negative surface integral.
+
+Let us now work out an example: the surface integral of
+\begin{equation}
+\vect{W}=\vect{i}x^3y+\vect{j}y^2x+\vect{k}z \eqn{7.4.18}
+\end{equation}
+over a unit cube centered at the origin, as in Fig.~\fr{7.6}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-06}
+  \figcaption{7.6}{The unit cube centered at the origin. The faces we can see are at $x=1/2$, $y=1/2$, or $z=1/2$. The other three are at minus these values.}
+\end{figure}
+
+% Source PDF 175
+\origpage{166}%
+First consider the two faces parallel to the $y-z$ plane. These have coordinates $x=\pm 1/2$ and the area vectors are $\pm\vect{i}$. On these faces we need just the $x$-component of $\vect{W}$ which is $x^3y=\pm\frac{1}{8}y$. On the face with area $\vect{i}$, the contribution is
+\begin{equation}
+\int_{-1/2}^{1/2}dy\int_{-1/2}^{1/2}dz\;\vect{W}\cdot\vect{i}=\frac{1}{8}\int_{-1/2}^{1/2}y\,dy\int_{-1/2}^{1/2}dz=0, \eqn{7.4.19}
+\end{equation}
+where the zero comes from the odd integrand in the $y$-integration. Likewise the opposite face also gives zero. If we consider the faces with areas $\pm\vect{j}$, we get a zero for similar reasons of symmetry, this time due to the $x$-integration. Finally consider the two faces with areas $\pm\vect{k}$. On the face with area up the $z$-axis, we have $z=1/2=W_z$ and the surface integral is
+\begin{equation}
+\int_{-1/2}^{1/2}dx\int_{-1/2}^{1/2}dy\cdot\frac{1}{2}=\frac{1}{2}. \eqn{7.4.20}
+\end{equation}
+On the opposite face, we get the same contribution because there are two extra minus signs that compensate, one due to the area vector and the other due to the change in sign of $W_z$. The total contribution is
+\begin{equation}
+\oint\vect{W}\cdot\vect{dS}=1. \eqn{7.4.21}
+\end{equation}
+
+Sometimes the field is more naturally given in non-cartesian coordinates. Consider thus the field of a point charge $q$ at the origin:
+\begin{equation}
+\vect{E}=\frac{q}{4\pi\varepsilon r^2}\vect{e}_r \eqn{7.4.22}
+\end{equation}
+where $\vect{e}_r$ is a unit vector in the radial direction and $\varepsilon_0=8.85419\cdot 10^{-12}$ Coulombs$^2$/(Newton $\cdot$ m$^2$) is a constant called the \emph{permittivity of free space}.\ednote{The $\varepsilon$ of \er{7.4.22} is this $\varepsilon_0$; the subscript is missing in print.} Let us find the surface integral over a sphere of radius $R$ also centered at the origin. Consider a tiny patch of size $dS$ on the sphere. The vector corresponding to it is $\vect{e}_r\,dS$ and the flux through it is $\vect{E}\cdot\vect{dS}$. The total flux out of the sphere is
+\begin{align}
+\oint_S\vect{E}\cdot\vect{dS} &= \oint_S\frac{q}{4\pi\varepsilon_0R^2}\vect{e}_r\cdot\vect{e}_r\,dS \eqn{7.4.23}\\
+ &= \frac{q}{4\pi\varepsilon_0}\int_S\frac{dS}{R^2} \eqn{7.4.24}\\
+ &= \frac{q}{\varepsilon_0} \eqn{7.4.25}
+\end{align}
+where we have used the fact that the area of the sphere is $4\pi R^2$.
+% Source PDF 176
+\origpage{167}%
+\begin{problem}{7.4.4}
+Show that the surface integral of $\vect{V}=\vect{i}yz+\vect{j}xz+\vect{k}xy$ over a unit cube in the first octant, with one corner at the origin, is zero.
+\end{problem}
+
+\section{Scalar Field and the Gradient}\label{sec:7.5}
+Let $\phi$ be a scalar field in three dimensions, say the temperature. The first question one asks is how it varies from point to point, i.e., its rate of change. The change in $\phi$ from one point $(x,y,z)$ to a nearby point $(x+dx,y+dy,z+dz)$ is given to first order by
+\begin{equation}
+d\phi=\pd{\phi}{x}dx+\pd{\phi}{y}dy+\pd{\phi}{z}dz. \eqn{7.5.1}
+\end{equation}
+
+Compare this to Eqn.~\er{7.1.12} and notice that it looks like a dot product of two vectors. We can see that in the present case
+\begin{align}
+d\phi &= \pd{\phi}{x}dx+\pd{\phi}{y}dy+\pd{\phi}{z}dz\equiv\del\phi\cdot\vect{dr}\quad\text{where} \eqn{7.5.2}\\
+\del\phi &= \vect{i}\pd{\phi}{x}+\vect{j}\pd{\phi}{y}+\vect{k}\pd{\phi}{z},\quad\text{and} \eqn{7.5.3}\\
+\vect{dr} &= \vect{i}\,dx+\vect{j}\,dy+\vect{k}\,dz \eqn{7.5.4}
+\end{align}
+is the displacement vector. One refers to $\del\phi$ as the \emph{gradient of} $\phi$ or more often as ``grad $\phi$'', where ``grad'' rhymes with ``sad''. \emph{At each point in space $\del\phi$ defines a vector field built from the various derivatives of the scalar field.} For example if
+\begin{equation}
+\phi=x^2y+y+xyz \eqn{7.5.5}
+\end{equation}
+then
+\begin{equation}
+\del\phi=\vect{i}(2xy+yz)+\vect{j}(x^2+1+xz)+\vect{k}(xy). \eqn{7.5.6}
+\end{equation}
+The gradient contains a lot of information. We just saw that it tells us how much $\phi$ changes (to first order) when we move in \emph{any} direction: we simply take the dot product of the gradient with the displacement vector. Next, if we write the dot product in the equivalent form as
+\begin{equation}
+d\phi=|\del\phi||dr|\cos\theta \eqn{7.5.7}
+\end{equation}
+we see that for a given magnitude of displacement, $|dr|$, we get the maximum change if the displacement is parallel to the vector $\del\phi$. \emph{Thus $\del\phi$ points in the direction of greatest increase of $\phi$ and $|\del\phi|$ gives the greatest rate of change.}
+
+% Source PDF 177
+\origpage{168}%
+Let us pause to understand the significance of this result. Suppose you were in a temperature field $T(x,y)$ in two dimensions and wanted to find the greatest rate of change. Since the rate of change is generally dependent on direction, you may think that you would have to move in every possible direction, compute and tabulate the rates of change, and choose from your list the winner. Not so! You simply measure the rates of change in two perpendicular directions and make a vector out of those directional derivatives. This vector, the gradient, gives the magnitude and direction of the greatest rate of change. To obtain the rate of change in any other direction, you take the projection of the gradient in that direction: as per Eqn.~\er{7.5.7},
+\begin{equation}
+\od{\phi}{r}=|\del\phi|\cos\theta, \eqn{7.5.8}
+\end{equation}
+where $\theta$ is the angle between the gradient and the direction of interest.
+
+In particular, if we move perpendicular to $\del\phi$, $\phi$ does not change to first order. If we draw a surface on which $\phi$ is constant, called a \emph{level surface}, $\del\phi$ will be perpendicular to the surface at each point. Let us consider a simple function which measures the square of the distance from the origin:
+\begin{equation}
+\phi=x^2+y^2+z^2. \eqn{7.5.9}
+\end{equation}
+Thus the surfaces of constant $\phi$ are just spheres centered at the origin. For example the surface $\phi=25$ is a sphere of radius $5$. Clearly
+\begin{equation}
+\del\phi=2x\vect{i}+2y\vect{j}+2z\vect{k} \eqn{7.5.10}
+\end{equation}
+points in the radial direction (since its components are proportional to that of the position vector) which is indeed the direction of greatest increase. The rate of change in this direction is $|\del\phi|=\allowbreak 2\sqrt{x^2+y^2+z^2}=2r$, which is correct given that $\phi=r^2$. Finally the gradient vector is clearly perpendicular to the (spherical) surface of constant $\phi$ or $r$.
+
+Thus suppose you find yourself in a temperature field $\phi=T$. If you feel too hot where you are, you must quickly compute the gradient at that point and move opposite to it; if you are too cold you must move along the gradient, and if $T$ is just right and you feel like moving around, you should move perpendicular to the gradient. Since the gradient changes in general from point to point, you must repeat all this after the first step. Here is an example. Let the temperature be given by
+\begin{equation}
+T=y^2-x^2\qquad\text{with}\quad\del T=-2x\vect{i}+2y\vect{j}. \eqn{7.5.11}
+\end{equation}
+The temperature and its gradient are depicted in Fig.~\fr{7.7}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-07}
+  \figcaption{7.7}{The plot of the temperature $T=y^2-x^2$: darker regions are at higher temperature. A few gradient vectors (not exactly to scale) are shown.}
+\end{figure}
+
+For another example of the gradient, let us revisit the Lagrange multiplier method. When $f(x,y,z)$ is to be extremized with respect to the constraint
+% Source PDF 178
+\origpage{169}%
+$g(x,y,z)=0$, we write the condition as
+\begin{equation}
+\pd{f}{x}=\lambda\pd{g}{x} \eqn{7.5.12}
+\end{equation}
+and similarly for the other two coordinates. These can clearly be written as one vector equation:
+\begin{equation}
+\del f=\lambda\del g. \eqn{7.5.13}
+\end{equation}
+This means that at the extremum, the normals to the surfaces $g=0$ and $f=c$ are parallel, or that the surfaces are in tangential contact. We can understand this as follows: if $\del f$ had a component along the constant $g$ surface ($g=0$) we could move along the surface and vary $f$ to first order. All this will be clearer if you go back and look at Fig.~\fr{3.1} in Chapter~\chr{3}. As we move along the constraint circle of radius $2$, we cross contours of fixed $f$. This means that by moving a little further we change the value of $f$. When we get to the extremum, the contour is tangent to the circle and there is no first order change in $f$.
+% Source PDF 179
+\origpage{170}%
+\begin{problem}{7.5.1}
+Consider a sphere of radius $R$ centered at the origin. Write a formula for $h(x,y)$, the height of the hemisphere above the point $(x,y)$. Calculate its gradient and compare the results against your expectations.
+\end{problem}
+\begin{problem}{7.5.2}
+Show that
+\begin{equation}
+\del(\phi\chi)=\phi\del\chi+\chi\del\phi. \eqn{7.5.14}
+\end{equation}
+\end{problem}
+\begin{problem}{7.5.3}[Very instructive]
+Recall the equations for cylindrical coordinates $\rho,\phi,z$ (Eqns.\ (\ern{3.2.20}--\ern{3.2.22})), and spherical coordinates, $r,\theta,\phi$, (Eqns.\ (\ern{3.2.25}--\ern{3.2.27})) in terms of cartesian coordinates. Verify that these are orthogonal coordinates, which means for example that the direction of purely increasing $r(x,y,z)$, at \emph{fixed} $\theta$ and $\phi$, is perpendicular to the direction of increasing $\theta(x,y,z)$ and $\phi(x,y,z)$ with the other two coordinates similarly held fixed. (Argue that the direction in which just one coordinate increases is perpendicular to the gradients of the other two coordinates (with all three spherical or cylindrical coordinates expressed as a function of $x,y,z$). Compute the three gradients for each coordinate system and verify orthogonality.)
+\end{problem}
+
+Consider now the line integral of $\vect{W}=\del\phi$, between points $1$ and $2$ (which stand for $\vect{r}_1$ and $\vect{r}_2$ respectively). It follows from the definition of the gradient (see Eqn.~\er{7.5.2}) that
+\begin{equation}
+\int_1^2\del\phi\cdot\vect{dr}=\phi(2)-\phi(1). \eqn{7.5.15}
+\end{equation}
+In the present case the integral does not depend on the path: as we move along any chosen path, the integral keeps adding the tiny increments $d\phi$ and these must necessarily add up to $\phi(2)-\phi(1)$ when we are finished. For example let $\phi=h(x,y)$ be the height above sea level at a point labeled $(x,y)$ on a map. Let us take a walk from point $1$ to point $2$ along any path. At each step let us add the change in altitude, which is what $\del h\cdot\vect{dr}$ represents. It is clear that no matter which path we take between fixed end points, the total will add up to the height difference $h(2)-h(1)$.
+
+Thus the gradient is a conservative field. Shortly we will find a diagnostic for conservative fields in general and the gradient will pass the test.
+
+% Source PDF 180
+\subsection{Gradient in other coordinates}\label{sec:7.5.1}
+\origpage{171}%
+We now derive an expression for the gradient in polar coordinates in two dimensions. We begin with
+\begin{align}
+d\phi &= \pd{\phi}{r}dr+\pd{\phi}{\theta}d\theta \eqn{7.5.16}\\
+ &= \pd{\phi}{r}dr+\frac{1}{r}\pd{\phi}{\theta}r\,d\theta, \eqn{7.5.17}
+\end{align}
+where we rewrote the second piece with some canceling factors of $r$ because
+\begin{equation}
+\vect{dr}=\vect{e}_r\,dr+\vect{e}_\theta\,r\,d\theta \eqn{7.5.18}
+\end{equation}
+has an angular component $r\,d\theta$ and not $d\theta$ and we want to write $d\phi$ as $\del\phi\cdot\vect{dr}$. It is now clear upon inspection that
+\begin{equation}
+\del\phi=\pd{\phi}{r}\vect{e}_r+\frac{1}{r}\pd{\phi}{\theta}\vect{e}_\theta. \eqn{7.5.19}
+\end{equation}
+Notice that the significance of the gradient is still the same: it is the sum over orthogonal unit vectors times the spatial rate of change in the corresponding directions.
+
+In the case of other coordinates or three dimensions the gradient is given by
+\begin{equation}
+\del\phi=\sum_i\vect{e}_i\frac{1}{h_i}\pd{\phi}{u_i}, \eqn{7.5.20}
+\end{equation}
+where $h_i$ is the scale factor which converts the coordinate shift $du_i$ to the corresponding displacement in space and $\vect{e}_i$ is the unit vector in the direction of increasing $u_i$.
+\begin{problem}{7.5.4}
+Write down $\del\psi$ in cylindrical and spherical coordinates in three dimensions. Show that $x,y,z$ form an orthogonal system of coordinates by evaluating their gradients (after expressing them in terms of cylindrical and spherical coordinates). (This is just the converse of Problem(\probr{7.5.3}.)).
+\end{problem}
+\begin{problem}{7.5.5}
+(i) Given that $\phi=x^2y+xy$ find the gradient in cartesian and polar coordinates. (ii) Evaluate $|\del\phi|$ at $(x=1,y=1)$ in both coordinates and make sure they agree. (iii) Find the rate of change at this point in the direction parallel to $2\vect{i}+3\vect{j}$. (iv) Integrate $\del\phi$ from the origin to $(x=1,y=1)$ along a $45^\circ$ line. What should this equal? Did you get that result?
+\end{problem}
+\begin{problem}{7.5.6}
+Show that the work done in displacing a pendulum of length $L$, bob mass $m$, by an angle $\theta$ from the vertical is $W=mgL(1-\cos\theta)$, $g$ being the acceleration due to gravity.
+\end{problem}
+% Source PDF 181
+\origpage{172}%
+\begin{problem}{7.5.7}
+You are on a hot volcanic mountain where the temperature is given by $T(x,y)=x^2+xy^3$. (i) If you are located at $(x=1,y=1)$, in which direction will you run to beat the heat? (ii) If your steps are $1/10$ units long, by how much will the temperature drop after the first step? (Work to first order.)
+\end{problem}
+\begin{problem}{7.5.8}
+Find the directional derivative of the following fields in the radial direction at the point $(1,1,1)$: (i) $f=x^2+y^2+z^2$, (ii) $f=e^{x+y+z}$, (iii) $xyz$. (iv) Repeat for the direction parallel to $\vect{i}+\vect{j}-2\vect{k}$. Can you interpret the results?
+\end{problem}
+
+% Source PDF 181 (continued)
+\section{Curl of a Vector Field}\label{sec:7.6}
+For a general vector field, the line integral around a closed path will not be zero and is called the \emph{circulation} around that loop. The circulation measures the tendency of the field to go around some point. Consider for example the flow of water as you drain the tub: the velocity vector $\vect{V}$ has a large component in the angular direction. Let us say it is $\vect{V}=V_r\vect{e}_r+V_\theta\vect{e}_\theta$. Consider a contour that goes around the origin at fixed radius $R$. Then $\vect{dr}=R\,d\theta\,\vect{e}_\theta$ and the circulation, $\int_0^{2\pi}V_\theta R\,d\theta$ will be nonzero. Likewise the magnetic field $\vect{B}$ due to an infinitely long conductor carrying current $I$ coils around the wire: if the current is along the $z$-axis and we use cylindrical coordinates,
+\begin{equation}
+\vect{B}=\vect{e}_\phi\frac{\mu_0I}{2\pi\rho}, \eqn{7.6.1}
+\end{equation}
+where $\rho$ and $\phi$ are coordinates in the plane perpendicular to the $z$-axis and $\mu_0=4\pi10^{-7}$ Newtons/Amp$^2$ is a constant called the \emph{permeability of free space.} The line integral of $\vect{B}$ along a contour encircling the wire and lying in the plane perpendicular to the wire will be nonzero. We shall have more to say about this later.
+
+In contrast consider a field $\vect{W}=W_r\vect{e}_r$ in the $x-y$ plane. This purely radial field has no tendency to go around any point and the circulation around a circular path centered at the origin vanishes (since $\vect{W}$ and $\vect{dr}$ are perpendicular) in agreement.
+
+Consider a loop $C$ in the $x-y$ plane and the line integral of $\vect{W}$ taken in the counterclockwise direction. Just as in the case of the complex integral (Fig.~\fr{6.1}) we can argue that this integral is the sum over integrals around smaller nonoverlapping tiles or \emph{plaquettes} that fully cover the area $S$ enclosed
+% Source PDF 182
+\origpage{173}%
+by the given contour: the contributions from edges shared by any two adjacent tiles cancel, leaving behind just the exposed edges, whose union is just $C$. Consider therefore the tiny rectangle from Fig.~\fr{7.8}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-08}
+  \figcaption{7.8}{The tiny contour for the curl formula.}
+\end{figure}
+
+The contributions from edges I and III are computed as in the complex plane:
+\begin{align}
+I+III &= \int_x^{x+dx}W_x(x,y)\,dx-\int_x^{x+dx}W_x(x,y+dy)\,dx \eqn{7.6.2}\\
+ &= \int_x^{x+dx}\left(-\pd{W_x(x,y)}{y}\right)dy\,dx \eqn{7.6.3}\\
+ &= -\pd{W_x(x,y)}{y}\,dx\ dy+O(\text{cubic}). \eqn{7.6.4}
+\end{align}
+Adding now the similar contribution from sides $II$ and $IV$, we find
+\begin{align}
+\oint &= I+III+II+IV= \eqn{7.6.5}\\
+ &= \left(\pd{W_y}{x}-\pd{W_x}{y}\right)dx\,dy. \eqn{7.6.6}
+\end{align}
+Note that the final contribution is proportional to the area of the plaquette and the neglected terms are of higher order. Let us recall what we have done so far. We wanted the line integral around a macroscopic contour $C$. We argued that it is the sum of integrals around tiny plaquettes that tile the area bounded by $C$. We now find that each plaquette makes a contribution equal to its area times $\left(\pd{W_y}{x}-\pd{W_x}{y}\right)$. Consequently as we increase the number of
+% Source PDF 183
+\origpage{174}%
+tiles enclosed and decrease the area of each one, we will obtain in the limit the double integral of $\left(\pd{W_y}{x}-\pd{W_x}{y}\right)$ over the enclosed area. The neglected terms (called ``cubic'' in the derivation above and proportional to higher powers of the infinitesimals) will not survive in the limit. The reason must be quite familiar from earlier discussions of the same question.
+
+It is clear that
+\begin{equation}
+\oint_{C=\partial S}\vect{W}\cdot \vect{dr}=\iint_S\left(\pd{W_y}{x}-\pd{W_x}{y}\right)dx\,dy \eqn{7.6.7}
+\end{equation}
+where
+\begin{equation}
+C=\partial S \eqn{7.6.8}
+\end{equation}
+\emph{means that $C$ is the boundary of the region $S$.} This result is called \emph{Green's Theorem.} It allows us to express the line integral of a vector field around a closed loop as the area integral of the object $\pd{W_y}{x}-\pd{W_x}{y}$ called its \emph{curl.} In particular if the vector field is conservative, this integral must vanish on any region $S$ which in turn means that
+\begin{equation}
+\vect{W}\text{ is conservative }\to\left(\pd{W_y}{x}-\pd{W_x}{y}\right)=0. \eqn{7.6.9}
+\end{equation}
+
+Consider for example our friend $\vect{F}=2xy^2\vect{i}+x^2\vect{j}$. This better not be conservative since its line integral from the origin to $(1,1)$ was found to be different on different paths. We find indeed
+\begin{equation}
+\left(\pd{F_y}{x}-\pd{F_x}{y}\right)=2x-4xy, \eqn{7.6.10}
+\end{equation}
+
+On the other hand we have seen that any gradient is a conservative vector field since its integral depends only on the difference of the scalar field at the two ends of the path. It must then be curl-free. If we apply Eqn.~\er{7.6.9} to $\vect{W}=\vect{i}\pd{\phi}{x}+\vect{j}\pd{\phi}{y}$ we find
+\begin{equation}
+\frac{\partial^2\phi}{\partial x\partial y}-\frac{\partial^2\phi}{\partial y\partial x}\equiv0. \eqn{7.6.11}
+\end{equation}
+\emph{In other words the curl of a gradient vanishes identically.} We shall have more to say on this later.
+\begin{problem}{7.6.1}
+Consider the complex integral $\oint f(z)\,dz$, where $f=u+iv$ and $dz=dx+i\,dy$ over a contour that lies in the domain of analyticity of $f$. Write the real and imaginary parts as circulations of two real vector fields and verify that the CRE ensure that both fields are conservative.
+\end{problem}
+% Source PDF 184
+\origpage{175}%
+\begin{problem}{7.6.2}
+Test each of the following fields to see if it is conservative: (i) $\vect{W}=\vect{i}y\sin x+\vect{j}\cos y$, (ii) $\vect{W}=\vect{i}2xy^3+\vect{j}3y^2x^2$, (iii) $\vect{W}=\vect{i}\sin x+\vect{j}\cos y$, (iv)$\vect{W}=\vect{i}\cosh x\cosh y+\vect{j}\sinh x\sinh y$.
+\end{problem}
+
+We saw that the vector field $\del\phi$ is conservative. \emph{The converse is also true: if a field is conservative, it may be written as a gradient of some scalar field.} The corresponding scalar field is not unique: given one member, we can generate a whole family by adding a constant without changing the gradient. To find any one member of this family corresponding to a given conservative field $\vect{W}$, pick some point 1 and set $\phi(1)=0$. Assign to $\phi$ at any other point $\vect{r}$ the value
+\begin{equation}
+\phi(\vect{r})=\int_1^{\vect{r}}\vect{W}\cdot \vect{dr} \eqn{7.6.12}
+\end{equation}
+where the path connecting 1 and $\vect{r}$ is arbitrary. If you change the upper limit infinitesimally, you will see from the integral that $d\phi=\vect{W}(\vect{r})\cdot \vect{dr}$. But this must equal $\del\phi(\vect{r})\cdot \vect{dr}$. It follows that $\vect{W}=\del\phi$ as promised.
+
+As mentioned earlier, in classical mechanics if $\vect{F}$ is a force field, the work done by $\vect{F}$ is given by its line integral between the starting and ending points of some path. If the work done is path-independent, the force is conservative and the corresponding $-\phi$ is called the \emph{potential} corresponding to the force. (The minus sign in the definition is merely a matter of convention.)
+
+Suppose you are asked to find the line integral of
+\[
+\vect{F}=\vect{i}(\cos x\cos y)-\vect{j}(\sin x\sin y)
+\]
+between the origin and the point $(\pi/4,\pi/4)$ along the curve $y=x^2$.\ednote{The curve $y=x^2$ does not pass through $(\pi/4,\pi/4)$. This does not matter for the result, which depends only on the end points.} You could do what we did earlier, i.e., parametrize the curve in terms of some $t$, and do the integral. But a better way would be to observe that $\vect{F}$ is curl free. It is therefore the gradient of some $\phi$. Rather than use Eqn.~\er{7.6.12}, we can easily guess that $\phi=\sin x\cos y$. In that case, by Eqn.~\er{7.5.15},
+\begin{equation}
+\int_{0,0}^{\pi/4,\pi/4}\vect{F}\cdot \vect{dr}=\left.\sin x\cos y\right|_{0,0}^{\pi/4,\pi/4}=\frac{1}{2}. \eqn{7.6.13}
+\end{equation}
+
+Here is an illustration of what you must do if you cannot guess the scalar field. Consider $\vect{W}=\vect{i}2xy^2+\vect{j}2x^2y$ which is given to be a conservative field. To find the potential (up to a constant) we need to evaluate
+\begin{equation}
+\phi(x,y)=\int_{0,0}^{x,y}(\vect{i}2\bar{x}\bar{y}^2+\vect{j}2\bar{x}^2\bar{y})\cdot(\vect{i}\,d\bar{x}+\vect{j}\,d\bar{y}) \eqn{7.6.14}
+\end{equation}
+along any path connecting the origin and the point $(x,y)$. (We are calling the dummy variables $(\bar{x},\ \bar{y})$ since $(x,\ y)$ stand for the end points.) Let us choose the straight line path:
+\begin{equation}
+\bar{x}(t)=tx\qquad\bar{y}(t)=ty\qquad(0\leq t\leq1). \eqn{7.6.15}
+\end{equation}
+% Source PDF 185
+\origpage{176}%
+Thus
+\begin{equation}
+\phi(x,y)=\int_0^1(\vect{i}2xy^2t^3+\vect{j}2x^2yt^3)\cdot(\vect{i}x\,dt+\vect{j}y\,dt)=\int_0^1(4x^2y^2t^3)\,dt=x^2y^2, \eqn{7.6.16}
+\end{equation}
+which you may verify is correct. Note that although we know $\phi$ only up to an additive constant, the \emph{difference} in $\phi$ between two points is free of any ambiguity since the constant drops out. Thus the line integral of $(\vect{i}2xy^2+\vect{j}2x^2y)$ between any two points is given by the difference of $x^2y^2$ between those points.
+\begin{problem}{7.6.3}
+(i) Calculate the work done by $\vect{F}=2xy\vect{i}+x^2\vect{j}$ along the straight line path from the origin to the point $(1,1)$. (ii) Repeat using a path that goes from the origin to $(1,0)$ and then straight up. (iii) Can this force possibly be conservative? (iv) If yes, find the corresponding potential by inspection.
+\end{problem}
+\begin{problem}{7.6.4}
+Let $\vect{F}=3x^2y\vect{i}+x^3\vect{j}$. (i) Find its line integral on the curve $y=x^2$ between the origin and the point $(1,1)$. (ii) Show that $\vect{F}$ can be the gradient of some scalar and find the latter by inspection. Use this information to regain the result for the line integral.
+\end{problem}
+\begin{problem}{7.6.5}
+Let $\vect{W}=\vect{i}x+\vect{j}xy$. Evaluate its line integral around a unit square with its lower left vertex at the origin and edges parallel to the axes. Can this be the gradient of some scalar?
+\end{problem}
+\begin{problem}{7.6.6}
+If $u+iv$ is an analytic function, show that the curves of constant $u$ intersect the curves of constant $v$ orthogonally at each point. (Bring in the gradient to solve this.) For the case $f(z)=z^2$, sketch the curves of constant $u$ and $v$ and check this claim.
+\end{problem}
+
+We would now like to extend Green's Theorem to three dimensions. So we ask what the circulation is around a tiny contour $C=\partial S$ which bounds a tiny area suspended in three dimensions. Let us begin by returning to the tiny rectangle in the $x-y$ plane bounded by a contour $C$ running counterclockwise. The infinitesimal area vector corresponding to this is
+\begin{equation}
+\vect{dS}=\vect{k}\,dx\,dy. \eqn{7.6.17}
+\end{equation}
+Since the circulation around this loop was $\left(\pd{W_y}{x}-\pd{W_x}{y}\right)dx\,dy$, it is natural to think of this as the dot product of $\vect{dS}=\vect{k}\,dx\,dy$ with a vector whose $z$-component is $\left(\pd{W_y}{x}-\pd{W_x}{y}\right)$. The complete vector, called the \emph{curl of} $\vect{W}$, is
+% Source PDF 186
+\origpage{177}%
+defined as follows:
+\begin{equation}
+\del\times\vect{W}=\vect{i}\left(\pd{W_z}{y}-\pd{W_y}{z}\right)+\vect{j}\left(\pd{W_x}{z}-\pd{W_z}{x}\right)+\vect{k}\left(\pd{W_y}{x}-\pd{W_x}{y}\right). \eqn{7.6.18}
+\end{equation}
+Notice the cyclic fashion in which the indices run. The $i$-th component of the curl is the $j$-th derivative of the $k$-th component of the field minus the other cross derivative. To get the $j$-th component, move all the indices up by one notch cyclically: $i\to j\to k\to i$. To get the $k$-th component do this one more time. Thus we say that for a tiny loop we considered,
+\begin{equation}
+\oint\vect{W}\cdot \vect{dr}=\del\times\vect{W}\cdot \vect{dS}. \eqn{7.6.19}
+\end{equation}
+The beauty of writing the result in vector notation is that this formula works for an area not necessarily in the $x-y$ plane. This is because a dot product of two vectors, depending as it does only on rotationally invariant quantities such as the lengths or angles between vectors, is invariant under a rotation of axes. If we therefore rotate our axes so that the tiny patch in the old $x-y$ plane has some general orientation now, the circulation will still be given by the dot product of the area and the curl, though both would have different components now. Thus we come to the general result that
+\begin{statement}
+The circulation of $\vect{W}$ around a tiny loop bounding an area $\vect{dS}$ is $\del\times\vect{W}\cdot \vect{dS}$.
+\end{statement}
+
+To see if this formula is indeed correct, you can look at infinitesimal loops in the other two planes, as indicated in the following exercise. If you want to know how exactly it works for a loop in some arbitrary direction, you must work out Problem (\probr{7.6.8}.). It will help you understand in what sense an area not along the principal planes, (or an area vector not along one of the axes), is a sum of areas (or area vectors) along the principal planes (axes).
+\begin{problem}{7.6.7}
+By considering the circulation around loops in the other two planes confirm the correctness of the other two components of the curl.
+\end{problem}
+\begin{problem}{7.6.8}
+This exercise will give you a feeling for how many of the above ideas regarding areas as vectors really work in detail. Consider a planar area in the first octant ($x>0,y>0,z>0$) that cuts the three axes at the points $(a,0,0)$, $(0,a,0)$, and $(0,0,a)$. Sketch it and show its area is
+\begin{equation}
+A=\frac{\sqrt{3}a^2}{2}. \eqn{7.6.20}
+\end{equation}
+% Source PDF 187
+\origpage{178}%
+Choose the area vector to point away from the origin. Given that the area vector points in a direction that is an equal admixture of the three unit vectors and has the above magnitude, show
+\begin{equation}
+\vect{A}=\frac{a^2}{2}(\vect{i}+\vect{j}+\vect{k}). \eqn{7.6.21}
+\end{equation}
+Imagine now integrating a vector $\vect{W}$ counterclockwise around this area. Show through a sketch that this contour is the sum of three contours: one in the $x-y$ plane, one in the $y-z$ plane and one in the z-x plane. (Hint: The area in the x-y plane is bounded by the two axes and the line $x+y=a$.) Show that the vectors corresponding to the areas bound by these contours are precisely $\frac{a^2}{2}\vect{i}$, $\frac{a^2}{2}\vect{j}$ and $\frac{a^2}{2}\vect{k}$ so that Eqn.~\er{7.6.21} is an expression of this equivalence. Now show that the circulation around each of these three areas is given by the three terms in the dot product in Eqn.~\er{7.6.19}.
+\end{problem}
+
+There is an analogy between the gradient and curl. The former gives the magnitude and direction of the greatest range of change (per unit displacement) of the scalar field and the latter gives the magnitude and direction of the greatest circulation per unit area of the vector field. At each point if you compute $\del\phi$, you know that that is the direction in which the rate of change is a maximum, given by $|\del\phi|$. If you move in any other direction, the rate of change will be diminished by the cosine of the angle between $\del\phi$ and the displacement vector. Likewise, if you know $\del\times\vect{W}$ at some point, you know that the circulation per area will be greatest around a loop that lies in the plane perpendicular to $\del\times\vect{W}$ (i.e., the area vector is parallel to $\del\times\vect{W}$)and that the circulation will equal the product of the area and $|\del\times\vect{W}|$. The circulation around any other differently oriented area will be reduced by the cosine of the angle between the area vector and $\del\times\vect{W}$.
+
+Let us take one more look at Eqn.~\er{7.6.19}. It says that the circulation around a tiny loop is the product of the area of the loop times the component of curl parallel to the area vector. \emph{Conversely, the component of curl in any direction is the circulation per unit area in a plane perpendicular to that direction.}
+
+Consider now a surface $S$ in three dimensions. For definiteness imagine this is a hemisphere. The boundary $C=\partial S$ of this surface is the equator. If we now tile the hemisphere with little areas it follows that the circulation around the equator is the sum of circulations around the tiles, as shown in Fig.~\fr{7.9} (Only a few representative tiles are shown.)
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-09}
+  \figcaption{7.9}{An example of Stokes' Theorem. The line integral of a vector field along the equator of the hemisphere is the sum of line integrals around the plaquettes that tile it. The latter sum becomes the surface integral of the curl in the limit of vanishingly small plaquettes.}
+\end{figure}
+
+Since the latter are given by Eqn.~\er{7.6.19} we obtain
+\begin{equation}
+\oint_{C=\partial S}\vect{W}\cdot \vect{dr}\simeq\sum_{\text{tiles}}\del\times\vect{W}\cdot \vect{dS}. \eqn{7.6.22}
+\end{equation}
+% Source PDF 188
+\origpage{179}%
+We do not use the equality sign since as long as the tiles are of finite size, the contour can only be approximated by the tiles and the question of where in each tile to evaluate the various derivatives will plague us. However if we consider the limit of infinitely many tiles of vanishing size, the result becomes exact. In this limit the right-hand side becomes the \emph{surface integral} of $\del\times\vect{W}$ over the surface $S$ and
+\begin{equation}
+\oint_{C=\partial S}\vect{W}\cdot \vect{dr}=\int_S\del\times\vect{W}\cdot \vect{dS} \eqn{7.6.23}
+\end{equation}
+which is called \emph{Stokes' Theorem.}
+
+Thus Green's Theorem is Stokes' Theorem restricted to the plane. Note that Stokes' Theorem relates the line integral of a vector around a \emph{closed loop} to the surface integral of its curl over \emph{any} surface bounded by the closed loop. There is no Stokes' Theorem for the line integral over an open curve $P_{12}$ with boundaries 1 and 2.
+
+Note also that for a general vector field, the surface integral can depend on the details of the surface given a fixed boundary. On the other hand, if the vector field is the curl of another vector field, the answer depends on just the boundary $C=\partial S$. This should remind you of line integrals of vector fields that are generally sensitive only to the path, but depend only on the boundary (end points) of the path when the vector field is a gradient. We shall have more to say on this later.
+
+Let us consider two examples of Green's Theorem. Suppose we want to integrate
+\begin{equation}
+\vect{F}=\vect{i}\ xy+\vect{j}\ x^2y \eqn{7.6.24}
+\end{equation}
+counterclockwise around some contour in the $x$-$y$ plane. The theorem tells us
+\begin{equation}
+\oint\vect{F}\cdot \vect{dr}=\iint dx\,dy\left(\pd{(x^2y)}{x}-\pd{(xy)}{y}\right)=\iint dx\,dy(2xy-x). \eqn{7.6.25}
+\end{equation}
+Say the contour is a unit square \emph{centered} at the origin. Then the double integral is zero since the functions being integrated are odd in $x$ or $y$ or both.
+% Source PDF 189
+\origpage{180}%
+Consider then a unit square in the first quadrant, with its lower left-hand corner at the origin. In that case
+\begin{equation}
+\iint dx\,dy(2xy-x)=\int_0^1dx\int_0^1dy(2xy-x)=\frac{1}{2}\bigl(x^2\big|_0^1\,y^2\big|_0^1-x^2\big|_0^1\bigr)=0 \eqn{7.6.26}
+\end{equation}
+where we get zero due to a cancellation between the two terms. Had the square been of side two, the result would have been
+\begin{equation}
+\frac{1}{2}\bigl(x^2\big|_0^2\,y^2\big|_0^2-x^2\big|_0^2\bigr)=6. \eqn{7.6.27}
+\end{equation}
+
+As the second example consider the two dimensional field $\vect{F}=2xy^2\vect{i}+x^2\vect{j}$ whose curl was $2x-4xy$. (See Eqn.~\er{7.6.10} in the worked example.) Since the curl is nonzero, not only do we know the answer is path-dependent, we can also relate the difference (in the line integral) between any two paths to the surface integral of the curl over the area trapped between the paths. Let us recall that the line integral was 1 if we went along the $x$-axis to $(1,0)$ and then up to $(1,1)$, while it was equal to $5/6$ if one went along $x=y$. It follows that if we went to $(1,1)$ along the first route and \emph{came back} along the second, the contribution from this closed counter-clockwise path would be $1-5/6=1/6$. Let us verify that this is indeed what we get by integrating the curl within the triangular region between the paths:
+\begin{equation}
+\int_0^1dx\int_0^xdy[2x-4xy]=\frac{2}{3}-\frac{1}{2}=\frac{1}{6}. \eqn{7.6.28}
+\end{equation}
+\begin{problem}{7.6.9}
+Recall that the line integral of $\vect{F}=2xy^2\vect{i}+x^2\vect{j}$ between the origin and $(1,1)$ was equal to 1 along paths that first went up and then to the right and vice versa. Integrate the curl over the region in question and reconcile this fact with Green's Theorem. Suppose we go to $(0,1)$, then straight up to $(1,1)$ and back along $x=y^2$. From the worked example (in the introduction to line integrals) deduce what we get for this path. Reconcile with Green's Theorem by integrating the curl over the appropriate area. Finally reconcile the fact that the line integral has the same value on paths $y=x^2$ and $x=y^2$ by integrating the curl in the region between the two curves.\ednote{The path that goes ``straight up to $(1,1)$'' must start from $(1,0)$, not $(0,1)$. Moreover the line integral equals $5/6$ along $y=x^2$ but $13/15$ along $x=y^2$ (Eqn.~\er{7.4.10}); it is on $y=x^2$ and $y=x$ that it has the same value.}
+\end{problem}
+\begin{problem}{7.6.10}
+Show that the line integral of $\vect{W}=-\frac{1}{2}(y-\frac{1}{2}\sin2y)\vect{i}+x\cos^2y\,\vect{j}$ counterclockwise around a circle of radius $\pi$ centered at the point $(x=e,y=e^\pi)$ equals $\pi^3$.
+\end{problem}
+\begin{problem}{7.6.11}
+(i) Find the work done by the force $\vect{F}=\vect{i}x+\vect{j}y$ as one moves along the semicircle of radius 2 centered at the origin starting from $(1,0)$ and
+% Source PDF 190
+\origpage{181}%
+ending at $(-1,0)$.\ednote{These points lie on the semicircle of radius 1; for radius 2 they would be $(2,0)$ and $(-2,0)$. The answer is the same.} (ii) How much work is done in returning to the starting point along the diameter? (iii) What does all this suggest about the force? Verify your conjecture.
+\end{problem}
+\begin{problem}{7.6.12}
+Show that the area enclosed by a counterclockwise curve $C$ in the plane is given by $\frac{1}{2}\oint_C(x\,dy-y\,dx)$.
+\end{problem}
+\begin{problem}{7.6.13}
+Evaluate $\oint(y\,dx-x\,dy)$ clockwise around the circle $(x-2)^2+y^2=1$, any way you want.
+\end{problem}
+\begin{problem}{7.6.14}
+Show that the line integral of $\vect{F}=\vect{i}2y+\vect{j}x+\vect{k}z^2$ from the origin to $(1,1,1)$ along the path $x^2+y^2=2z$, $x=y$ is $\frac{11}{6}$. Visualize the path and parametrize it using $x$. Repeat the integral along the straight line joining the points. Show that this vector field is not curl free. How do we reconcile this with the above two results?
+\end{problem}
+\begin{problem}{7.6.15}
+Evaluate $\oint((x-2y)\,dx-x\,dy)$ around the unit circle first as a parametrized line integral and then by the use of Green's theorem and show that it equals $\pi$.
+\end{problem}
+
+\subsection{Curl in other coordinate systems}\label{sec:7.6.1}
+Let us say $u_1,u_2,u_3$ are three orthogonal coordinates, such as the spherical coordinates. Let $h_1,h_2,h_3$ be the scale factors that convert the differentials $du_i$ to distances. The curl can then be written as follows:
+\begin{equation}
+\del\times\vect{W}=\vect{e}_1\frac{1}{h_2h_3}\left[\pd{(W_3h_3)}{u_2}-\pd{(W_2h_2)}{u_3}\right]+\text{\emph{et cycl.}} \eqn{7.6.29}
+\end{equation}
+Let us try to understand this. Consider the component of curl along $\vect{e}_1$. This is given by the circulation per unit area on a loop that lies in the plane spanned by coordinates $u_2,u_3$. Consider the roughly rectangular loop bounded by the lines $u_2,u_2+du_2,u_3,u_3+du_3$. By pairing together line integrals along opposite edges, we will get as in cartesian coordinates,
+\begin{equation}
+\text{circulation}=\left[\pd{W_3h_3}{u_2}-3\leftrightarrow2\right]du_2\,du_3, \eqn{7.6.30}
+\end{equation}
+% Source PDF 191
+\origpage{182}%
+where the scale factors multiply $W_i$ because the corresponding infinitesimal line elements are $h_i\,du_i$. We must then divide this by the area of the loop, $h_2\,du_2\,h_3\,du_3$, to get the curl.
+\begin{problem}{7.6.16}
+Write the expression for the curl in two dimensional polar coordinates, spherical and cylindrical coordinates.
+\end{problem}
+\begin{problem}{7.6.17}
+Consider once again $\oint((x-2y)\,dx-x\,dy)$ around the unit circle from Problem(\probr{7.6.15}.). Given that this is the line integral of a vector field, extract the vector field in cartesian coordinates and then express it in polar coordinates. (Start by writing down $\vect{i}$ and $\vect{j}$ in terms of $\vect{e}_r$ and $\vect{e}_\theta$.) Now do the line integral in polar coordinates. Check using Green's theorem in polar coordinates. Repeat for the following: $\oint(xy\ dx+x\ dy)$ counter-clockwise around the unit circle centered at the origin.
+\end{problem}
+
+\section{The Divergence of a Vector Field}\label{sec:7.7}
+Imagine a closed surface $S$ which is the boundary of some volume $V$: $S=\partial V$. Our goal is now to compute the surface integral of $\vect{W}$ over $S$. Imagine filling the volume $V$ with tiny parallelepipeds, called cubes to save space and avoid spelling mistakes. (If they are infinitesimal, they can fill any shape.) Each cube has its area vector pointing outward on each face. Thus adjacent faces of neighboring cubes have their area vectors oppositely directed. Suppose we know how to compute the surface integral over any such tiny cube. Then we can express the surface integral over $S$ as the sum of surface integrals over the tiny cubes that fill it. The reason is just like in Stokes' Theorem. Consider any cube in the interior. \emph{Every one of its six faces is shared by some other cube. Consequently the surface integral over this cube is annulled by the contribution from these very same faces when considered as parts of the surrounding cubes.} The reason is clear: we are integrating the same vector field in the two cases, but with oppositely pointing normals: the outward pointing normal on our cube is inward pointing according to its neighbors. If the neighboring cubes themselves have other neighbors, they will experience a similar cancellation and all we will have in the end is the contribution from the exposed faces, i.e., the surface $S$.
+
+To summarize, the surface integral of the vector field over the closed surface $S$ is the sum of surface integrals over tiny cubes that fill the enclosed volume $V$ in the usual limit of infinite cubes of vanishing size. So our first job is to compute the surface integral over an infinitesimal cube shown in Fig.~\fr{7.10}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-10}
+  \figcaption{7.10}{The infinitesimal cube at the origin on whose faces we compute the surface integral.}
+\end{figure}
+
+% Source PDF 192
+\origpage{183}%
+It is centered at the origin (which is a convenience but not a necessity) and has linear dimensions $dx$, $dy$, and $dz$. Its surface is the union of six planar areas. Each is represented by a vector normal to the plane and pointing outward. Let us imagine that this cube is immersed in the vector field $\vect{W}$ and calculate the flux coming out of this cube by adding the flux on all six faces, i.e., do the surface integral of $\vect{W}$ over this cube. First imagine that $\vect{W}$ is constant. Then the total flux will vanish. This is because whatever we get from one face will be exactly canceled by the face opposite to it since the two normals are opposite in direction while the vector is constant. If the flux were indeed due to flow of particles, this would mean that whatever number flows into the cube from one face flows out of the opposite face. Thus, for us to get a nonzero flux, the field will have to be nonuniform.
+
+Consider two of the cube's faces that lie in the $y-z$ plane. Their areas are given by $\pm\vect{i}\,dy\,dz$, where the plus/minus signs apply to the faces with $x>0$ and $x<0$ respectively. (The area vectors point along the outward normals to the surface.) The flux for these two faces comes from just the $x$-component of $\vect{W}$ and is given by
+% Source PDF 193
+\begin{align}
+\Phi_{yz} &= \int_{x=dx/2}dy\,dz\left[W_x(dx/2,y,z)\right]-\int_{x=-dx/2}dy\,dz\left[W(-dx/2,y,z)\right] \notag\\
+ &= \origpage{184}\int dy\,dz\left[\pd{W_x}{x}\,dx\right] \eqn{7.7.1}\\
+ &= \pd{W_x}{x}\,dx\,dy\,dz, \eqn{7.7.2}
+\end{align}
+where\ednote{In the second integral of the display above, $W$ should read $W_x$.} in the first step we have approximated the change in $W_x$ by the first partial derivative times $dx$, and in the second step, used the fact that the integral of a function over an infinitesimal patch is the function times the area of the patch. Adding similar contributions from the other four faces we get
+\begin{equation}
+\oint_S\vect{W}\cdot \vect{dS}=\left(\pd{W_x}{x}+\pd{W_y}{y}+\pd{W_z}{z}\right)dx\,dy\,dz. \eqn{7.7.3}
+\end{equation}
+\emph{Notice how the cube makes a contribution proportional to its volume. This will ensure that as we increase the number of cubes, in the limit of vanishing cube size, their contribution will converge to the volume integral of the following function:}
+\begin{equation}
+\pd{W_x}{x}+\pd{W_y}{y}+\pd{W_z}{z}\equiv\del\cdot\vect{W} \eqn{7.7.4}
+\end{equation}
+called the \emph{divergence} of $\vect{W}$ and often pronounced ``div W'' where ``div'' rhymes with ``give.''
+
+\emph{By this definition the flux out of the infinitesimal cube or the surface integral over the cube is the volume integral of the divergence. Conversely, the divergence is the outgoing flux per unit volume.}
+
+As stated earlier, if we patch together many infinitesimal cubes, we can build a macroscopic volume $V$ whose boundary surface $S=\partial V$ is the union of the unshared or exposed faces. Thus
+\begin{equation}
+\oint_{S=\partial V}\vect{W}\cdot \vect{dS}=\int_V\del\cdot\vect{W}\,dx\,dy\,dz \eqn{7.7.5}
+\end{equation}
+where it is assumed that we have taken the limit of zero cube size. The above is called \emph{Gauss's Theorem.} Notice that the theorem relates the surface integral of a vector over a \emph{closed} surface to the integral of its divergence over the volume enclosed. An open surface, like a hemisphere, does not enclose a volume and there is no Gauss' Theorem for integrals over it.
+
+Note also another curious fact. In general the integral of a scalar over a solid volume $V$ cannot be reduced to an integral of anything over just its boundary surface $S=\partial V$. But if the integrand is the divergence of a vector field, this is possible. Notice once again the analogy to line integrals of gradients and surface integrals of curls both of which get contributions from the boundary. We shall return to this point.
+
+Let us now work out an example: the surface integral of
+\begin{equation}
+\vect{W}=\vect{i}x^3y+\vect{j}y^2x+\vect{k}z \eqn{7.7.6}
+\end{equation}
+% Source PDF 194
+\origpage{185}%
+over a unit cube centered at the origin as in Fig.~\fr{7.10}. We have already done this in the introduction to surface integrals and found the answer equals unity.
+
+If we use Gauss's theorem, the divergence is
+\begin{equation}
+\del\cdot\vect{W}=3x^2y+2xy+1 \eqn{7.7.7}
+\end{equation}
+from the three partial derivatives. So the surface integral equals
+\begin{equation}
+\int_{-1/2}^{1/2}dx\int_{-1/2}^{1/2}dy\int_{-1/2}^{1/2}dz(3x^2y+2xy+1)=1 \eqn{7.7.8}
+\end{equation}
+where only the third term contributes and the others vanish by symmetry.
+\begin{problem}{7.7.1}
+Find the divergence of $\vect{W}=\vect{i}\cos x+\vect{j}\sin z+\vect{k}z^2$.
+\end{problem}
+\begin{problem}{7.7.2}
+Consider the surface in Fig.~\fr{7.9} with a boundary at the equator. Slice a piece off the top at the Tropic of Cancer. Now the surface has two boundaries. Express the integral of the curl over this S to its boundaries by drawing little tiles again. Do the similar thing with Gauss' Theorem by considering a solid region with a piece scooped out of its insides so that it too has two boundaries. Pay attention to the signs of the two boundary contributions. Compare to the simple result
+\begin{equation}
+\int_1^2\del\phi\cdot \vect{dr}=\phi(2)-\phi(1), \eqn{7.7.9}
+\end{equation}
+where $1$ and $2$ are as usual short for $\vect{r}_1$ and $\vect{r}_2$, respectively.
+\end{problem}
+\begin{problem}{7.7.3}
+Find the surface integral of $\vect{W}=\vect{i}x^3y+\vect{j}y^2x+\vect{k}z$ over a unit cube centered at the origin, with edges parallel to the axes, by direct computation and by Gauss's Theorem. Use symmetries to save yourself some work.
+\end{problem}
+\begin{problem}{7.7.4}
+Find the surface integral of $\vect{W}=\vect{i}x\sin^2y+\vect{j}x^2+\vect{k}z\cos^2y$ over a sphere of radius $\pi$ centered at the point $(e,\pi^e,e^\pi)$.
+\end{problem}
+\begin{problem}{7.7.5}
+Show that the surface integral of $\vect{F}=\vect{i}y+\vect{j}x+\vect{k}z^2$ over a unit cube in the first octant with one of its corners at the origin and three of its edges aligned with the axes is unity, without using Gauss's theorem. Check the result using Gauss's theorem. Show likewise that if the closed surface is instead the upper hemisphere of a unit sphere and the $x-y$ plane, the answer is $\frac{\pi}{2}$, and check using Gauss's theorem. For the hemisphere, note that the unit radial vector can be written as $(\vect{i}x+\vect{j}y+\vect{k}z)/r$.
+\end{problem}
+
+% Source PDF 195
+\subsection{Divergence in other coordinate systems}\label{sec:7.7.1}
+\origpage{186}%
+The formula for divergence in any orthogonal system of coordinates is
+\begin{equation}
+\del\cdot\vect{W}=\frac{1}{h_1h_2h_3}\left[\pd{}{u_1}(W_1h_2h_3)+\pd{}{u_2}(W_2h_3h_1)+\pd{}{u_3}(W_3h_1h_2)\right]. \eqn{7.7.10}
+\end{equation}
+To see why this is correct, recall that the divergence is the flux per unit volume. Pairing the opposite faces of a cube-like object bounded by the level surfaces $u_1,u_1+du_1,u_2,u_2+du_2,u_3,u_3+du_3$, we see that the net contribution from the two opposite faces in the 2-3 planes is given by
+\[
+\pd{W_1h_2h_3}{u_1}\,du_1\,du_2\,du_3,
+\]
+where the scale factors now multiply $W_1$ because the area element that enters the flux calculation is $h_2\,du_2\,h_3\,du_3$. Finally when we add the contribution from the other four faces and divide by the volume element $h_1\,du_1\,h_2\,du_2\,h_3\,du_3$ we obtain Eqn.~\er{7.7.10}.
+\begin{problem}{7.7.6}
+(i) Find the surface integral of $\vect{F}=\vect{i}x+\vect{j}y+\vect{k}z$ over a sphere of radius $R$ centered at the origin without using Gauss's theorem. Check it using Gauss's theorem. Use the right set of coordinates. (ii) Repeat the calculation for the closed surface bounded by the upper hemisphere and the $x-y$ plane. (iii) Repeat for the case where the closed surface is a unit cube centered at the origin.
+\end{problem}
+\begin{problem}{7.7.7}
+Write down the expressions for curl, gradient and divergence in cylindrical and spherical coordinates.
+\end{problem}
+
+\section{Differential Operators}\label{sec:7.8}
+\begin{fineprint}
+\noindent Let us look at the formulae for curl and divergence in cartesian coordinates, Eqn.~(\ern{7.6.18}, \ern{7.7.4}). For example the divergence is
+\begin{equation}
+\del\cdot\vect{W}=\pd{W_x}{x}+\pd{W_y}{y}+\pd{W_z}{z}. \eqn{7.8.1}
+\end{equation}
+This looks like the dot product of the following object, called ``del''
+\begin{equation}
+\del=\vect{i}\pd{}{x}+\vect{j}\pd{}{y}+\vect{k}\pd{}{z} \eqn{7.8.2}
+\end{equation}
+% Source PDF 196
+\origpage{187}%
+with $\vect{W}$. Likewise the curl looks like the cross product of the two objects $\del$ and $\vect{W}$. (It is to be understood that the vector $\vect{W}$ always stands to the right so that the dot or cross product is a sum of various derivatives of the components of $\vect{W}$.)
+
+The object in Eqn.~\er{7.8.2} is an example of a \emph{vector differential operator.} We want to know what it means. Let us begin with an easier object, a differential operator
+\begin{equation}
+D\equiv\od{}{x}. \eqn{7.8.3}
+\end{equation}
+Clearly $D$ is not a number valued object. It looks like a derivative with its head cut off: what happened to the $f$ in $\od{f}{x}$? Here is an analogy. We all know what $\sin x$ means. It is a function, which gives us a definite number for any given $x$: the number in question is
+\begin{equation}
+\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots \eqn{7.8.4}
+\end{equation}
+But what meaning do we attach to just the expression ``$\sin$''? This is not a number valued object. On the other hand given an $x$, it will spit out a number as per the above formula. But even without the $x$, $\sin$ stands for a sequence of instructions that will be performed on the given $x$, namely the infinite sum shown above. The sequence of instructions coded under the name ``$\sin$'' is called an \emph{operator.} It needs an \emph{operand,} namely $x$ to yield a number. We say the operator $\sin$ acts on the operand $x$ to give the number $\sin x$.
+
+(As an aside let us recall that even in physics we sometimes split a single entity into two parts and at first we feel uneasy working with half the team. Take for example the electrostatic force between two charges separated by $\vect{e}_rr$ given by Coulomb's law:
+\begin{equation}
+\vect{F}=\frac{q_1q_2\vect{e}_r}{4\pi\varepsilon_0r^2} \eqn{7.8.5}
+\end{equation}
+where $\vect{e}_r$ is a unit vector going from point 1 to point 2 and $\varepsilon_0$ is a constant determined from electrostatic measurements. We then split this expression into two parts: an electric field
+\begin{equation}
+\vect{E}=\frac{q_1\vect{e}_r}{4\pi\varepsilon_0r^2} \eqn{7.8.6}
+\end{equation}
+due to charge $q_1$ at the location of charge $q_2$ which will cause charge $q_2$ to experience a force $q_2\vect{E}$ when placed there. Thus the field is a result of just one charge and it runs counter to the simpler notion that it takes two charges for anything to happen. The field is a force waiting to happen. But we give it a meaning even before the other charge is put there. To get a force out of the field, you have to introduce the other charge $q_2$.)
+
+The object $D$ is similar. \emph{Whereas $\sin$ takes in a number and spits out a number, $D$ takes in a function and spits out a function. The function it spits out is the derivative of the input function.} Thus
+\begin{equation}
+D\text{ acting on }f=\od{f}{x}. \eqn{7.8.7}
+\end{equation}
+Thus $D$ acting on the function $x^2$ gives the function $2x$; acting on the function $\sin x$ gives $\cos x$ and so on. One calls $D$ the \emph{derivative operator.} It is usually written as $\od{}{x}$ to make its action very transparent. You can use any symbol you like, but what it does is what it does: take the derivative of what you feed it.
+
+The derivative operator is a linear operator:
+\begin{equation}
+D(af(x)+bg(x))=aDf(x)+bDg(x). \eqn{7.8.8}
+\end{equation}
+That is to say, the action on a linear combination is the sum of the action on the pieces. By contrast, $\sin$ is not linear because $\sin(x+y)\neq\sin x+\sin y$. However if you were always going to let $x$ and $y$ be small, or if you were somehow restricted to small $x$ and $y$, then you could come to the conclusion that $\sin$ is a linear operator since then $\sin x\simeq x$ and $\sin(x+y)\simeq x+y$. Many relations in nature that are really nonlinear appear linear at first sight since experiments initially probe the situation in a limited range.
+
+% Source PDF 197
+\origpage{188}%
+The vector differential operator, ``del,'' in Eqn.~\er{7.8.2} is within our grasp now: acting on a scalar $\phi$ it gives a vector field $\del\phi$, acting on a vector field via a dot product, it gives a scalar, the divergence, while acting via the cross product, it gives another vector field, the curl.
+\begin{problem}{7.8.1}
+Can you define the operator $D^2$? Is it linear?
+\end{problem}
+\noindent The vector differential operator can be written in other orthogonal coordinate systems as
+\begin{equation}
+\del=\vect{e}_1\frac{1}{h_1}\pd{}{u_1}+\vect{e}_2\frac{1}{h_2}\pd{}{u_2}+\vect{e}_3\frac{1}{h_3}\pd{}{u_3}. \eqn{7.8.9}
+\end{equation}
+\end{fineprint}
+
+\section{Summary of Integral Theorems}\label{sec:7.9}
+Let us recall the three integral theorems established in the preceding pages:
+\begin{align}
+\int_{P_{12}}\del\phi\cdot \vect{dr} &= \phi|_{\partial P}=\phi(2)-\phi(1), \eqn{7.9.1}\\
+\int_S\del\times\vect{A}\cdot \vect{dS} &= \oint_{P=\partial S}\vect{A}\cdot \vect{dr}\text{ (Stokes' Theorem),} \eqn{7.9.2}\\
+\int_V\del\cdot\vect{A}\ dV &= \oint_{S=\partial V}\vect{A}\cdot \vect{dS}\text{ (Gauss's Theorem).} \eqn{7.9.3}
+\end{align}
+Note that in all three cases
+\begin{itemize}
+\item On the left-hand side some sort of derivative of a field is integrated over a one-, two-, or three-dimensional region.
+\item On the right-hand side is the contribution of the field from just the boundary of the region in question in the left hand side.
+\end{itemize}
+\noindent In general, the line, surface, and volume integrals will not receive their contribution from just the boundaries of the integration regions. This is so only for the gradient, curl, or divergence in the three respective cases shown above. It follows for these special fields that if the integration region on the left-hand side is over a region with no boundary, we will get zero. This will lead to some identities we discuss in the next section.
+
+\section{Higher Derivatives}\label{sec:7.10}
+So far we have computed some first-order derivatives of vector and scalar fields: $\del\phi$, $\del\cdot\vect{W}$ and $\del\times\vect{W}$. Let us move on to higher-order derivatives of
+% Source PDF 198
+\origpage{189}%
+fields. For example, we can explore the divergence of the curl or the gradient of a divergence and so on. We will examine a few second-order derivatives. We start with two that are identically zero:
+\begin{align}
+\del\times\del\phi &\equiv 0 \eqn{7.10.1}\\
+\del\cdot\del\times\vect{W} &\equiv 0, \eqn{7.10.2}
+\end{align}
+which you may easily verify by straightforward differentiation. All you will need is the equality of mixed partial derivatives: $f_{ij}=f_{ji}$, where $i,j=x,y$ \emph{or} $z$.
+\begin{problem}{7.10.1}
+Verify these identities.
+\end{problem}
+\noindent We can understand these identities in a deeper way. Consider the line integral of a gradient. It is the same on any two paths with the same end points since all the contribution comes from the end points. The fact that we get the same answer on two paths joining the same end points means that \emph{the difference,} the integral on a \emph{closed path} (obtained by going up one path and coming back counter to the other) is zero. But by Green's or Stokes' Theorems, the surface integral of the curl (of this gradient) had to vanish on the area bounded by this closed path. Since the paths and hence enclosed area were arbitrary, and could be infinitesimal, the integrand of the surface integral, which is the curl of the grad, had to vanish everywhere.
+
+Consider now the surface integral of a curl. It is the same on any two surfaces with the same boundary since the answer comes only from the boundary. In other words the \emph{difference} of the two surface integrals is zero. This difference is then a surface integral over a \emph{closed surface.} Let us make sure we understand the last point, by considering an example. Consider a unit circle on the $x-y$ plane, with its circumference running counterclockwise as seen from above the $x-y$ plane. It is the boundary of the unit disc in the plane and also of a unit hemisphere sitting above the $x-y$ plane. In computing surface integrals, we are instructed by the orientation of the loop to choose the outward normal on the hemisphere and the upward normal on the disc. In the difference of integrals, we will use the downward normal for the disc. The difference is then the surface integral over a closed surface formed by the hemisphere and disc, with all normals pointing outward. With this fact clear, we now use Gauss's Law to relate the integral over the closed surface of the curl to the integral of the divergence (of the curl) over the enclosed volume. Since this is to vanish for any closed volume, even an infinitesimal one, the divergence of the curl must vanish.
+
+% Source PDF 199
+\subsection{Digression on vector identities}\label{sec:7.10.1}
+\origpage{190}%
+\begin{fineprint}
+\noindent There is yet another way to understand these identities, another way that tells you the identities had to be true.\fn{This section is purely for your amusement.} As a prelude to this we require the following theorem stated without proof:
+\begin{center}
+\emph{The boundary of a boundary is zero.}
+\end{center}
+
+Here are some examples to illustrate this. Consider a path $P_{12}$ in the $x-y$ plane going from point 1 to point 2. Its boundaries are its end points. But the path itself is not the boundary of anything. But now, let the two extremities be brought together making it a closed curve. Two things have simultaneously happened:
+\begin{itemize}
+\item The path has become the boundary of a two dimensional region. (In two dimensions this region is unique. In three dimensions there are many surfaces bounded by this path. Think of the closed path as the rim of a butterfly net. As the net wiggles in three dimensions, that rim continues to be its boundary.)
+\item The path no longer has a boundary.
+\end{itemize}
+\noindent We summarize this by saying
+\begin{align}
+\text{If }P &= \partial S\text{ then} \eqn{7.10.3}\\
+\partial P=\partial\partial S &\equiv 0. \eqn{7.10.4}
+\end{align}
+
+Consider next the case of $S$, the butterfly net. It has a boundary $\partial S=P$, where $P$ is the rim. Shrink the boundary to a point. Two things happen now:
+\begin{itemize}
+\item The surface $S$ is now closed and is the boundary of a volume $V$: $S=\partial V$.
+\item The surface no longer has a boundary!
+\end{itemize}
+\noindent Once again we see
+\begin{align}
+\text{If }S &= \partial V\text{ then} \eqn{7.10.5}\\
+\partial S=\partial\partial V &\equiv 0. \eqn{7.10.6}
+\end{align}
+All these cases are summarized by one powerful identity:
+\begin{equation}
+\partial^2\equiv0. \eqn{7.10.7}
+\end{equation}
+If you want to go beyond our intuitive treatment of this result, you must look it up under the heading \emph{Homology.}
+
+It turns out that the identities Eqn.~(\ern{7.10.1},\ern{7.10.2}) are related to this identity. Let us begin with
+\begin{equation}
+\int_1^2\del\phi\cdot \vect{dr}=\phi(2)-\phi(1)\equiv\phi|_{\partial P} \eqn{7.10.8}
+\end{equation}
+(where 1 and 2 are short for $\vect{r}_1$ and $\vect{r}_2$ respectively) which states that the contribution to the integral comes entirely from the boundary of the region of integration. Let us now join the end points so as to obtain a closed path. Let $S$ be any surface with this closed path as its boundary. Once the path is closed, two things happen:
+\begin{itemize}
+\item The end point contribution is zero since there is no end point.
+\item We can now use Stokes' Theorem relating the line integral to the surface integral over the enclosed surface.
+\end{itemize}
+% Source PDF 200
+\noindent\origpage{191}%
+Thus
+\begin{align}
+\int_S(\del\times\del\phi)\cdot \vect{dS} &= \oint_{P=\partial S}\del\phi\cdot \vect{dr} \eqn{7.10.9}\\
+ &= \phi|_{\partial P=\partial\partial S\equiv0} \eqn{7.10.10}\\
+ &\equiv 0. \eqn{7.10.11}
+\end{align}
+Now $S$ is any surface with a boundary. We can take then a very tiny infinitesimal surface $\vect{dS}$ on which the vector field $(\del\times\del\phi)$ is essentially constant. In that case the surface integral is just $\del\times\del\phi\cdot \vect{dS}$. If this is to vanish \emph{for any orientation of the surface,} $(\del\times\del\phi)$ must itself vanish giving us the identity Eqn.~\er{7.10.1}.
+
+Consider next Stokes' Theorem
+\begin{equation}
+\int_S\del\times\vect{W}\cdot \vect{dS}=\oint_{P=\partial S}\vect{W}\cdot \vect{dr}, \eqn{7.10.12}
+\end{equation}
+where once again the entire contribution comes from the boundary of $\vect{S}$. Let us now shrink the boundary $P=\partial S$ to a point. This closes the surface and makes it the boundary of a volume $V$: $S=\partial V$. Evaluating the surface integral above using Gauss's Theorem we find
+\begin{align}
+\int_V\del\cdot\del\times\vect{W}\,dx\,dy\,dz &= \oint_{S=\partial V}\del\times\vect{W}\cdot \vect{dS} \eqn{7.10.13}\\
+ &= \oint_{P=\partial S=\partial\partial V\equiv0}\vect{W}\cdot \vect{dr} \eqn{7.10.14}\\
+ &\equiv 0. \eqn{7.10.15}
+\end{align}
+In the last step all we are saying is that the circulation on a closed surface (such as the surface of a sphere) must vanish since every tiny tile is fully surrounded by other tiles so that the contribution from any edge of any tile to the line integral is canceled by an adjoining tile with which it shares that edge.
+
+Since the volume integral must vanish for any volume, the integrand itself must vanish, giving us the identity Eqn.~\er{7.10.2}.
+
+To summarize, in Eqn.~\er{7.10.9} we are taking the surface integral of a curl (of a gradient). So the answer comes entirely from the boundary, as the line integral of the gradient. The line integral of the gradient once gives all its contribution at the boundary of the boundary, which is zero. In Eqn.~\er{7.10.13} we are doing this again. We are integrating the divergence (of a curl) over a volume. So the contribution comes from the boundary surface. But on the boundary we are integrating a curl, which gives all its contribution from the boundary of the bounding surface, which is zero.
+
+Notice that in Eqns.~(\ern{7.10.9}--\ern{7.10.11}) and Eqns.~(\ern{7.10.13}--\ern{7.10.15}) we start with the integral of a (scalar or vector) field that has been differentiated twice. At the first step we trade one derivative on the field for one $\partial$ acting on the integration region, giving its boundary. Then we do it again, trading one more derivative on the integrand for one more $\partial$ acting on the integration region. But this is one too many boundary operations, for two strikes and you are out in this game.
+
+The advantage of the last way of thinking about vector identities is that it is very general and applies to all kinds of manifolds in all dimensions.
+\end{fineprint}
+
+We now return to our study of higher-order operators.
+
+A second derivative that does not vanish and plays a significant role is called the \emph{Laplacian.} It is defined as follows:
+% Source PDF 201
+\origpage{192}%
+\begin{align}
+\del\cdot\del\phi &= \pdd{\phi}{x}+\pdd{\phi}{y}+\pdd{\phi}{z} \eqn{7.10.16}\\
+ &\equiv \nabla^2\phi. \eqn{7.10.17}
+\end{align}
+A function that obey
+\begin{equation}
+\nabla^2\phi=0 \eqn{7.10.18}
+\end{equation}
+is said to obey Laplace's equation, or to be a harmonic function. (Recall that the real and imaginary parts of analytic function are harmonic in two dimensions.) The differential operator
+\begin{equation}
+\nabla^2=\pdd{}{x}+\pdd{}{y}+\pdd{}{z} \eqn{7.10.19}
+\end{equation}
+is called the \emph{Laplacian.}
+
+By combining the expressions for gradient and divergence in other orthogonal systems, Eqns.~(\ern{7.5.19}, \ern{7.7.10}), we can obtain the Laplacian in other coordinates:
+\begin{equation}
+\nabla^2\phi=\frac{1}{h_1h_2h_3}\left[\pd{}{u_1}\left(\frac{h_2h_3}{h_1}\pd{\phi}{u_1}\right)+\pd{}{u_2}\left(\frac{h_3h_1}{h_2}\pd{\phi}{u_2}\right)+\pd{}{u_3}\left(\frac{h_1h_2}{h_3}\pd{\phi}{u_3}\right)\right]. \eqn{7.10.20}
+\end{equation}
+There are only two other second derivatives:
+\begin{align}
+&\del(\del\cdot\vect{W}), \eqn{7.10.21}\\
+&\del\times\del\times\vect{W}=\del(\del\cdot\vect{W})-\nabla^2\vect{W}. \eqn{7.10.22}
+\end{align}
+The first has no name and rarely comes up. The second equation is true in cartesian coordinates and will be invoked later in this chapter.
+\begin{problem}{7.10.2}
+Verify that there are no other second derivatives we can form starting with scalar and vector fields and the ``del'' operator.
+\end{problem}
+
+\section{Applications from Electrodynamics}\label{sec:7.11}
+\begin{fineprint}
+\noindent In this section we will discuss some ideas from electrodynamics that will illustrate how the ideas developed above arise naturally in physics.
+
+We begin with the flow of electric charge. Let $\rho$ be the density of charge and $\vect{v}$ its velocity at some point. First consider a wire along the $x$-axis and ignore the vectorial character of the velocity.\textsubscript{s}\ednote{The small ``s'' after the full stop is a stray character in the printed book.} The current through the wire, $I$, is given by the amount of charge
+% Source PDF 202
+\origpage{193}%
+crossing the cross section of the wire per unit time. By arguments given earlier in this chapter,
+\begin{equation}
+I=\rho vS \eqn{7.11.1}
+\end{equation}
+where $S$ is the cross-sectional area of the wire. The current density $j$ is given as the current per unit area and is given by
+\begin{equation}
+j=\rho v. \eqn{7.11.2}
+\end{equation}
+In general
+\begin{equation}
+\vect{j}=\rho\vect{v} \eqn{7.11.3}
+\end{equation}
+is the current density at a point where the charge density is $\rho$ and velocity is $\vect{v}$.
+
+Consider some volume $V$ bounded by a surface $S$. The total charge leaving the surface is given by the surface integral of $j$:
+\begin{equation}
+\text{charge leaving }W=\oint_S\vect{j}\cdot\vect{dS}. \eqn{7.11.4}
+\end{equation}
+Now it turns out\ednote{In Eqn.~\er{7.11.4} $W$ is a misprint for $V$, the volume bounded by $S$.} that the total charge in the universe is conserved, i.e., does not change with time. Furthermore, the conservation is local: we do not see charge disappear in one region and instantaneously reappear elsewhere. Instead we see a more detailed accounting: any charge decrease in a volume $V$ is accounted for by the flow out of that volume. Indeed without this local accounting of charge, its conservation is quite empty and unverifiable: if some charge is suddenly lost in our part of the universe, it is pointless to argue over whether this charge is really gone or hiding in some remote and inaccessible part of our universe. Using the fact that the total charge in $V$ is the volume integral of $\rho$, and the above equation for the flow out of $V$, we may express charge conservation as follows:
+\begin{align}
+\frac{\partial}{\partial t}\int_V\rho(x,y,z,t)\,d^3r &= -\oint_S\vect{j}\cdot\vect{dS} \eqn{7.11.5}\\
+ &= -\int_V\del\cdot\vect{j}\,d^3r\ \text{ (Gauss's Theorem)} \eqn{7.11.6}
+\end{align}
+where $d^3r$ is shorthand for $dx\,dy\,dz$ in this case and for whatever is the element of volume in other coordinate systems, such as $r^2\sin\theta\,d\theta\,d\phi$ in the spherical system.\ednote{The factor $dr$ is missing: the element of volume is $r^2\sin\theta\,dr\,d\theta\,d\phi$.} Since the volume in the above equation is arbitrary, the integrands on both sides must be equal, giving us
+\begin{equation}
+\frac{\partial}{\partial t}\rho(x,y,z,t)+\del\cdot\vect{j}=0, \eqn{7.11.7}
+\end{equation}
+which is called the \emph{continuity equation.} This equation also appears in other contexts such as fluid mechanics, where it expresses the conservation of matter.
+
+We now turn to Maxwell's electrodynamics. The cause of every field is the electric charge, at rest or in motion. The effect is also felt by the charges, at rest or in motion. But we see it as a two stage process: charges produce fields and fields lead to forces felt by charges. As mentioned earlier, the electrostatic force
+\begin{equation}
+\vect{F}=\frac{q_1q_2}{4\pi\varepsilon_0r^2}\vect{e}_r \eqn{7.11.8}
+\end{equation}
+between two static charges is seen as a two stage process: the first charge produces a field
+\begin{equation}
+\vect{E}=\frac{q_1}{4\pi\varepsilon_0r^2}\vect{e}_r \eqn{7.11.9}
+\end{equation}
+at the location of the second charge and this field causes a force on the second given by
+\begin{equation}
+\vect{F}=q_2\vect{E}. \eqn{7.11.10}
+\end{equation}
+
+% Source PDF 203
+\origpage{194}%
+Electric charges in motion also experience another force, called the magnetic force, which was discussed earlier. Thus the total force on a charge is given by the \emph{Lorentz force law:}
+\begin{equation}
+\vect{F}=q(\vect{E}+\vect{v}\times\vect{B}). \eqn{7.11.11}
+\end{equation}
+To find the electric and magnetic fields at a point, we first put a static charge there and measure the force (by measuring the acceleration times mass), giving us $\vect{E}$. Then we put moving charges with different velocities there and measure the force they feel to find out $\vect{B}$.
+\begin{problem}{7.11.1}
+Give a set of measurements that will determine $\vect{B}$.
+\end{problem}
+\noindent This then is one half of the story: how the charges respond to the fields. The other half specifies the relation between the fields and the charges that produce them.
+
+Let us begin with the electric field due to a static point charge $q$ at the origin in MKS units:
+\begin{equation}
+\vect{E}=\frac{q}{4\pi\varepsilon_0r^2}\vect{e}_r \eqn{7.11.12}
+\end{equation}
+where $\vect{e}_r$ is a unit radial vector. If we now calculate the flux of $\vect{E}$ over a sphere of radius $R$ we find
+\begin{align}
+\oint_S\vect{E}\cdot\vect{dS} &= \oint_S\frac{q}{4\pi\varepsilon_0R^2}\vect{e}_r\cdot\vect{e}_r\,dS \eqn{7.11.13}\\
+ &= \frac{q}{4\pi\varepsilon_0}\int_S\frac{R^2\,d\Omega}{R^2} \eqn{7.11.14}\\
+ &= \frac{q}{\varepsilon_0}, \eqn{7.11.15}
+\end{align}
+where we have used the fact that the infinitesimal area vector on a sphere of radius $r$ is everywhere radial and has a magnitude $r^2\sin\theta\,d\theta\,d\phi\equiv r^2\,d\cos\theta\,d\phi\equiv r^2\,d\Omega$, i.e.,
+\begin{equation}
+\vect{dS}=\vect{e}_r\,r^2\,d\cos\theta\,d\phi \eqn{7.11.16}
+\end{equation}
+and that
+\begin{equation}
+\int d\Omega=4\pi. \eqn{7.11.17}
+\end{equation}
+Observe that the surface integral of $\vect{E}$ due to the charge, $(q/\varepsilon_0)$, is independent of the radius of the sphere. If we increase the radius, the area grows quadratically but the field decays as the inverse square, exactly compensating. Indeed we will now argue that the answer is insensitive to any change of shape of the surface as long as it encloses the origin. Let us go back to Eqn.~\er{7.11.13} but no longer assume $S$ is a sphere. We find
+\begin{align}
+\oint_S\vect{E}\cdot\vect{dS} &= \oint_S\frac{q}{4\pi\varepsilon_0r^2}\vect{e}_r\cdot\vect{dS} \eqn{7.11.18}\\
+ &= \frac{q}{4\pi\varepsilon_0}\int_S d\Omega \eqn{7.11.19}\\
+ &= \frac{q}{\varepsilon_0}, \eqn{7.11.20}
+\end{align}
+where we have used the fact that $\vect{e}_r\cdot\vect{dS}$ is the projection of the area vector in the radial direction (or the projection of the plane of the area in the tangential directions) so that
+\[
+\vect{e}_r\cdot\vect{dS}/r^2=d\Omega.
+\]
+Thus the total flux is controlled only by the solid angle enclosed by the surrounding surface and independent of its detailed shape.
+
+% Source PDF 204
+\origpage{195}%
+All this sounds very much like Cauchy's Theorem: there an integral enclosing the pole told us about the residue of the pole and the answer was independent of the shape of the surrounding contour; here the surface integral tells us about the charge enclosed and is independent of the detailed shape of the surface. Even the proof is similar: there we began with a circle centered at the pole and slowly modified the contour, here we began with a sphere centered on the charge and slowly deformed it.
+
+What if the surface encloses two charges? The \emph{principle of superposition,} which is a physical (and not mathematical) principle based on experiment, tells us that the electric field due to two or more charges is the sum of the electric fields due to each one. It follows that the same goes for the surface integral of $\vect{E}$ due to a collection of charges. Thus we have the result:
+\begin{equation}
+\oint_{S=\partial V}\vect{E}\cdot\vect{dS}=\sum_{i\in V}\frac{q_i}{\varepsilon_0}. \eqn{7.11.21}
+\end{equation}
+We will now convert this macroscopic relation to a microscopic differential relation as follows. We express the surface integral on the left hand side in terms of the volume integral of the divergence using Gauss's Theorem and write the total charge in the right-hand side as the volume integral of the charge density to obtain:
+\begin{equation}
+\int_V\del\cdot\vect{E}\,d^3r=\int_V\frac{\rho}{\varepsilon_0}\,d^3r. \eqn{7.11.22}
+\end{equation}
+
+Equating the integrands on both sides since the result is true for any volume whatsoever, we obtain the first Maxwell equation:
+\begin{equation}
+\del\cdot\vect{E}=\frac{\rho}{\varepsilon_0}\quad\text{(Maxwell I)} \eqn{7.11.23}
+\end{equation}
+This equation tells us that if the electric field has a divergence anywhere it is due to the presence of charge: every charge is a source of radially outgoing $\vect{E}$ lines, i.e., a field with a divergence at the location of the charge. Note that in the radial field of a point charge, the divergence is nonzero only at the origin: any other surface not enclosing the origin will have as much flux entering it as leaving it. (What is the corresponding statement in the complex plane regarding a pole?)
+
+The integral form of Gauss's theorem
+\begin{equation}
+\oint_{S=\partial V}\vect{E}\cdot\vect{dS}=\int_V\frac{\rho}{\varepsilon_0}\,d^3r \eqn{7.11.24}
+\end{equation}
+is called Gauss's law in electrodynamics. Together with some symmetry arguments, it can be used to solve problems that would otherwise be very difficult. Consider first the electric field due to a ball of charge of radius $R$ and constant charge density $\rho$ at a distance $r>R$ from the center. Since we know from Coulomb's law the field due to a point charge, we can divide the sphere into tiny cubes each containing charge $\rho\,dx\,dy\,dz$, find the force due to each cell, and add all the contributions. This is very hard since each cube is a different distance from the point where we want the field and each cube contributes a vector that must be added to all the other vectors. Gauss's law allows to solve the problem as follows. We first argue that the field must be radial by symmetry: if there is a reason for it to swerve to one side, there is just as good a reason to swerve to the other, the spherically symmetric charge distribution allows no room for any kind of preference. Here is another way to see it. The radially outgoing field distribution has the feature that if I rotate the whole configuration around the origin, nothing changes. Suppose you came up with a configuration that looked different after a rotation. We would have a problem, since the charge distribution will look the same after the rotation and we will have a situation where the same distribution produces two different field configurations! Continuing, we also know the
+% Source PDF 205
+\origpage{196}%
+strength of the field can depend only on $r$. So we know $\vect{E}=\vect{e}_rf(r)$. Choosing as our surface a sphere of radius $r>R$, concentric with the charge distribution, we get
+\begin{align}
+\oint_{S=\partial V}\vect{E}\cdot\vect{dS} &= \oint_{S=\partial V}\vect{e}_rf(r)\cdot\vect{e}_r\,dS \eqn{7.11.25}\\
+ &= 4\pi r^2f(r) \eqn{7.11.26}\\
+ &= \int_V\frac{\rho}{\varepsilon_0}\,d^3r \eqn{7.11.27}\\
+ &= \frac{4\pi R^3}{3\varepsilon_0}\rho \eqn{7.11.28}
+\end{align}
+from which follows
+\begin{equation}
+f(r)=\frac{\frac{4\pi R^3}{3}\rho}{4\pi r^2\varepsilon_0}, \eqn{7.11.29}
+\end{equation}
+which is the field you would get if all the charge in the ball concentrated at the origin. You should convince yourself that
+\begin{itemize}
+\item The result can be generalized even if $\rho=\rho(r)$.
+\item If $\rho$ has angular dependence, so will $\vect{E}$ and given its integral over a sphere, we cannot work our way to the values at all points on it. Gauss's law gives us just one equation per surface and if only one thing is unknown about the field (such as its magnitude at some distance) it may be determined.
+\end{itemize}
+\begin{problem}{7.11.2}
+Consider an infinite wire along the $z$-axis with charge $\lambda$ per unit length. Give arguments for why the field will be radially outward and a function only of $\rho$, the axial distance to the wire in cylindrical coordinates. By considering a cylindrical surface of length $L$, coaxial with the wire, show that $\vect{E}=\vect{e}_\rho\frac{\lambda}{2\pi r\varepsilon_0}$.\ednote{The $r$ in the denominator is the axial distance, called $\rho$ in the rest of the problem.}
+\end{problem}
+\begin{problem}{7.11.3}
+Consider an infinite plane of charge with density $\sigma$ per unit area. By considering a cylinder that pierces the plane with axis normal to the plane, show that the field is perpendicular to it, has no dependence on distance from the plane and is of magnitude $E=\frac{\sigma}{2\varepsilon_0}$.
+\end{problem}
+\begin{problem}{7.11.4}
+Consider the radial field $\vect{E}=\frac{\vect{e}_r}{4\pi\varepsilon_0r^2}$. Show that its divergence is zero at any point other than the origin by using the divergence formula in spherical coordinates. Next calculate the surface integral on a sphere of radius $r$. Argue that if the divergence is zero at the origin as well Gauss's Theorem will be violated. Thus the divergence must be given by a function that has support only at the origin, but have so much punch there that its integral is finite. A function with this property is called \emph{Dirac delta function.} It is denoted by the symbol $\delta^3(\vect{r}-\vect{r}_0)$ and it has the following properties:
+\begin{align}
+\delta^3(\vect{r}-\vect{r}_0) &= 0\text{ for }\vect{r}\neq\vect{r}_0 \eqn{7.11.30}\\
+\int_{\vect{r}_0\in V}\delta^3(\vect{r}-\vect{r}_0)\,d^3r &= 1. \eqn{7.11.31}
+\end{align}
+Thus $\delta^3(\vect{r}-\vect{r}_0)$ is nonzero only at $\vect{r}_0$ but so singular there that its volume integral is unity. Express the divergence of $\vect{E}$ in this problem in terms of the Dirac delta functions. We shall return to a fuller study of this function in Chapter~\chr{9}.
+\end{problem}
+
+% Source PDF 206
+\origpage{197}%
+Consider next the magnetic field $\vect{B}$. It is an empirical fact that there are no magnetic charges producing radial magnetic fields. (How then do we have any magnetic fields? Because moving electric charges, i.e., currents, can produce a magnetic field. More on this shortly.) The absence of magnetic charges is expressed by the second Maxwell equation:
+\begin{equation}
+\del\cdot\vect{B}=0\quad\text{(Maxwell II)} \eqn{7.11.32}
+\end{equation}
+
+Now we ask about the magnetic field produced by currents. Consider an infinite wire carrying a current $I$ up the $z$-axis. In cylindrical coordinates, we can summarize the experiments by the equation
+\begin{equation}
+\vect{B}=\vect{e}_\phi\frac{\mu_0I}{2\pi\rho} \eqn{7.11.33}
+\end{equation}
+where $\mu_0$ is a constant determined by measuring magnetostatic (time-independent) phenomena. The line integral of $\vect{B}$ around a circle of radius $\rho$ (i.e., $\vect{dr}=\vect{e}_\phi\rho\,d\phi$) centered on the wire and lying in the $x-y$ plane is given by
+\begin{equation}
+\oint\vect{B}\cdot\vect{dr}=\int_0^{2\pi}\frac{\mu_0I\rho\,d\phi}{2\pi\rho}=\mu_0I. \eqn{7.11.34}
+\end{equation}
+
+Notice that the result is independent of the circle radius. Indeed it is independent of the detailed shape of the contour, as long as it encloses the $z$-axis.
+
+To see this, first deform the circle as follows (see Fig.~\fr{7.11}): within an interval $d\phi$, cut out the arc, pull it radially outward, rescaling it so it subtends the same angle at the center but forms a part of a circle of radius $\rho'>\rho$. Thus we first move along the old circle until we come to the modified sector, go radially outward from $\rho$ to $\rho'$, move along the new radius by $d\phi$, come in radially to the old radius, and continue as before. This change of contour does not change the line integral because the newly added radial segments are normal to the field (which is in the angular direction) while the increased radius on the curved section is exactly offset by the $1/\rho$ in the field strength. Once we can make such a blimp and get away with it, we can do it any number of times and deform the contour as long as it does not cross the wire.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-11}
+  \figcaption{7.11}{Ampere's Law for one current.}
+\end{figure}
+
+To see this another way, consider a general closed path lying in the $x-y$ plane and surrounding the wire. Decompose each segment $\vect{dr}$ into a radial part $\vect{e}_\rho\,d\rho$ and an angular part $\vect{e}_\phi\rho\,d\phi$. Only the angular part contributes to the line integral with $\vect{B}$:
+\begin{align}
+\vect{B}\cdot\vect{dr} &= \frac{\mu_0I\rho\,d\phi}{2\pi\rho} \eqn{7.11.35}\\
+% Source PDF 207
+\origpage{198}%
+ &= \frac{\mu_0I\,d\phi}{2\pi} \eqn{7.11.36}
+\end{align}
+and this is \emph{proportional to the angle subtended at the origin.} The total line integral is then sensitive only to the fact that the contour surrounds the origin and insensitive to its detailed shape.
+
+If several currents pierce the surface we can use the Principle of Superposition to add their fields, paying attention to the direction of flow to obtain
+\begin{equation}
+\oint\vect{B}\cdot\vect{dr}=\mu_0\sum I, \eqn{7.11.37}
+\end{equation}
+which is called \emph{Ampere's Law.}
+\begin{problem}{7.11.5}
+Can you find the field at the center of a single loop in the $x-y$ plane carrying a clockwise current $I$ using the integral theorem above?
+\end{problem}
+
+What if the loop is not planar? We can still break up $\vect{dr}$ into its components and only the component along $\vect{e}_\phi$ will contribute; this contribution will again be proportional to $d\phi$.
+
+Let us now use Stokes' Theorem on the left-hand side of Eqn.~\er{7.11.37} and write the currents on the right hand side as the integral of the current density to obtain
+\begin{equation}
+\int_S(\del\times\vect{B})\cdot\vect{dS}=\mu_0\int_S\vect{j}\cdot\vect{dS}. \eqn{7.11.38}
+\end{equation}
+Notice that $S$ is not a unique surface, it is any surface with the loop as its boundary.
+
+Since the surface is arbitrary, we may equate the integrands to obtain
+\begin{equation}
+(\del\times\vect{B})=\mu_0\vect{j}. \eqn{7.11.39}
+\end{equation}
+This is however not a Maxwell equation since it is incorrect as it stands for situations which are not static. Consider an ac circuit with a capacitor, as shown in Fig.~\fr{7.12}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-12}
+  \figcaption{7.12}{The displacement current.}
+\end{figure}
+
+The current $I$ oscillates with time. So does $Q$, the charge on the capacitor, oscillate as per $I=dQ/dt$. Let us consider the line integral of $\vect{B}$ around a contour $C$ that lies in a plane that cuts the wire just before it meets one of the capacitor plates. This must equal the surface integral of $\del\times\vect{B}=\mu_0\vect{j}$ on \emph{any} surface with the loop as its boundary. First consider a surface $S$ on the plane just alluded to. Since the wire passes through it, $\vect{j}$ is nonzero on this surface and makes a contribution that equals the line integral. Imagine now pulling the surface out of the plane (keeping the boundary fixed at the original loop) until it passes between the plates of the capacitor and becomes the surface $S'$. Note that still $\partial S'=C$. Now no $\vect{j}$ passes this surface! Yet the line integral is the line integral and does not care about what surface you plan to use in Stokes' Theorem. It follows that Eqn.~\er{7.11.39} is
+% Source PDF 208
+\origpage{199}%
+incomplete, $(\del\times\vect{B})$ must equal $\mu_0\vect{j}$ plus an additional term $\mu_0\vect{W}$ which kicks in when you cross the region between the capacitor plates. Equation~\er{7.11.39} has another problem: it violates the continuity equation. If we take the divergence of both sides, the left vanishes identically, while the right does not. We will first address the latter problem by enforcing the continuity equation. Let us take the divergence of both sides of
+\begin{equation}
+\del\times\vect{B}=\mu_0\vect{j}+\mu_0\vect{W}. \eqn{7.11.40}
+\end{equation}
+The left-hand side vanishes identically so that the right-hand side must satisfy
+\begin{equation}
+\del\cdot\vect{j}+\del\cdot\vect{W}=0 \eqn{7.11.41}
+\end{equation}
+But we know
+\begin{align}
+\del\cdot\vect{j} &= -\pd{\rho}{t}\ \text{ continuity equation} \eqn{7.11.42}\\
+ &= -\frac{\partial\del\cdot\varepsilon_0\vect{E}}{\partial t}\ \text{ Maxwell I} \eqn{7.11.43}\\
+ &= -\del\cdot\pd{\varepsilon_0\vect{E}}{t} \eqn{7.11.44}
+\end{align}
+Comparing to Eqn.~\er{7.11.41} we learn that the choice
+\begin{equation}
+\vect{W}=\varepsilon_0\pd{\vect{E}}{t} \eqn{7.11.45}
+\end{equation}
+respects the continuity equation. The added term $\vect{W}=\varepsilon_0\frac{\partial\vect{E}}{\partial t}$ is called the \emph{displacement current} was put in by hand by Maxwell to arrive the correct equation
+\begin{equation}
+\del\times\vect{B}=\mu_0\vect{j}+\mu_0\varepsilon_0\pd{\vect{E}}{t}\quad\text{(Maxwell III)}. \eqn{7.11.46}
+\end{equation}
+While it is necessary that the Maxwell equation respect the continuity equation, we must also ensure that the displacement current, when integrated over $S'$ gives the same answer as $\vect{j}$ when integrated over $S$. To verify this you must calculate $\vect{E}$ between the capacitor plates as a function of the accumulated charge, and relate the latter to the current by the continuity equation. The details are relegated to the following exercise.
+\begin{problem}{7.11.6}
+Provide the missing steps in this verification. To make life easier, choose $S'$ so that it completely encloses the left plate and is planar and parallel to the plates between the plates. Assume $\vect{E}$ is perpendicular to the plates in this region and zero outside.
+\end{problem}
+\noindent The final Maxwell equation comes from Lenz's law which states that the line integral of the electric field (i.e., emf) around any closed loop equals minus the rate of change of the magnetic flux through it:
+\begin{equation}
+\oint_{C=\partial S}\vect{E}\cdot\vect{dr}=-\frac{\partial}{\partial t}\int_S\vect{B}\cdot\vect{dS}. \eqn{7.11.47}
+\end{equation}
+Using Stokes' Theorem on the left hand side, and equating integrands we get
+\begin{equation}
+\del\times\vect{E}=-\pd{\vect{B}}{t}\ \text{ (Maxwell IV)}. \eqn{7.11.48}
+\end{equation}
+Notice that taking the divergence of both sides, we run into no problems.
+
+Let us now look at the four Maxwell equations:
+\begin{alignat}{2}
+\del\cdot\vect{E} &= \frac{\rho}{\varepsilon_0} &\qquad&\text{Maxwell I,} \eqn{7.11.49}\\
+\del\cdot\vect{B} &= 0 &&\text{Maxwell II,} \eqn{7.11.50}\\
+\del\times\vect{B} &= \mu_0\vect{j}+\mu_0\varepsilon_0\pd{\vect{E}}{t} &&\text{Maxwell III,} \eqn{7.11.51}\\
+\del\times\vect{E} &= -\pd{\vect{B}}{t} &&\text{Maxwell IV.} \eqn{7.11.52}
+\end{alignat}
+% Source PDF 209
+\origpage{200}%
+All of classical electrodynamics is contained in these equations and the Lorentz force law Eqn.~\er{7.11.11}. Our main focus has been on the fact that vector calculus is the natural language to express these equations, just as calculus is the natural language to use to describe Newton's laws.
+
+Vector calculus also helps us solve these equations. We will look at it at two levels of detail. First you will be given some instant gratification for plodding through all this vector calculus by showing how we can unearth a remarkable consequence of Maxwell's equations. Consider them in free space, where all charges and currents vanish. Take the curl of the third equation to get
+\begin{align}
+\del\times\del\times\vect{B} &= \mu_0\varepsilon_0\del\times\pd{\vect{E}}{t} \eqn{7.11.53}\\
+\del(\del\cdot\vect{B})-\nabla^2\vect{B} &= -\mu_0\varepsilon_0\pdd{\vect{B}}{t} \eqn{7.11.54}\\
+\mu_0\varepsilon_0\pdd{\vect{B}}{t}-\nabla^2\vect{B} &= 0, \eqn{7.11.55}
+\end{align}
+where we have recalled Eqn.~\er{7.10.22} and the other Maxwell equations. An identical equation exists for $\vect{E}$.
+\begin{problem}{7.11.7}
+Derive the corresponding equation for $\vect{E}$.
+\end{problem}
+\noindent Equation~\er{7.11.55} has the form well-known in classical physics, called the wave equation. For example if a string of length $L$, the points in which are labeled by $0\le x\le L$, vibrates from its equilibrium position by an amount $\psi(x,t)$ at time $t$, then $\psi$ obeys the wave equation
+\begin{equation}
+\frac{1}{v^2}\pdd{\psi}{t}-\pdd{\psi}{x}=0 \eqn{7.11.56}
+\end{equation}
+$v$ being the velocity of propagation. Thus Maxwell was able to deduce that electromagnetic waves exist in free space and that can travel with a velocity
+\begin{equation}
+v=\frac{1}{\sqrt{\mu_0\varepsilon_0}}. \eqn{7.11.57}
+\end{equation}
+Great excitement followed when the numbers were put in for $\mu_0$ and $\varepsilon_0$ and one obtained
+\begin{equation}
+v=\frac{1}{\sqrt{8.85419\cdot10^{-12}\cdot4\pi\cdot10^{-7}}}=2.997925\cdot10^8\text{ m/s} \eqn{7.11.58}
+\end{equation}
+the velocity of light! Thus light and electromagnetic waves were probably the same! (This was confirmed soon.) This is one of the finest illustrations of how, when we condense our experiments into equations and go on to solve the latter, some \emph{physical} predictions emerge from the \emph{mathematics.} In other words, once we write down the Maxwell equations, by fiddling with charges and wires etc., it is a purely mathematical consequence (of vector calculus, which you have just learned) that there exist in this theory waves traveling at the speed of light.
+
+We now return for a second look at the solution of Maxwell's equations to find further applications of vector calculus. Look at number II. We know the divergence of the curl is identically zero. The converse is also true in three dimensional space (with no points excluded etc.): if the divergence of a field $\vect{B}$ is zero everywhere, we can find a vector $\vect{A}$ such that
+\begin{equation}
+\vect{B}=\del\times\vect{A}. \eqn{7.11.59}
+\end{equation}
+In physics literature $\vect{A}$ is called the \emph{vector potential.} The above equation has the same content as Maxwell II. If we feed this into Maxwell IV, we get
+\begin{equation}
+\del\times(\vect{E}+\pd{\vect{A}}{t})=0. \eqn{7.11.60}
+\end{equation}
+% Source PDF 210
+\origpage{201}%
+Now we use the converse of the other identity, that curl of a gradient is identically zero, to write
+\begin{equation}
+\vect{E}+\pd{\vect{A}}{t}=-\del\phi \eqn{7.11.61}
+\end{equation}
+where $\phi$ is called the \emph{scalar potential} and the minus sign in the right-hand side is conventional. The above equation is more commonly written as
+\begin{equation}
+\vect{E}=-\del\phi-\pd{\vect{A}}{t}. \eqn{7.11.62}
+\end{equation}
+It is obvious that $\vect{B}$ and $\vect{E}$ given by functions of the form Eqn.~(\ern{7.11.59}, \ern{7.11.61}) satisfy Maxwell II and IV identically, but the point is that this is the most general solution to these equations. So the idea is to say the electric and magnetic fields are derivatives of scalar and vector potentials as prescribed above (which takes care of Maxwell II and IV) and then go on to determine the potentials using the other two Maxwell equations.
+
+In looking for the potentials, we must be aware that they are not unique. That is to say, you can walk into a room and say this or that is the electric or magnetic field at a point (by watching the response of test charges and invoking the Lorentz force equation) but you cannot say this or that is the potential. The reason is that if $\vect{A}$ leads to a certain $\vect{B}$, so does $\vect{A}+\del\Lambda$ for any $\Lambda$, since the curl operation will kill the $\Lambda$ term identically. Likewise the scalar potential is also not unique. In general the electric and magnetic fields in Eqns.~(\ern{7.11.59}, \ern{7.11.61}) are insensitive to the change
+\begin{align}
+\vect{A} &\to \vect{A}+\del\Lambda \eqn{7.11.63}\\
+\phi &\to \phi-\pd{\Lambda}{t} \eqn{7.11.64}
+\end{align}
+called a \emph{gauge transformation.} It is beyond the scope of this book to show that using this freedom, the potentials can always be chosen (whatever be the fields) to obey the \emph{Lorentz gauge condition:}
+\begin{equation}
+\del\cdot\vect{A}+\mu_0\varepsilon_0\pd{\phi}{t}=0. \eqn{7.11.65}
+\end{equation}
+\begin{problem}{7.11.8}
+Show that even with this restriction the potentials are not unique, we can still perform the gauge transformation with $\Lambda$'s obeying\ednote{The sign in Eqn.~\er{7.11.66} should be a minus: Eqns.~\er{7.11.63}--\er{7.11.65} give $\nabla^2\Lambda-\mu_0\varepsilon_0\,\partial^2\Lambda/\partial t^2=0$.}
+\begin{equation}
+\nabla^2\Lambda+\mu_0\varepsilon_0\pdd{\Lambda}{t}=0 \eqn{7.11.66}
+\end{equation}
+\end{problem}
+\noindent Let us now solve Maxwell I and III in free space, away from charges. Writing the fields in terms of the potentials, we get from these two
+\begin{align}
+\del\cdot(-\del\phi-\pd{\vect{A}}{t}) &= 0 \eqn{7.11.67}\\
+\del\times\del\times\vect{A} &= \mu_0\varepsilon_0\frac{\partial}{\partial t}(-\del\phi-\pd{\vect{A}}{t}) \eqn{7.11.68}
+\end{align}
+If we now use the Lorentz gauge conditions and recall the identity Eqn.~\er{7.10.22}
+\begin{equation}
+\del\times\del\times\vect{A}=\del(\del\cdot\vect{A})-\nabla^2\vect{A} \eqn{7.11.69}
+\end{equation}
+we get two beautiful equations for the potentials:
+\begin{align}
+\mu_0\varepsilon_0\pdd{\phi}{t}-\nabla^2\phi &= 0. \eqn{7.11.70}\\
+\mu_0\varepsilon_0\pdd{\vect{A}}{t}-\nabla^2\vect{A} &= 0. \eqn{7.11.71}
+\end{align}
+\begin{problem}{7.11.9}
+Derive the equations for the potentials given above.
+\end{problem}
+\noindent As stated earlier, the aim of this chapter has not been so much to teach you electrodynamics, as to show you that the language of vector calculus you are learning here is the one chosen by nature to express some of her most basic laws.
+\end{fineprint}
+\section{Summary}\label{sec:7.12}
+% Source PDF 211
+\origpage{202}%
+The highlights of this chapter are as follows.
+\begin{itemize}
+\item Know the dot product, its definition in terms of components in an orthonormal basis and its properties such as linearity. Ditto for the cross product.
+\item If $\vect{r}(t)$ is a function of time then know that
+\begin{gather*}
+\vect{r}=\vect{i}x(t)+\vect{j}y(t)=\vect{e}_rr\\
+\od{\vect{r}}{t}=\vect{i}\dot{x}(t)+\vect{j}\dot{y}(t)=\vect{e}_r\dot{r}+r\omega\vect{e}_\theta,
+\end{gather*}
+which comes from using
+\[
+\vect{de}_r/dt=-\dot{\theta}\vect{e}_\theta=-\omega\vect{e}_\theta,
+\]
+Using\ednote{The minus signs in the last display are misprints: $d\vect{e}_r/dt=\dot{\theta}\vect{e}_\theta=\omega\vect{e}_\theta$, as the formula for $d\vect{r}/dt$ requires.} a similar formula for $\vect{de}_\theta/dt$ one can get a formula for the acceleration.
+\item The line integral of a vector field $\vect{F}(\vect{r})$ is defined as follows:
+\[
+\int_1^2\vect{F}(\vect{r})\cdot\vect{dr}=\lim_{n\to\infty}\sum_{i=1}^{n}\vect{F}(\vect{r}_i)\cdot\vect{dr}_i
+\]
+(where 1 and 2 are short for $\vect{r}_1$ and $\vect{r}_2$ respectively) and is found by parametrizing the path. The answer in general depends on the path and not just the end points. If the answer is path independent, the field is conservative. Equivalently
+\[
+\oint\vect{F}\cdot\vect{dr}=0
+\]
+for a conservative field.
+\item The surface integral of a vector field $\vect{V}(\vect{r})$ over a surface $S$ is defined as
+\[
+\int_S\vect{V}\cdot\vect{dS}=\lim_{i\to\infty}\sum_i\vect{V}(\vect{r}_i)\cdot\vect{dS}_i,
+\]
+where the infinitesimal areas $\vect{dS}_i$ have a magnitude equal to size of areas and direction perpendicular to plane of areas. (The sign is determined by the sense of arrows running around the edges.)
+\item
+% Source PDF 212
+\origpage{203}%
+The gradient $\del\phi$ enters as follows:
+\begin{gather*}
+d\phi=\pd{\phi}{x}dx+\pd{\phi}{y}dy+\pd{\phi}{z}dz\equiv\del\phi\cdot\vect{dr}\text{ where}\\
+\del\phi=\vect{i}\pd{\phi}{x}+\vect{j}\pd{\phi}{y}+\vect{k}\pd{\phi}{z},\text{ and}\\
+\vect{dr}=\vect{i}dx+\vect{j}dy+\vect{k}dz.
+\end{gather*}
+Since $d\phi=\del\phi\cdot\vect{dr}=|\del\phi||\vect{dr}|\cos\theta$, the gradient gives the direction of greatest rate of change and equals in magnitude that rate of change.
+\item The integral of the gradient is path independent:
+\[
+\int_1^2\del\phi\cdot\vect{dr}=\phi(2)-\phi(1)=\phi|_{\partial P},
+\]
+(where 1 and 2 are short for $\vect{r}_1$ and $\vect{r}_2$, respectively).
+\item In non-cartesian coordinates
+\[
+\del\phi=\sum_i\vect{e}_i\frac{1}{h_i}\pd{\phi}{u_i}
+\]
+\item Green's Theorem says if $\vect{W}$ and the loop $C$ lie in a plane (say the $x-y$ plane),
+\[
+\oint_{C=\partial S}\vect{W}\cdot\vect{dr}=\int\!\int_S(\pd{W_y}{x}-\pd{W_x}{y})\,dx\,dy
+\]
+\item \mbox{}\vspace*{-\baselineskip}
+\[
+\vect{W}\text{ is conservative }\to(\pd{W_y}{x}-\pd{W_x}{y})=0.
+\]
+\item The curl is given by
+\[
+\del\times\vect{W}=\vect{i}(\pd{W_z}{y}-\pd{W_y}{z})+\vect{j}(\pd{W_x}{z}-\pd{W_z}{x})+\vect{k}(\pd{W_y}{x}-\pd{W_x}{y}).
+\]
+If a field is conservative, its curl vanishes everywhere and vice versa. In general coordinates the curl has a more complicated expression. Look it up when needed.
+\item Stokes' Theorem:
+\[
+\oint_{C=\partial S}\vect{W}\cdot\vect{dr}=\int_S\del\times\vect{W}\cdot\vect{dS}
+\]
+\item
+% Source PDF 213
+\origpage{204}%
+Gauss's Law:
+\[
+\oint_{S=\partial V}\vect{W}\cdot\vect{dS}=\int_V\del\cdot\vect{W}\,dx\,dy\,dz,
+\]
+where $\del\cdot\vect{W}=\frac{\partial W_x}{\partial x}+\frac{\partial W_y}{\partial y}+\frac{\partial W_z}{\partial z}$ is the divergence of $\vect{W}$.
+\item Remember the identities
+\begin{gather*}
+\del\times\del\phi\equiv0\\
+\del\cdot\del\times\vect{W}\equiv0,
+\end{gather*}
+which come from the fact that the boundary of a boundary is zero or that mixed partial derivatives are independent of the order of differentiation.
+\item The Laplacian $\nabla^2$ is defined as follows:
+\begin{align*}
+\del\cdot\del\phi &= \pdd{\phi}{x}+\pdd{\phi}{y}+\pdd{\phi}{z}\\
+ &\equiv \nabla^2\phi.
+\end{align*}
+In general coordinates it has a more complicated expression. Look it up when needed.
+\end{itemize}
+

@@ -1,0 +1,2344 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 9 (printed pp. 229-303, scanned PDF pp. 238-312)
+% Source PDF 238
+\chapter{Linear Vector Spaces}\label{ch:9}
+\origpage{229}%
+\section{Linear Vector Spaces: Basics}\label{sec:9.1}
+In this section you will be introduced to \emph{linear vector spaces}. The general strategy is this. It is assumed you are familiar with the arrows from elementary physics encoding the magnitude and direction of velocity, force, displacement, torque, etc., and know how to add them and multiply them by scalars and the rules obeyed by these operations. For example you know that scalar multiplication is distributive: the multiple of a sum of two vectors is the sum of the multiples. \emph{We want to abstract from this simple case a set of basic features or axioms and say that any set of objects obeying the same, forms a linear vector space.} The cleverness lies in deciding which of the properties to keep in the generalization. If you keep too many, there will be no other examples and if you keep too few, there will be no interesting results to develop from the axioms.
+
+The point of this generalization is that any result we can prove starting from the axioms of a vector space apply uniformly to all cases of it. For example, we know in elementary vector analysis that any vector can be expressed as a linear combination of the unit vectors $\vect{i}$, $\vect{j}$, and $\vect{k}$. You may have also heard that it is possible to express any periodic function as a sum over sines and cosines, i.e., as a Fourier series. These two ideas will be seen to be one and the same if viewed from the point of vector spaces. Or consider the rather obvious result that the dot product of any two vectors cannot exceed the product of the lengths of the vectors. In the language of vector spaces, this result is no different from the relation
+\begin{equation}
+\left[\int f(x)g(x)\,dx\right]^2\le\left[\int f(x)^2\,dx\right]\left[\int g(x)^2\,dx\right] \eqn{9.1.1}
+\end{equation}
+where $f$ and $g$ are some real functions defined in some interval. This not-so-obvious relation is important, and is used to prove the famous Uncertainty Relations of Heisenberg.
+
+The following is the list of properties the mathematicians have wisely chosen as requisite for a vector space. As you read them please compare them to the
+% Source PDF 239
+\origpage{230}%
+world of arrows and make sure that these are indeed properties possessed by these familiar vectors. (To help you along, the corresponding statements for arrows are briefly given after the axioms.)
+
+\begin{definition}{9.1}
+A \emph{linear vector space} $\mathcal{V}$ is a collection of objects $\ket{1}$, $\ket{2}$, \dots\ $\ket{V}$ \dots\ $\ket{W}$ \dots\ called vectors, {\normalfont\bfseries (arrows)} for which there exists
+
+\noindent (i) a definite rule for forming the vector sum, denoted $\ket{V}+\ket{W}$, {\normalfont\bfseries (place the tail of one on the tip of the other\dots)}
+
+\noindent (ii) a definite rule for multiplication by scalars $a,b$\dots, denoted $a\ket{V}$ {\normalfont\bfseries (rescale or stretch the vector by the scalar factor)}
+
+\noindent with the following features:
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt,itemindent=-1em,leftmargin=4em,rightmargin=3em]
+\item A-I\enspace The result of these operations is another element of the space, a feature called \emph{closure}: $\ket{V}+\ket{W}\in\mathcal{V}$. {\normalfont\bfseries (sum of two arrows is an arrow)}
+\item A-II\enspace Scalar multiplication is \emph{distributive in the vectors}: $a(\ket{V}+\ket{W})=a\ket{V}+a\ket{W}$. {\normalfont\bfseries (rescaling the sum of arrows is same as summing rescaled arrows)}
+\item A-III\enspace Scalar multiplication is \emph{distributive in the scalars}: $(a+b)\ket{V}=a\ket{V}+b\ket{V}$. {\normalfont\bfseries (obvious)}
+\item A-IV\enspace Scalar multiplication is \emph{associative}: $a(b\ket{V})=ab\ket{V}$. {\normalfont\bfseries (obvious)}
+\item A-V\enspace Addition is \emph{commutative}: $\ket{V}+\ket{W}=\ket{W}+\ket{V}$. {\normalfont\bfseries (sum of two arrows is independent of order, i.e., we can place the tail of the second on the tip of the first or the other way around)}
+\item A-VI\enspace Addition is \emph{associative}: $\ket{V}+(\ket{W}+\ket{Z})=(\ket{V}+\ket{W})+\ket{Z}$. {\normalfont\bfseries (when adding three arrows, we can add the first two and then the third or add the first to the sum of the second and third)}
+\item A-VII\enspace There exists a \emph{null vector} $\ket{0}$ obeying $\ket{V}+\ket{0}=\ket{V}$. {\normalfont\bfseries (arrow of zero length)}
+\item A-VIII\enspace For every vector $\ket{V}$ there exists an \emph{inverse under addition}, $\ket{-V}$ such that $\ket{V}+\ket{-V}=\ket{0}$. {\normalfont\bfseries (inverse is the arrow reversed in direction)}
+\end{itemize}
+\end{definition}
+
+There is a good way to remember all of these: \emph{do what comes naturally.}
+
+Note that conspicuously missing above are the requirements that every vector must have a magnitude and direction, which was the first and most salient feature drilled into our heads when we first heard about them! So you might think that
+% Source PDF 240
+\origpage{231}%
+in dropping this requirement the baby is thrown out with the bath water. But you will have ample time to appreciate the wisdom behind this choice as you go along and see a great unification and synthesis of diverse ideas under the heading of vector spaces. You will see examples of vector spaces that involve entities that you cannot intuitively perceive as having either a magnitude or a direction! While you should be duly impressed with all this, remember that it does not at all hurt to think of these generalizations in terms of arrows and to use your intuition to prove theorems or, at the very least, anticipate them.
+
+\begin{definition}{9.2}
+The set of numbers $a,b,\dots$ used in scalar multiplication of vectors is called the \emph{field} over which the vector space is defined.
+\end{definition}
+
+If the field consists of all real numbers, we have a \emph{real vector space}, if they are complex, we have a \emph{complex vector space.} The vectors themselves are neither real nor complex; the adjective applies only to the scalars. The usual space of arrows is a real vector space since we cannot interpret rescaling by a complex number as a stretching process.
+
+Observe that we are using a new symbol $\ket{V}$ to denote a generic vector. This object is called \emph{ket V} and this nomenclature is due to Dirac whose notation will be discussed at some length later. We purposely do not use the symbol $\vect{V}$ to denote the vectors as the first step in weaning you away from the limited concept of the vector as an arrow. You are however not discouraged from associating with $\ket{V}$ an arrow-like object until you have seen enough vectors that are not arrows and are ready to drop the crutch. When discussing the space of arrows in this notation I may refer to the unit vectors $\vect{i}$, $\vect{j}$, and $\vect{k}$ as $\ket{1}$, $\ket{2}$, and $\ket{3}$ respectively. The vector $\vect{V}=3\vect{i}+4\vect{j}$ will be referred to as $\ket{V}=3\ket{1}+4\ket{2}$ and so on.
+
+The set of all arrows, which inspired the idea of a vector space, of course qualifies as a vector space. But we cannot tamper with it. For example the set of all arrows with positive $z$-components do not form a vector space: for one thing, there is no inverse.
+
+We return to the fact that the axioms make no reference to magnitude or direction. The point is that while the arrows have these qualities, members of a vector space need not. Now this statement is empty unless I can give you examples. Here are two.
+
+Consider the set of all $2\times2$ matrices. We know how to add them and multiply them by scalars (multiply all four matrix elements by that scalar). The corresponding rules obey closure, associativity and distributive requirements. The null matrix has all zeros in it and the inverse under \emph{addition} of a matrix is the matrix with all elements negated. You must agree that here we have a genuine vector space consisting of things which don't have an obvious length or direction associated with them. When we want to highlight the fact that the matrix $M$ is an element of a vector space, we may want to refer to it as, say, ket number 4 or: $\ket{4}$.
+
+% Source PDF 241
+\origpage{232}%
+\begin{problem}{9.1.1}
+Do all hermitian $2\times2$ matrices form a vector space under addition? Is there a requirement on the scalars that multiply them? How about all unitary matrices for any choice of scalars? How about $2\times2$ matrices with integer coefficients? Is there a restriction on the scalars multiplying them?
+\end{problem}
+
+As a second example consider all functions $f(x)$ defined in an interval $0\le x\le L$. We define scalar multiplication by $a$ simply as $af(x)$ and addition as pointwise addition: the sum of two functions $f$ and $g$ has the value $f(x)+g(x)$ at the point $x$. The null function is zero everywhere and the additive inverse of $f$ is $-f$.
+
+\begin{problem}{9.1.2}
+Do functions that vanish at the end points $x=0$ and $x=L$ form a vector space? How about \emph{periodic functions} obeying $f(0)=f(L)$? How about functions that obey $f(0)=4$? If the functions do not qualify, list the things that go wrong.
+\end{problem}
+
+Let us note that the axioms imply
+\begin{itemize}
+\item $\ket{0}$ is unique, i.e., if $\ket{0'}$ has all the properties of $\ket{0}$, then $\ket{0}=\ket{0'}$.
+\item $0\ket{V}=\ket{0}$.
+\item $\ket{-V}=-\ket{V}$.
+\item $\ket{-V}$ is the unique additive inverse of $\ket{V}$.
+\end{itemize}
+\noindent The proofs are left to the following exercise. You don't have to know the proofs, but do have to know the statements.
+
+\begin{problem}{9.1.3}
+Verify these claims. For the first consider $\ket{0}+\ket{0'}$ and use the advertised properties of the two null vectors in turn. For the second start with $\ket{0}=(0+1)\ket{V}+\ket{-V}$. For the third, begin with $\ket{V}+(-\ket{V})=0\ket{V}=\ket{0}$. For the last, let $\ket{W}$ also satisfy $\ket{V}+\ket{W}=\ket{0}$. Since $\ket{0}$ is unique, this means $\ket{V}+\ket{W}=\ket{V}+\ket{-V}$. Take it from here.
+\end{problem}
+
+\begin{problem}{9.1.4}
+Consider the set of all entities of the form $(a,b,c)$ where the entries are real numbers. Addition and scalar multiplication are defined as follows:
+\begin{gather*}
+(a,b,c)+(d,e,f)=(a+d,b+e,c+f)\\
+\alpha(a,b,c)=(\alpha a,\alpha b,\alpha c).
+\end{gather*}
+Write down the null vector and inverse of $(a,b,c)$. Show that vectors of the form $(a,b,1)$ do not form a vector space.
+\end{problem}
+
+% Source PDF 242
+\origpage{233}%
+\finehead{Linear independence}
+The next concept in vector spaces is that of \emph{linear independence} of a set of vectors $\ket{1},\ket{2}\dots\ket{n}$. Let us work our way to this through some examples involving arrows. Consider first vectors $\ket{1},\ket{2},\dots$ that lie along the $x$-axis. It is evident that given any two of them, $\ket{1}$ and $\ket{2}$, we can write one as a (positive or negative) multiple of the other:
+\begin{equation}
+\ket{1}=a\ket{2}. \eqn{9.1.2}
+\end{equation}
+Equivalently we can form a linear combination of them which vanishes
+\begin{equation}
+\ket{1}-a\ket{2}=0. \eqn{9.1.3}
+\end{equation}
+Notice that on the right-hand side I have used 0 in place of $\ket{0}$. This is strictly speaking incorrect since a set of vectors can only add up to a vector and not a number. It is however common to represent the null vector by 0.
+
+If we take two or more colinear vectors, it is clear that
+\begin{itemize}
+\item we can write any one of them as a linear combination of the others,
+\item or equivalently, that we can form a nontrivial linear combination (with not all coefficients equal to zero) that gives the null vector.
+\end{itemize}
+\noindent We summarize all this by saying that a set of two or more colinear vectors is \emph{linearly dependent.}
+
+Next we consider arrows in a plane. Say we take any two nonparallel vectors $\ket{1}$ and $\ket{2}$. Now it is not possible to write one in terms of the other, or equivalently, to form a (nontrivial) linear combination of the two which adds up to the null vector. We say the two vectors are now \emph{linearly independent.} Suppose we now bring in a third vector $\ket{3}$. If it is parallel to either one, it can clearly be written as a combination of the other two (namely as a multiple of the one it is parallel to) or equivalently, we can form a linear combination of the three vectors that adds up to zero. (This combination will involve just the two parallel vectors, but is still nontrivial since not all coefficients in the linear combination vanish.) Thus this triplet of vectors, in which the third is parallel to one of the first two, is linearly dependent. It turns out that the triplet of vectors is linearly dependent even if the third is not parallel to either of the first two. This is because we can write one of them, say $\ket{3}$, as a linear combination of the other two. To find the combination, draw a line from the tail of $\ket{3}$ in the direction of $\ket{1}$ as in Fig.~\fr{9.1}. Next draw a line antiparallel to $\ket{2}$ from the tip of $\ket{3}$. These lines will necessarily intersect since $\ket{1}$ and $\ket{2}$ are not parallel by assumption. The intersection point $P$ will determine how much of $\ket{1}$ and $\ket{2}$ we want: we go from the tail of $\ket{3}$ to $P$ using the appropriate multiple of $\ket{1}$ and go from $P$ to the tip of $\ket{3}$ using the appropriate multiple of $\ket{2}$. Thus any three vectors in a plane are linearly dependent.
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-01}
+  \figcaption{9.1}{Linear dependence of three coplanar vectors.}
+\end{figure}
+
+% Source PDF 243
+\origpage{234}%
+We are now ready to extend this notion to a general vector space. Consider a linear relation of the form
+\begin{equation}
+\sum_{i=1}^{n}a_i\ket{i}=\ket{0}. \eqn{9.1.4}
+\end{equation}
+
+We may assume without loss of generality that the left-hand side does not contain any multiple of $\ket{0}$, for if it did, it could be shifted to the right, and combined with the $\ket{0}$ there to give $\ket{0}$ once more. (We are using the fact that any multiple of $\ket{0}$ equals $\ket{0}$.)
+
+\begin{definition}{9.3}
+A set of vectors is said to be \emph{linearly independent} if the only such linear relation as Eqn.~\er{9.1.4} is the trivial one with all $a_i=0$. If the set of vectors is not linearly independent, we say it is \emph{linearly dependent.}
+\end{definition}
+
+Equation \er{9.1.4} tells us that it is not possible to linearly combine members of a linearly independent set to get the null vector except for the trivial case where we take zero times each vector. On the other hand if the set of vectors is linearly dependent, such a nontrivial relation will exist, and it must contain at least two nonzero coefficients (why?). Let us say $a_3\ne0$. Then we could write
+\begin{equation}
+\ket{3}=\sum_{i=1,\,\ne3}^{n}\frac{-a_i}{a_3}\ket{i} \eqn{9.1.5}
+\end{equation}
+thereby expressing $\ket{3}$ in terms of the others. \emph{In other words, if a set of vectors is linearly dependent, we can express at least one of its members as a linear combination of the others.}
+
+\begin{problem}{9.1.5}
+Consider three elements from the vector space of real $2\times2$ matrices:
+\[
+\ket{1}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}1&1\\0&1\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}-2&-1\\0&-2\end{bmatrix}.
+\]
+
+% Source PDF 244
+\origpage{235}%
+Are they linearly independent? Support your answer with details. (Notice we are calling these matrices vectors and using kets to represent them to emphasize their role as elements of a vector space.)
+\end{problem}
+
+\begin{problem}{9.1.6}
+Show that the following row vectors are linearly dependent: (1,1,0), (1,0,1), and (3,2,1). Show the opposite for (1,1,0), (1,0,1), and (0,1,1).
+\end{problem}
+
+\begin{definition}{9.4}
+A vector space has \emph{dimension} $n$ if it can accommodate a maximum of $n$ linearly independent vectors. It will be denoted by $\mathcal{V}^n(R)$ if the field is real and by $\mathcal{V}^n(C)$ if the field is complex.
+\end{definition}
+
+In view of the earlier discussions, the plane is two dimensional and the set of all arrows not limited to the plane define a three dimensional vector space. How about $2\times2$ matrices? They form a four-dimensional vector space. Here is a proof. The following vectors are linearly independent:
+\[
+\ket{1}=\begin{bmatrix}1&0\\0&0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}0&0\\1&0\end{bmatrix}\quad
+\ket{4}=\begin{bmatrix}0&0\\0&1\end{bmatrix}
+\]
+since it is impossible to form linear combinations of any three of them to give the fourth, since any three of them will have a zero in the one place where the fourth does not. So the space it at least four dimensional. Could it be bigger? No, since any arbitrary $2\times2$ matrix can be written in terms of them:
+\[
+\begin{bmatrix}a&b\\c&d\end{bmatrix}=a\ket{1}+b\ket{2}+c\ket{3}+d\ket{4}.
+\]
+
+If the scalars $a,b,c,d$ are real, we have a \emph{real four-dimensional space}, if they are complex we have a \emph{complex four-dimensional space.}
+
+\begin{theorem}{9.1}
+Any vector $\ket{V}$ in an $n$-dimensional space can be written as a linear combination of $n$ linearly independent vectors $\ket{1}\dots\ket{n}$.
+\end{theorem}
+
+\proofhead If there were a vector $\ket{V}$ for which this were not possible, it would join the given set of vectors and form a set of $n+1$ linearly independent vectors, which is not possible in an $n$-dimensional space by definition.~\proofend
+
+\begin{definition}{9.5}
+A set of $n$ linearly independent vectors in an $n$-dimensional space is called a \emph{basis.}
+\end{definition}
+
+Thus we can write, on the strength of the above, that for any $\ket{V}$ belonging to the vector space
+\begin{equation}
+\ket{V}=\sum_{i=1}^{n}v_i\ket{i} \eqn{9.1.6}
+\end{equation}
+where the vectors $\ket{i}$ form a basis.
+
+% Source PDF 245
+\origpage{236}%
+\begin{definition}{9.6}
+The coefficients of expansion $v_i$ of a vector in terms of a linearly independent basis $(\ket{i})$ are called the \emph{components of the vector in that basis.}
+\end{definition}
+
+\begin{theorem}{9.2}
+The expansion in Eqn.~\er{9.1.6} is unique.
+\end{theorem}
+
+\proofhead Suppose the expansion is not unique. We must then have a second expansion:
+\begin{equation}
+\ket{V}=\sum_{i=1}^{n}v'_i\ket{i}. \eqn{9.1.7}
+\end{equation}
+
+Subtracting Eqn.~\er{9.1.7} from Eqn.~\er{9.1.6} (i.e., multiplying the second by the scalar $-1$ and adding the two equations) we get
+\begin{equation}
+\ket{0}=\sum_i(v_i-v'_i)\ket{i} \eqn{9.1.8}
+\end{equation}
+which implies that
+\begin{equation}
+v_i=v'_i \eqn{9.1.9}
+\end{equation}
+since the basis vectors are linearly independent and only a trivial linear relation between them can exist.~\proofend
+
+\medskip
+Note that given a basis, the components are unique, but if we change the basis, the components will change. We refer to $\ket{V}$ as the vector in the abstract, having an existence of its own and satisfying various relations involving other vectors. When we choose a basis the vectors assume concrete forms in terms of their components and the relation between vectors is satisfied by the components. Imagine for example three arrows in the plane, $\vect{A},\vect{B},\vect{C}$ satisfying $\vect{A}+\vect{B}=\vect{C}$ according to the laws for adding arrows. So far no basis has been chosen and we do not need a basis to make the statement that the vectors form a triangle. Now we choose a basis and write each vector in terms of the components. The components will satisfy $C_i=A_i+B_i$, $i=1,2$. If we choose a different basis, the components will change in numerical value, but the relation between them expressing the equality of $\vect{C}$ to the sum of the other two will still hold between the new components.
+
+In the case of nonarrow vectors, adding them in terms of components proceeds as in the elementary case thanks to the axioms. If
+\begin{align}
+\ket{V} &= \sum_i v_i\ket{i}\text{ and} \eqn{9.1.10}\\
+\ket{W} &= \sum_i w_i\ket{i}\text{ then} \eqn{9.1.11}\\
+\ket{V}+\ket{W} &= \sum_i(v_i+w_i)\ket{i}, \eqn{9.1.12}
+\end{align}
+% Source PDF 246
+\origpage{237}%
+where we have used the axioms to carry out the regrouping of terms. Here is the conclusion:
+\begin{statement}
+To add two vectors, add their components.
+\end{statement}
+
+There is no reference to taking the tail of one and putting it on the tip of the other, etc., since in general the vectors have no head or tail. Of course if we are dealing with arrows, we can add them either using the tail and tip routine or by simply adding their components in a basis.
+
+In the same way, we have:
+\begin{equation}
+a\ket{V}=a\sum_i v_i\ket{i}=\sum_i av_i\ket{i}. \eqn{9.1.13}
+\end{equation}
+In other words
+\begin{statement}
+To multiply a vector by a scalar, multiply all its components by the scalar.
+\end{statement}
+
+\section{Inner Product Spaces}\label{sec:9.2}
+The matrix and function examples must have convinced you that we can have a vector space with no preassigned definition of length or direction for the elements. However we can make up quantities that have the same properties that the lengths and angles do in the case of arrows. The first step is to define a sensible analog of the dot product. Now you might rightfully object that the dot product
+\begin{equation}
+\vect{V}\cdot\vect{W}=|V||W|\cos\theta \eqn{9.2.1}
+\end{equation}
+is itself defined in terms of lengths and angles and we seem to be going around in circles. But recall that there is another expression for it
+\begin{equation}
+\vect{V}\cdot\vect{W}=V_xW_x+V_yW_y+V_zW_z \eqn{9.2.2}
+\end{equation}
+involving just the components. Since we have already defined the notion of components of a vector for general vector space, this will be our starting point for generalization. However, we must first fully understand how one goes from Eqn.~\er{9.2.1} to Eqn.~\er{9.2.2}.
+
+Consider two vectors (arrows) in the plane
+\begin{align}
+\vect{V} &= v_1\vect{1}+v_2\vect{2} \eqn{9.2.3}\\
+\vect{W} &= w_1\vect{1}+v_2\vect{2}, \eqn{9.2.4}
+\end{align}
+% Source PDF 247
+\origpage{238}%
+where $\vect{1}$ and $\vect{2}$ are any two \emph{linearly independent} basis vectors.\ednote{In Eqn.~\er{9.2.4} the coefficient $v_2$ is a misprint for $w_2$; compare Eqn.~\er{9.2.5}.} What is their dot product in terms of their components, given just definition Eqn.~\er{9.2.1}? We start by writing
+\begin{equation}
+\vect{V}\cdot\vect{W}=(v_1\vect{1}+v_2\vect{2})\cdot(w_1\vect{1}+w_2\vect{2}) \eqn{9.2.5}
+\end{equation}
+and ask if we can open up the brackets naively. The answer is yes and it is because the definition, Eqn.~\er{9.2.1}, satisfies the following three axioms:
+\begin{itemize}[leftmargin=3.6em,labelsep=.6em]
+\item[B-i] $\vect{A}\cdot\vect{B}=\vect{B}\cdot\vect{A}$ (symmetry)
+\item[B-ii] $\vect{A}\cdot\vect{A}\ge0\qquad\vect{A}\cdot\vect{A}=0$\; if and only if $\vect{A}=0$ (positive semidefiniteness)
+\item[B-iii] $\vect{A}\cdot(b\vect{B}+c\vect{C})=b\vect{A}\cdot\vect{B}+c\vect{A}\cdot\vect{C}$ (linearity)
+\end{itemize}
+\noindent Convince yourselves that this is indeed the case. (The middle axiom will not be invoked in this discussion and is given for completeness.)
+
+Armed with this result we expand brackets in Eqn.~\er{9.2.5} as follows. First, we know from the linearity axiom (B-iii) that the dot product is linear in the second vector of the dot product. Thus
+\begin{equation}
+\vect{V}\cdot\vect{W}=(v_1\vect{1}+v_2\vect{2})\cdot w_1\vect{1}+(v_1\vect{1}+v_2\vect{2})\cdot w_2\vect{2}. \eqn{9.2.6}
+\end{equation}
+How do we open up the bracket in the first factor of the dot product? We use axiom (B-i), which says $\vect{A}\cdot\vect{B}=\vect{B}\cdot\vect{A}$; reverse the order of factors, and \emph{then} use linearity to obtain
+\begin{equation}
+\vect{V}\cdot\vect{W}=w_1v_1\vect{1}\cdot\vect{1}+w_1v_2\vect{1}\cdot\vect{2}+w_2v_1\vect{2}\cdot\vect{1}+w_2v_2\vect{2}\cdot\vect{2}. \eqn{9.2.7}
+\end{equation}
+At this stage we find that to go any further, we need the dot products of the basis vectors. All we know is that they are a linearly independent (non-parallel, in this case) basis. Thus the dot product $\vect{V}\cdot\vect{W}$ will involve not only the components of $\vect{V}$ and $\vect{W}$, but also four non-zero dot products of the basis vectors among themselves. We do not usually see this aspect because we use the freedom to trade the given linearly independent basis for another (by forming suitable linear combinations) in which the basis vectors $\vect{e}_i$, \ $[i=1,2]$ obey
+\[
+\vect{e}_i\cdot\vect{e}_j=\begin{cases}1&\text{for }i=j\\0&\text{for }i\ne j\end{cases}\equiv\delta_{ij}.
+\]
+The $\vect{e}_i$ could be the familiar unit vectors $\vect{i}$ and $\vect{j}$ or any rotated version of these. \emph{Assume from now on that we are working with such a basis, called an orthonormal basis.}\fn{Here is a sketch of how to get an orthonormal basis out of two non-parallel vectors in a plane. We first rescale one of the vectors by its length to get a unit vector. Next, we subtract from the second vector its projection along the first, and rescale the result. We end up with two vectors whose dot products with each other is zero, and whose dot product with themselves is unity.} In this orthonormal basis the dot product simplifies to
+\begin{equation}
+\vect{V}\cdot\vect{W}=\sum_i v_iw_i, \eqn{9.2.8}
+\end{equation}
+% Source PDF 248
+\origpage{239}%
+which is of the familiar form.
+
+We now want to invent a generalization of the dot product to any linear vector space called the \emph{inner product} or \emph{scalar product.} Given any two vectors $\ket{V}$ and $\ket{W}$
+\begin{align}
+\ket{V} &= \sum_i v_i\ket{i} \eqn{9.2.9}\\
+\ket{W} &= \sum_j w_j\ket{j} \eqn{9.2.10}
+\end{align}
+we are looking for a formula in terms of their components $v_i$ and $w_j$. We denote the inner product by the symbol $\braket{V}{W}$. It is once again a number (generally complex) dependent on the two vectors. One refers to the first factor in the inner product, as the \emph{bra} and the second factor, as the \emph{ket.} The idea (due to Dirac) is that together they comprise the bracket $\braket{V}{W}$.
+
+If we follow the same route as with arrows, we will reach the stage when we have to go about expressing the dot products of linear combinations in terms of dot products of the individual terms, i.e., open up brackets. In the case of arrows we turned to the axioms B-i to B-iii, (derived from the concrete formula, Eqn.~\er{9.2.1}) for guidance. Here we have no such thing. So we \emph{postulate} that the inner product will obey the following axioms:
+\begin{itemize}[leftmargin=3.6em,labelsep=.6em]
+\item[B-I] $\braket{V}{W}=\braket{W}{V}^*$\; (skew-symmetry)
+\item[B-II] $\braket{V}{V}\ge0$,\; 0 if and only if $\ket{V}=\ket{0}$ (positive semidefiniteness)
+\item[B-III] $\bra{V}(a\ket{W}+b\ket{Z})\equiv\braket{V}{aW+bZ}=a\braket{V}{W}+b\braket{V}{Z}$ (linearity in ket).
+\end{itemize}
+\noindent Note that only the first axiom is different from the one for the dot product---it says the dot product depends on the order of the two factors. Its significance will become clear shortly.
+
+What do the axioms say about opening the brackets in an expression like
+\begin{equation}
+\braket{aA+bB}{cC+dD}, \eqn{9.2.11}
+\end{equation}
+where the upper case letters stand for vectors and lower case letters for scalars that multiply them in the linear combination? The third axiom B-III (linearity in ket) allows us to open up the ket very simply and to obtain
+\begin{equation}
+\braket{aA+bB}{cC+dD}=c\braket{aA+bB}{C}+d\braket{aA+bB}{D}. \eqn{9.2.12}
+\end{equation}
+What about the linear combination in the bra? There is no axiom for that because the necessary rule follows from the first axiom: it tells us that we can swap the vectors in the bra and ket if we complex conjugate the answer. Thus
+% Source PDF 249 begins after the first line of the display
+\origpage{240}%
+\begin{align}
+\braket{aA+bB}{C} &= \braket{C}{aA+bB}^*\text{ by B-I} \notag\\
+ &= (a\braket{C}{A}+b\braket{C}{B})^* \notag\\
+ &= a^*\braket{C}{A}^*+b^*\braket{C}{B}^* \notag\\
+ &= a^*\braket{A}{C}+b^*\braket{B}{C}, \eqn{9.2.13}
+\end{align}
+which expresses the \emph{antilinearity} of the inner product with respect to the bra. In other words, the inner product of a linear superposition with another vector is the corresponding superposition of inner products if the superposition occurs in the ket, while it is the superposition with all coefficients conjugated if the superposition occurs in the bra. This asymmetry, unfamiliar in real vector spaces, is here to stay and you will get used to it as you go along. In any event we find
+\begin{equation}
+\braket{aA+bB}{cC+dD}=a^*c\braket{A}{C}+b^*c\braket{B}{C}+a^*d\braket{A}{D}+b^*d\braket{B}{D}. \eqn{9.2.14}
+\end{equation}
+Applying this to the inner product $\braket{V}{W}$ we obtain
+\begin{equation}
+\braket{V}{W}=\sum_i\sum_j v_i^*w_j\braket{i}{j}. \eqn{9.2.15}
+\end{equation}
+As for $\braket{i}{j}$, the inner product of basis vectors, we invoke
+
+\begin{theorem}{9.3}
+{\normalfont\bfseries(Gram--Schmidt).}\enspace Given any basis, we can form linear combinations of the basis vectors to obtain an orthonormal basis, i.e., one obeying
+\[
+\braket{i}{j}=\begin{cases}1&\text{for }i=j\\0&\text{for }i\ne j\end{cases}\equiv\delta_{ij}.
+\]
+\end{theorem}
+
+Postponing the proof for a moment, \emph{let us assume that the procedure has been implemented and that the current basis is orthonormal.} Upon feeding this fact into Eqn.~\er{9.2.15}, the double sum collapses to a single one due to the Kronecker delta to give the very important formula
+\begin{equation}
+\braket{V}{W}=\sum_i v_i^*w_i. \eqn{9.2.16}
+\end{equation}
+This is the form of the inner product we will use from now on. Note that it looks just like the dot product except for the complex conjugation of the $v_i$'s. We can now appreciate the point behind the first axiom that led to this. \emph{But for the complex conjugation of the components of the first vector, $\braket{V}{V}$ would not even be real, not to mention positive.} But now it is given by
+\begin{equation}
+\braket{V}{V}=\sum_i|v_i|^2\ge0 \eqn{9.2.17}
+\end{equation}
+and vanishes only for the null vector. This makes it sensible to refer to $\braket{V}{V}$ as the length or norm squared of a vector.
+
+% Source PDF 250
+\origpage{241}%
+Let us consider an example. Let
+\begin{align}
+\ket{V} &= (3-4i)\ket{1}+(5-6i)\ket{2} \eqn{9.2.18}\\
+\ket{W} &= (1-i)\ket{1}+(2-3i)\ket{2} \eqn{9.2.19}
+\end{align}
+be two vectors expanded in terms of an orthonormal basis $\ket{1}$ and $\ket{2}$. Then we have
+\begin{align}
+\braket{V}{V} &= (3+4i)(3-4i)+(5+6i)(5-6i)=86 \eqn{9.2.20}\\
+\braket{W}{W} &= (1+i)(1-i)+(2+3i)(2-3i)=15 \eqn{9.2.21}\\
+\braket{V}{W} &= (3+4i)(1-i)+(5+6i)(2-3i) \notag\\
+ &= 35-2i=\braket{W}{V}^*. \eqn{9.2.22}
+\end{align}
+Having developed the inner product for an arbitrary linear vector space, we can introduce the notion of length or perpendicularity and use some of the same terminology from the old days of the dot product:
+
+\begin{definition}{9.7}
+We will say that two vectors are perpendicular if their inner product vanishes.
+\end{definition}
+
+\begin{definition}{9.8}
+We will refer to $\sqrt{\braket{V}{V}}\equiv|V|$ as the length of the vector. A \emph{normalized vector} has unit norm.
+\end{definition}
+
+We will also frequently refer to the inner product or scalar product as the dot product.
+
+Consider next Eqn.~\er{9.2.16}. Since the vector $\ket{V}$ is uniquely specified by its components in a given basis, we may, in this basis, associate with it a column vector:
+\begin{equation}
+\ket{V}\to\begin{bmatrix}v_1\\v_2\\\vdots\\[1.5ex]v_n\end{bmatrix}\quad\text{in this basis.} \eqn{9.2.23}
+\end{equation}
+Likewise
+\begin{equation}
+\ket{W}\to\begin{bmatrix}w_1\\w_2\\\vdots\\[1.5ex]w_n\end{bmatrix}\quad\text{in this basis.} \eqn{9.2.24}
+\end{equation}
+% Source PDF 251
+\origpage{242}%
+\emph{The inner product $\braket{V}{W}$ is given by the matrix product of the transpose conjugate of the column vector representing $\ket{V}$ with the column vector representing $\ket{W}$:}
+\begin{equation}
+\braket{V}{W}=[v_1^*,v_2^*,\dots v_n^*]\begin{bmatrix}w_1\\w_2\\\vdots\\[1.5ex]w_n\end{bmatrix}=V^\dagger W \eqn{9.2.25}
+\end{equation}
+\emph{Note that $\braket{V}{W}$, like the dot product, has the same form in any orthonormal basis:} $\braket{V}{W}=\sum_i v_i^*w_i=\sum_i v_i'^*w'_i$.
+
+\medskip
+\finehead{Expansion of vectors in an orthonormal basis}
+Suppose we wish to expand a vector $\ket{V}$ in an orthonormal basis. To find the components that go into the expansion we proceed as follows. We take the dot product of both sides of the assumed expansion with $\ket{j}$: (or $\bra{j}$ if you are a purist)
+\begin{align}
+\ket{V} &= \sum_i v_i\ket{i} \eqn{9.2.26}\\
+\braket{j}{V} &= \sum_i v_i\underbrace{\braket{j}{i}}_{\delta_{ij}} \eqn{9.2.27}\\
+ &= v_j, \eqn{9.2.28}
+\end{align}
+\emph{i.e., to find the $j$-th component of a vector we take the dot product with the $j$-th unit vector, exactly as with arrows.} Using this result we may write
+\begin{equation}
+\ket{V}=\sum_i\ket{i}\braket{i}{V}. \eqn{9.2.29}
+\end{equation}
+Let us make sure the basis vectors look as they should. If we set $\ket{V}=\ket{j}$ in Eqn.~\er{9.2.29}, we find the correct answer: the $i$-th component of the $j$-th basis vector is $\delta_{ij}$. Thus for example the column representing basis vector number 4 will have a 1 in the 4-th row and zero everywhere else. The abstract relation
+\begin{equation}
+\ket{V}=\sum_i v_i\ket{i} \eqn{9.2.30}
+\end{equation}
+becomes in this basis
+\begin{equation}
+\begin{bmatrix}v_1\\v_2\\\vdots\\[1.5ex]v_n\end{bmatrix}
+=v_1\begin{bmatrix}1\\0\\\vdots\\[1.5ex]0\end{bmatrix}
++v_2\begin{bmatrix}0\\1\\0\\\vdots\\0\end{bmatrix}
++\cdots v_n\begin{bmatrix}0\\0\\\vdots\\[1.5ex]1\end{bmatrix}. \eqn{9.2.31}
+\end{equation}
+
+% Source PDF 252
+\origpage{243}%
+Let us work out an example. Consider the vector $\ket{V}$ with components
+\begin{equation}
+\ket{V}=\begin{bmatrix}1+i\\\sqrt{3}+i\end{bmatrix}, \eqn{9.2.32}
+\end{equation}
+where I have abused notation and equated an abstract ket to its components in a basis. It is to be expanded in a new orthonormal basis $\ket{I}$, $\ket{II}$ with components
+\begin{equation}
+\ket{I}=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\1\end{bmatrix}\qquad\qquad
+\ket{II}=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\-1\end{bmatrix}. \eqn{9.2.33}
+\end{equation}
+
+Let us write
+\begin{equation}
+\ket{V}=v_I\ket{I}+v_{II}\ket{II} \eqn{9.2.34}
+\end{equation}
+and determine $v_I$ and $v_{II}$. The idea, as in elementary vector analysis, is to take the dot product of both sides with the corresponding normalized basis vector. Thus
+\begin{equation}
+v_I=\braket{I}{V}=\frac{1}{\sqrt{2}}[1,1]\begin{bmatrix}1+i\\\sqrt{3}+i\end{bmatrix}=\frac{1}{\sqrt{2}}(1+\sqrt{3}+2i). \eqn{9.2.35}
+\end{equation}
+Likewise
+\begin{equation}
+v_{II}=\frac{1}{\sqrt{2}}(1-\sqrt{3}). \eqn{9.2.36}
+\end{equation}
+As a check on the calculation, let us recompute the norm squared of the vector and see if it equals ${|1+i|^2}+|\sqrt{3}+i|^2=6$. We find
+\begin{equation}
+|v_I|^2+|v_{II}|^2=\frac{1}{2}[1+3+2\sqrt{3}+4+1+3-2\sqrt{3}]=6. \eqn{9.2.37}
+\end{equation}
+
+The following exercises give you more practice. In doing them remember that if a basis vector is complex, you must conjugate its components in taking the dot product.
+
+\begin{problem}{9.2.1}[Very important]\par\nobreak
+(i) Repeat the above calculation, of expanding the vector in Eqn.~\er{9.2.32}, but in the following basis, after first demonstrating its orthonormality. At the end check that the norm squared of the vector comes out to be 6.
+\begin{equation}
+\ket{I}=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\i\end{bmatrix}\qquad\qquad
+\ket{II}=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\-i\end{bmatrix} \eqn{9.2.38}
+\end{equation}
+
+(ii) Repeat all of the above for the basis\ednote{In Eqn.~\er{9.2.39} the vertical bar of $\ket{I}$ is missing in the book.}
+\begin{equation}
+I\rangle=\begin{bmatrix}\frac{1+i\sqrt{3}}{4}\\[1.2ex]-\frac{\sqrt{3}(1+i)}{\sqrt{8}}\end{bmatrix}\qquad\qquad
+\ket{II}=\begin{bmatrix}\frac{\sqrt{3}(1+i)}{\sqrt{8}}\\[1.2ex]\frac{\sqrt{3}+i}{4}\end{bmatrix} \eqn{9.2.39}
+\end{equation}
+\end{problem}
+
+% Source PDF 253
+\origpage{244}%
+\finehead{Gram--Schmidt Theorem}
+Let us now take up the Gram--Schmidt procedure for converting a linearly independent basis into an orthonormal one. The basic idea can be seen by a simple example. Imagine the two-dimensional space of arrows in a plane. Let us take two nonparallel vectors, $\ket{I}$ and $\ket{II}$, which qualify as a basis. To get an orthonormal basis out of these, we do the following:
+\begin{itemize}
+\item Rescale the first by its own length, so it becomes a unit vector. This will be the first basis vector.
+\item Subtract from the second vector its projection along the first, leaving behind only the part perpendicular to the first. (Such a part will remain since by assumption the vectors are nonparallel.)
+\item Rescale the left over piece by its own length. We now have the second basis vector: it is orthogonal to the first and of unit length.
+\end{itemize}
+
+This simple example tells the whole story behind this procedure, which will now be discussed in general terms in the Dirac notation.
+
+Let $\ket{I},\ket{II},\dots$ be a linearly independent basis. The first vector of the orthonormal basis will be
+\[
+\ket{1}=\frac{\ket{I}}{|I|}\quad\text{where}\quad|I|=\sqrt{\braket{I}{I}}.
+\]
+Clearly
+\[
+\braket{1}{1}=\frac{\braket{I}{I}}{|I|^2}=1.
+\]
+As for the second vector in the basis, consider
+\[
+\ket{2'}=\ket{II}-\ket{1}\braket{1}{II},
+\]
+which is $\ket{II}$ minus the part pointing along the first unit vector. (Think of the arrow example as you read on.) Not surprisingly it is orthogonal to the latter:
+\[
+\braket{1}{2'}=\braket{1}{II}-\braket{1}{1}\braket{1}{II}=0.
+\]
+We now divide $\ket{2'}$ by its norm to get $\ket{2}$, which will be orthogonal to the first and normalized to unity. Next consider
+\[
+\ket{3'}=\ket{III}-\ket{1}\braket{1}{III}-\ket{2}\braket{2}{III}
+\]
+which is orthogonal to both $\ket{1}$ and $\ket{2}$. Dividing by its norm we get $\ket{3}$, the third member of the orthonormal basis. There is nothing new with the generation of the rest of the basis.
+
+% Source PDF 254
+\origpage{245}%
+Where did we use the linear independence of the original basis? What if we had started with a linearly dependent basis? Then at some point a vector like $\ket{2'}$ or $\ket{3'}$ would have vanished, putting a stop to the whole procedure. On the other hand, linear independence will assure us that such a thing will never happen since it amounts to having a nontrivial linear combination of linearly independent vectors that adds up to the null vector. (Go back to the equations for $\ket{2'}$ or $\ket{3'}$ and satisfy yourself that these are linear combinations of the old basis vectors.)
+
+Let us work out an example, using the two linearly independent vectors $\ket{V}$ and $\ket{W}$ from Eqn(\ern{9.2.18}-\ern{9.2.19}). Since an orthonormal basis $\ket{1}$ and $\ket{2}$ is already present in the definition of these vectors, let us use the symbols $\ket{G1}$ and $\ket{G2}$ to denote the ones arising from the Gram--Schmidt procedure. From $\ket{V}$ let us form
+\begin{equation}
+\ket{G1}=\frac{\ket{V}}{\sqrt{\braket{V}{V}}}=\frac{1}{\sqrt{86}}\ket{V}=\frac{1}{\sqrt{86}}[(3-4i)\ket{1}+(5-6i)\ket{2}] \eqn{9.2.40}
+\end{equation}
+as our first normalized basis vector. Then we form the unnormalized vector
+\begin{align}
+\ket{G2'} &= \ket{W}-\ket{G1}\braket{G1}{W} \eqn{9.2.41}\\
+ &= [(1-i)\ket{1}+(2-3i)\ket{2}]-\frac{1}{86}(35-2i)\ket{V} \eqn{9.2.42}\\
+ &= \frac{-11+60i}{86}\ket{1}+\frac{9-38i}{86}\ket{2}. \eqn{9.2.43}
+\end{align}
+Lastly we divide $\ket{G2'}$ by its norm $(\sqrt{61/86})$ to get $\ket{G2}$.
+
+\begin{problem}{9.2.2}
+Form an orthonormal basis in two dimensions starting with $\vect{A}=3\vect{i}+4\vect{j}$ and $\vect{B}=2\vect{i}-6\vect{j}$. Can you generate another orthonormal basis starting with these two vectors? If so, produce another.
+\end{problem}
+
+\begin{problem}{9.2.3}
+Show how to go from the basis
+\[
+\ket{I}=\begin{bmatrix}3\\0\\0\end{bmatrix}\quad
+\ket{II}=\begin{bmatrix}0\\1\\2\end{bmatrix}\quad
+\ket{III}=\begin{bmatrix}0\\2\\5\end{bmatrix}
+\]
+to the orthonormal basis
+\[
+\ket{1}=\begin{bmatrix}1\\0\\0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}0\\1/\sqrt{5}\\2/\sqrt{5}\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}0\\-2/\sqrt{5}\\1/\sqrt{5}\end{bmatrix}.
+\]
+\end{problem}
+\noindent When we first learn about dimensionality, we associate it with the number of perpendicular directions. In this chapter we defined it in terms of the maximum number of linearly independent vectors. The following theorem connects the two definitions.
+
+% Source PDF 255
+\origpage{246}%
+\begin{theorem}{9.4}
+The dimensionality of a space equals $n_\perp$, the maximum number of mutually orthogonal vectors in it.
+\end{theorem}
+
+\proofhead First note that any mutually orthogonal set is also linearly independent. Suppose we had a linear combination of orthogonal vectors adding up to zero. By taking the dot product of both sides with any one member and using the orthogonality we can show that the coefficient multiplying that vector has to vanish. This can clearly be done for all the coefficients, showing the linear combination is trivial. Now $n_\perp$ can only be equal to, greater than or lesser than $n$, the dimensionality of the space. The Gram--Schmidt procedure eliminates the last case by explicit construction, while the linear independence of the perpendicular vectors rules out the penultimate option.~\proofend
+
+Two powerful theorems apply to any inner product space obeying our axioms:
+
+\begin{theorem}{9.5}
+{\normalfont\bfseries(The Schwarz inequality).}
+\begin{equation}
+|\braket{V}{W}|\le|V||W|. \eqn{9.2.44}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}{9.6}
+{\normalfont\bfseries(The Triangle inequality).}
+\begin{equation}
+|V+W|\le|V|+|W|. \eqn{9.2.45}
+\end{equation}
+\end{theorem}
+
+\proofhead The proof of the first will be provided so you can get used to working with bras and kets. The second will be left as an exercise.
+
+Before proving anything, note that the results are obviously true for arrows: the \emph{Schwarz inequality} says that the dot product of two vectors cannot exceed the product of their lengths and the \emph{Triangle inequality} says that the length of a sum cannot exceed the sum of the lengths. This is an example which illustrates the merits of thinking of abstract vectors as arrows and guessing what properties they might share with arrows. The proof will of course have to rely on just the axioms.
+
+To prove the Schwarz inequality, consider axiom B-II applied to
+\begin{equation}
+\ket{Z}=\ket{V}-\frac{\braket{W}{V}}{|W|^2}\ket{W}. \eqn{9.2.46}
+\end{equation}
+We get
+\begin{align}
+\braket{Z}{Z} &= \langle V-\frac{\braket{W}{V}}{|W|^2}W\,\bigg|\,V-\frac{\braket{W}{V}}{|W|^2}W\rangle \eqn{9.2.47}\\
+ &= \braket{V}{V}-\frac{\braket{W}{V}\braket{V}{W}}{|W|^2}-\frac{\braket{W}{V}^*\braket{W}{V}}{|W|^2} \notag\\
+ &\phantom{{}={}}{}+\frac{\braket{W}{V}^*\braket{W}{V}\braket{W}{W}}{|W|^4} \notag\\
+ &\ge 0, \eqn{9.2.48}
+\end{align}
+% Source PDF 256
+\origpage{247}%
+where we have used the antilinearity of the inner product with respect to the bra. Using
+\[
+\braket{W}{V}^*=\braket{V}{W}
+\]
+we find
+\begin{equation}
+\braket{V}{V}\ge\frac{\braket{W}{V}\braket{V}{W}}{|W|^2}. \eqn{9.2.49}
+\end{equation}
+Cross multiplying by $|W|^2$ and taking square roots, the result follows.~\proofend
+
+\begin{problem}{9.2.4}
+When will this inequality be satisfied?\ednote{Since the inequality always holds, ``equality'' must be meant: when does the equals sign apply?} Does this agree with your experience with arrows?
+\end{problem}
+
+\begin{problem}{9.2.5}
+Prove the triangle inequality starting with $|V+W|^2$. You must use $\Real\,\braket{V}{W}\le|\braket{V}{W}|$ and the Schwarz inequality. Show that the final inequality becomes an equality only if $\ket{V}=a\ket{W}$ where $a$ is a real positive scalar.
+\end{problem}
+
+\begin{problem}{9.2.6}
+Verify that $\ket{1}=(1/\sqrt{2})[1,\,-i,\,0]^T$, $\ket{2}=(1/\sqrt{2})[1,\,i,\,0]^T$, $\ket{3}=[0,\,0,\,1]^T$ are orthonormal and find the coefficients in the expansion $\ket{V}=[3-4i,5-6i,8]^T=\alpha\ket{1}+\beta\ket{2}+\gamma\ket{3}$.
+\end{problem}
+
+\section{Linear Operators}\label{sec:9.3}
+An operator $\Omega$ is a machine that takes in vectors in our vector space and spits out vectors also from the same space. If $\ket{V}$ is the input vector, we denote the output vector as $\ket{V'}=\Omega\ket{V}$. We say that \emph{the operator $\Omega$ acts on the ket $\ket{V}$ to yield the ket $\ket{V'}$.} An operator is just like a function $f$ which takes in an $x$ and gives out $f(x)$; here the input is a vector and so is the output. To fully know an operator we need an infinite amount of information: a table of what happens to each vector when the operator does its job, that is, all the input-output pairs $(\ket{V},\ket{V'})$. This is the same as saying that if we want to specify a function $f(x)$ we need to know all the pairs $(x,f(x))$, that is, the output $f(x)$ associated with each input $x$, which is what the graph of $f$ tells us.
+
+Here are some operators that act on arrows:
+\begin{itemize}
+\item The unit operator, $I$ whose instruction is: Leave the vector alone! We don't need a fancy table for this one.
+\item The rotation operator $R_z(\theta)$ whose instruction is: Turn the vector around the $z$-axis by $\theta$. (The sense of rotation is such that a screw driver turned the same way would move the screw up the $z$-axis. When we look down the $z$-axis at the $x-y$ plane the points should move counterclockwise.)
+% Source PDF 257
+\item \origpage{248}The operator $SQ$ whose instruction is: Square the components of the vector.
+\end{itemize}
+
+We will restrict our study to \emph{linear operators.} They satisfy:
+\begin{equation}
+\Omega(a\ket{V}+b\ket{W})=a\Omega\ket{V}+b\Omega\ket{W}, \eqn{9.3.1}
+\end{equation}
+which means that the output corresponding to a linear combination of vectors is the corresponding linear combination of the outputs. In this case we need only $n^2$ pieces of information in $n$-dimensions to know the operator fully. \emph{This is because every vector is a linear combination of $n$ basis vectors and once the fate of the basis vectors is known, the fate of every vector is known.} Thus given the basis vectors $\ket{1}\cdots\ket{n}$, we need to know their destinations, $\ket{1'}\cdots\ket{n'}$ under the action of $\Omega$. We can specify each member of the latter set by their $n$-components, bringing the total to $n^2$ pieces of information.
+
+Consider as an example the rotation operator $R_z(\pi/2)$. I will now argue that it is linear. Let $\vect{c}$ be the sum of $\vect{a}$ and $\vect{b}$. Thus the three vectors form a triangle. Now rotate this triangle around the $z$-axis by $\pi/2$. The rotated vectors will still form a triangle and each side of the triangle now equals a rotated vector. Thus we have in Dirac notation
+\begin{align}
+\ket{c'} &= \ket{a'}+\ket{b'}\text{ that is} \eqn{9.3.2}\\
+R_z(\pi/2)\ket{c} &= R_z(\pi/2)\ket{a}+R_z(\pi/2)\ket{b} \eqn{9.3.3}\\
+R_z(\pi/2)(\ket{a}+\ket{b}) &= R_z(\pi/2)\ket{a}+R_z(\pi/2)\ket{b} \eqn{9.3.4}
+\end{align}
+showing that $R_z(\pi/2)$ is a linear operator. Its action on the basis vectors $\vect{i}\equiv\ket{1}$, $\vect{j}\equiv\ket{2}$ and $\vect{k}\equiv\ket{3}$ is (check this with a figure!)
+\begin{align}
+R_z(\pi/2)\ket{1} &= \ket{2} \eqn{9.3.5}\\
+R_z(\pi/2)\ket{2} &= -\ket{1} \eqn{9.3.6}\\
+R_z(\pi/2)\ket{3} &= \ket{3}. \eqn{9.3.7}
+\end{align}
+Its action on a linear combination
+\begin{equation}
+\ket{V}=v_1\ket{1}+v_2\ket{2}+v_3\ket{3} \eqn{9.3.8}
+\end{equation}
+follows:
+\begin{align}
+R_z(\pi/2)\ket{V} &= R_z(\pi/2)(v_1\ket{1}+v_2\ket{2}+v_3\ket{3}) \notag\\
+ &= v_1R_z(\pi/2)\ket{1}+v_2R_z(\pi/2)\ket{2}+v_3R_z(\pi/2)\ket{3} \notag\\
+ &= v_1\ket{2}-v_2\ket{1}+v_3\ket{3}. \eqn{9.3.9}
+\end{align}
+
+Let us carry out this analysis for the general case of a linear operator $\Omega$ acting on the vectors in an $n$-dimensional space. Let
+\begin{equation}
+\Omega\ket{j}=\ket{j'} \eqn{9.3.10}
+\end{equation}
+% Source PDF 258
+\origpage{249}%
+be the action on the basis vectors. We assume $\ket{j'}$ is known through its components. Then
+\begin{align}
+\ket{V'} &= \Omega\ket{V} \eqn{9.3.11}\\
+ &= \Omega(\sum_j v_j\ket{j}) \eqn{9.3.12}\\
+ &= \sum_j v_j\Omega\ket{j} \eqn{9.3.13}\\
+ &= \sum_j v_j\ket{j'} \eqn{9.3.14}
+\end{align}
+is fully known. Let us be more explicit. Let us write the components of the transformed or output vector $\ket{V'}$. To find $v'_i$ we take the dot product with $\bra{i}$:
+\begin{equation}
+v'_i=\sum_j v_j\braket{i}{j'}. \eqn{9.3.15}
+\end{equation}
+To proceed further (as we did in the rotation example) we must know $\ket{j'}$. This information we assemble as a matrix with elements $\Omega_{ij}$ given by
+\begin{equation}
+\Omega_{ij}=\braket{i}{j'}=\me{i}{\Omega}{j}. \eqn{9.3.16}
+\end{equation}
+In terms of this matrix Eqn.~\er{9.3.15} takes the form:
+\begin{equation}
+v'_i=\sum_j\Omega_{ij}v_j, \eqn{9.3.17}
+\end{equation}
+which is just the matrix equation:
+\begin{equation}
+\begin{bmatrix}v'_1\\[1.2ex]\vdots\\[1.2ex]v'_n\end{bmatrix}
+=\begin{bmatrix}\Omega_{11}&\Omega_{12}&\dots&\Omega_{1n}\\\Omega_{21}&\Omega_{22}&\dots&\Omega_{2n}\\\vdots&\vdots&\vdots&\vdots\\\Omega_{n1}&\Omega_{n2}&\dots&\Omega_{nn}\end{bmatrix}
+\begin{bmatrix}v_1\\[1.2ex]\vdots\\[1.2ex]v_n\end{bmatrix} \eqn{9.3.18}
+\end{equation}
+\emph{The above matrix relation represents, in the chosen basis, the abstract linear operator $\Omega$ transforming a vector $\ket{V}$ into $\ket{V'}$.} Just as abstract vectors turn into numbers (the components, assembled into a column) in a basis, so do linear operators turn into matrices. We use the same symbol to represent the matrix as we do to represent the operator in the abstract. The first column of the matrix contains the numbers $\Omega_{11},\Omega_{21}\dots\Omega_{n1}$, which are the components of the first basis vector after the operator has acted on it. Likewise \emph{the $j$-th column of the matrix contains the components of the $j$-th basis vector after the transformation.} Given this \emph{mnemonic} or Eqn.~\er{9.3.16} we can write down the matrix corresponding to $R_z(\pi/2)$
+\begin{equation}
+R_z(\pi/2)=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}. \eqn{9.3.19}
+\end{equation}
+
+% Source PDF 259
+\origpage{250}%
+\begin{problem}{9.3.1}
+Verify Eqn.~\er{9.3.19} using the mnemonic or Eqn.~\er{9.3.16}.
+\end{problem}
+
+\begin{problem}{9.3.2}
+Find the matrices corresponding to the projection operators $P_x,P_y,P_z$ which preserve the components of a vector in the directions $x$, $y$, or $z$ respectively but kill the other two. Either use the mnemonic or Eqn.~\er{9.3.16}. What do you get when you form the sum of the projection operators? Give arguments for why the result had to be so.
+\end{problem}
+
+\begin{problem}{9.3.3}
+Is the operator $SQ$ which squares the components of a vector a linear operator? Give some explanation.
+\end{problem}
+
+With the mnemonic still fresh in mind let us pause to note an important property of matrices describing rotations. Imagine some rigid rotation $R$ that transforms the usual unit vectors $\vect{i}$, $\vect{j}$, and $\vect{k}$ to $\vect{i}'$, $\vect{j}'$, and $\vect{k}'$. By our mnemonic it is given by the following matrix:
+\begin{equation}
+R_{ij}=\begin{bmatrix}
+\vect{i}\cdot\vect{i}'&\vect{i}\cdot\vect{j}'&\vect{i}\cdot\vect{k}'\\
+\vect{j}\cdot\vect{i}'&\vect{j}\cdot\vect{j}'&\vect{j}\cdot\vect{k}'\\
+\vect{k}\cdot\vect{i}'&\vect{k}\cdot\vect{j}'&\vect{k}\cdot\vect{k}'\end{bmatrix} \eqn{9.3.20}
+\end{equation}
+that is to say, the $n$-th column contains the components of the $n$-th transformed basis vector. In the present problem, where the transformation is a rigid rotation \emph{we know that $\vect{i}'$, $\vect{j}'$, and $\vect{k}'$ form an orthonormal set of vectors: the rotation does not change the lengths or angles between vectors.} Thus the sum of the squares of each column in $R$ is unity while the dot product of two columns is zero. It turns out that this makes $R$ an orthogonal matrix
+\begin{equation}
+R^TR=I. \eqn{9.3.21}
+\end{equation}
+To see this, evaluate $R^TR$ and remember that
+\begin{align}
+\vect{A}\cdot\vect{B} &= A_xB_x+A_yB_y+A_zB_z \notag\\
+ &= (\vect{A}\cdot\vect{i})(\vect{B}\cdot\vect{i})+(\vect{A}\cdot\vect{j})(\vect{B}\cdot\vect{j}) \notag\\
+ &+ (\vect{A}\cdot\vect{k})(\vect{B}\cdot\vect{k}). \eqn{9.3.22}
+\end{align}
+
+You will find that the $ij$ entry of $R^TR$ is just $\vect{i}'\cdot\vect{j}'=\delta_{i'j'}$.
+
+Note also that the \emph{rows} of $R$ are also orthonormal: this is because they contain the components of the old basis vectors in the rotated basis. Likewise, in a complex vector space, unitary matrices ($U^\dagger U=I$) convert orthonormal bases to each other.
+
+\begin{problem}{9.3.4}
+Verify that the rotation matrix is indeed orthogonal by carrying out the steps indicated above.
+\end{problem}
+
+% Source PDF 260
+\origpage{251}%
+\begin{problem}{9.3.5}
+You have seen above the matrix $R_z$ (Eqn.~\er{9.3.19}) that rotates by $\pi/2$ about the $z$-axis. Construct a matrix that rotates by an arbitrary angle about the $z$-axis. Repeat for a rotation around the $x$-axis by some other angle. Verify that each matrix is orthogonal. Take their product and verify that it is also orthogonal. Show in general that the product of two orthogonal matrices is orthogonal. (Remember the rule for the transpose of a product).
+\end{problem}
+
+\begin{problem}{9.3.6}
+Construct the matrix of the operator $R_x(\pi/2)$ that rotates around the $x$-axis by $90^\circ$. Calculate $[R_z(\pi/2),R_x(\pi/2)]$.
+\end{problem}
+
+\begin{problem}{9.3.7}
+Repeat this calculation with both rotation angles equal to $45^\circ$.
+\end{problem}
+
+Consider the sum of two linear operators. The matrix representing the sum is the sum of the corresponding matrices. The proof is left as an exercise. How about the product?
+
+Consider the relation
+\begin{equation}
+\ket{V''}=M(N\ket{V}) \eqn{9.3.23}
+\end{equation}
+by which we mean that $N$ acts on $\ket{V}$ to give
+\begin{equation}
+N\ket{V}=\ket{V'} \eqn{9.3.24}
+\end{equation}
+and then $M$ acts on $\ket{V'}$ to give $\ket{V''}$. Let us denote by $MN$ the operator that will produce the same effect in one step. Thus
+\begin{align}
+\ket{V''} &= M\ket{V'} \eqn{9.3.25}\\
+ &= M(N\ket{V}) \eqn{9.3.26}\\
+ &\equiv (MN)\ket{V}. \eqn{9.3.27}
+\end{align}
+What are the matrix elements of $MN$? We find them as follows. First we dot both sides of Eqn.~\er{9.3.25} by $\bra{i}$ to get
+\begin{align}
+v''_i &= \me{i}{M}{V'} \eqn{9.3.28}\\
+ &= \sum_j M_{ij}v'_j \eqn{9.3.29}\\
+ &= \sum_j M_{ij}\sum_k N_{jk}v_k \eqn{9.3.30}\\
+ &\equiv \sum_k(MN)_{ik}v_k, \eqn{9.3.31}
+\end{align}
+% Source PDF 261
+\origpage{252}%
+where in the last line we have the result of dotting both sides of Eqn.~\er{9.3.27} with $\bra{i}$. By comparing the last two equations we find
+\begin{equation}
+(MN)_{ik}=\sum_j M_{ij}N_{jk}, \eqn{9.3.32}
+\end{equation}
+\emph{which simply means that the matrix corresponding to $MN$ is given by the product of the matrices representing $M$ and $N$.}
+
+Recall that with each matrix $M$ we can associate an adjoint matrix $M^\dagger$ obtained by transpose conjugation. \emph{The adjoint matrix must in turn correspond to another distinct but related operator.} We call that operator the adjoint of the original operator and use the dagger in its label as we did with its matrix.
+
+\begin{definition}{9.9}
+An operator is hermitian or unitary if the corresponding matrix is. Likewise an operator is the inverse of another if the corresponding matrices are inverses.
+\end{definition}
+
+For later reference we derive the following result. Consider
+\begin{align}
+\me{V}{\Omega}{W}^* &= \left[\sum_i\sum_j v_i^*\Omega_{ij}w_j\right]^* \eqn{9.3.33}\\
+ &= \sum_i\sum_j v_i\Omega_{ij}^*w_j^* \eqn{9.3.34}\\
+ &= \sum_i\sum_j w_j^*\Omega_{ji}^\dagger v_i \eqn{9.3.35}\\
+ &= \me{W}{\Omega^\dagger}{V} \eqn{9.3.36}\\
+ &= \me{W}{\Omega}{V}\quad\text{if hermitian} \eqn{9.3.37}\\
+ &= \me{W}{\Omega^{-1}}{V}\quad\text{if unitary} \eqn{9.3.38}
+\end{align}
+
+\section{Some Advanced Topics}\label{sec:9.4}
+\begin{fineprint}
+\noindent\textbf{Digression on dual spaces}\par\nobreak
+\noindent We begin with a technical point regarding the inner product, which is a number we are trying to generate from two kets $\ket{V}$ and $\ket{W}$, which are \emph{both represented by column vectors} in some basis. Now there is no way to make a number out of two columns by direct matrix multiplication, but there is a way to make a number by matrix multiplication of a row times a column. \emph{Our trick for producing a number out of two columns has been to associate a unique row vector with one column (its transpose conjugate) and form its matrix product with the column representing the other.} This has the feature that the answer depends on which of the two vectors we are going to convert to the
+% Source PDF 262
+\origpage{253}%
+row, the two choices ($\braket{V}{W}$ and $\braket{W}{V}$) leading to answers related by complex conjugation as per axiom B-I.
+
+But one can also take the following alternate view. Column vectors are concrete manifestations of an abstract vector $\ket{W}$ or ket in a basis. We can also work backwards and go from the column vectors to the abstract kets. But then it is similarly possible to work backwards and associate with each \emph{row vector} an abstract object $\bra{V}$, called \emph{bra-V.} Now we can name the bra's as we want but let us do the following. Associated with every ket $\ket{V}$ is a column vector. Let us take its \emph{adjoint,} or transpose conjugate and form a row vector. The abstract bra associated with this will bear the same label, i.e., be called $\bra{V}$. \emph{Thus there are two vector spaces, the space of kets and a} dual space \emph{of bras, with a ket for every bra and vice versa (the components being related by the adjoint operation).} Inner products are really defined only between bras and kets and hence between elements of two distinct but related vector spaces. There is a basis of vectors $\ket{i}$ for expanding kets and a similar basis $\bra{i}$ for expanding bras. The basis ket $\ket{i}$ is represented in the basis we are using by a column vector with all zeros except for a 1 in the $i$-th row, while the basis bra $\bra{i}$ is a row vector with all zeros except for a 1 in the $i$-th column.
+
+All this may be summarized as follows:
+\begin{equation}
+\ket{V}\leftrightarrow\begin{bmatrix}v_1\\v_2\\[.8ex]\vdots\\[1.5ex]v_n\end{bmatrix}\leftrightarrow[v_1^*,v_2^*,\dots v_n^*]\leftrightarrow\bra{V}. \eqn{9.4.1}
+\end{equation}
+where $\leftrightarrow$ means ``within a basis.''
+
+There is however nothing wrong with the first viewpoint of associating a scalar product with a pair of columns or kets (making no reference to another dual space) and living with the asymmetry between the first and second vector in the inner product (which one to transpose conjugate?) After all, we live with the fact that the cross product is sensitive the order of the factors.
+
+If you found the above discussion heavy going, you can temporarily ignore it. The only thing you must remember is that in the case of a general nonarrow vector space:
+\begin{itemize}
+\item Vectors can still be assigned components in some orthonormal basis, just as with arrows, but these may be complex.
+\item The inner product of any two vectors is given in terms of these components by Eqn.~\er{9.2.16}. This product obeys all the axioms.
+\end{itemize}
+
+\medskip
+\finehead{Adjoint operation}
+We have seen that we may pass from the column representing a ket to the row representing the corresponding bra by the adjoint operation, i.e., transpose conjugation. Let us now ask: if $\bra{V}$ is the bra corresponding to the ket $\ket{V}$ what bra corresponds to $a\ket{V}$ where $a$ is some scalar? By going to any basis it is readily found that
+\begin{equation}
+a\ket{V}\to\begin{bmatrix}av_1\\av_2\\[.8ex]\vdots\\[1.5ex]av_n\end{bmatrix}\to[a^*v_1^*,a^*v_2^*,\dots a^*v_n^*]\to\bra{V}a^*. \eqn{9.4.2}
+\end{equation}
+
+It is customary to write $a\ket{V}$ as $\ket{aV}$ and the corresponding bra as $\bra{aV}$. What we have found is that
+\begin{equation}
+\bra{aV}=\bra{V}a^*. \eqn{9.4.3}
+\end{equation}
+
+% Source PDF 263
+\origpage{254}%
+As a result, we can say that if we have an equation among kets such as
+\begin{equation}
+a\ket{V}=b\ket{W}+c\ket{Z}+\cdots\;; \eqn{9.4.4}
+\end{equation}
+this implies another one among the corresponding bras:
+\begin{equation}
+\bra{V}a^*=\bra{W}b^*+\bra{Z}c^*+\cdots\;. \eqn{9.4.5}
+\end{equation}
+The two equations above are said to be \emph{adjoints of each other.} Just as any equation involving complex numbers implies another obtained by taking the complex conjugates of both sides, an equation between (bras) kets implies another one between (kets) bras. If you think in a basis, you will see that this follows simply from the fact that if two columns are equal, so are their transpose conjugates.
+
+Here is the rule for taking the adjoint:
+\begin{statement}
+To take the adjoint of a linear equation relating kets (bras), replace every ket (bra) by its bra (ket) and complex conjugate all coefficients.
+\end{statement}
+
+We can extend this rule as follows. Suppose we have an expansion for a vector:
+\begin{equation}
+\ket{V}=\sum_{i=1}v_i\ket{i} \eqn{9.4.6}
+\end{equation}
+in terms of basis vectors. The adjoint is
+\[
+\bra{V}=\sum_{i=1}\bra{i}v_i^*
+\]
+
+Recalling that $v_i=\braket{i}{V}$ and $v_i^*=\braket{V}{i}$, it follows that the adjoint of
+\begin{equation}
+\ket{V}=\sum_{i=1}\ket{i}\braket{i}{V} \eqn{9.4.7}
+\end{equation}
+is
+\begin{equation}
+\bra{V}=\sum_{i=1}\braket{V}{i}\bra{i} \eqn{9.4.8}
+\end{equation}
+from which comes the rule:
+\begin{statement}
+To take the adjoint of an equation involving bras and kets and coefficients, reverse the order of all factors, exchanging bras and kets and complex conjugating all coefficients.
+\end{statement}
+
+\finehead{Taking the adjoint in expressions with operators}
+Recall that every relation involving matrices, column vectors and scalars implied another one where we took the adjoint of everything in sight and reversed the order of factors. (For scalars, the adjoint is just the complex conjugate. Since scalars commute with everything, there is no real need to reverse their order, but this may be done for uniformity.) \emph{This is the concrete representation in a basis of the statement that every relation between operators, kets and scalars has a counterpart with operators replaced by their adjoints and kets replaced by their bras and scalars replaced by their conjugates.} For example
+\begin{equation}
+\ket{V}=5i\Omega\ket{W}+\ket{Z} \eqn{9.4.9}
+\end{equation}
+implies that
+\begin{equation}
+\bra{V}=-5i\bra{W}\Omega^\dagger+\bra{Z}. \eqn{9.4.10}
+\end{equation}
+\end{fineprint}
+
+% Source PDF 264
+\section{The Eigenvalue Problem}\label{sec:9.5}
+\origpage{255}%
+We now turn to a basic problem in the theory of linear operators. We first learn what the problem is and what its solution are, and then turn to applications.
+
+Consider some general nontrivial operator $\Omega$. When it acts on a vector $\ket{V}$ it gives us another one related to it in some complicated way, involving rotations, rescalings, and so on. But a nontrivial operator (which is not the identity or a multiple of it) can have some privileged vectors, called its \emph{eigenvectors} on which its action is to simply multiply by a number, which is called the corresponding \emph{eigenvalue.} Take for example $R_z(\pi/2)$. While its effect on a generic vector is to rotate it, its action on vectors along the $z$-axis is to leave them alone. Thus we can say that any vector along $z$-axis is an eigenvector of $R_z(\pi/2)$ with eigenvalue $1$.
+
+Consider one more example, the operator $M$ which has the following matrix representation:
+\begin{equation}
+M=\begin{bmatrix} 0 & 1\\ 1 & 0\end{bmatrix}. \eqn{9.5.1}
+\end{equation}
+This operator exchanges the components of any vector:
+\begin{equation}
+\begin{bmatrix} 0 & 1\\ 1 & 0\end{bmatrix}\begin{bmatrix} v_1\\ v_2\end{bmatrix}=\begin{bmatrix} v_2\\ v_1\end{bmatrix}. \eqn{9.5.2}
+\end{equation}
+This will affect a generic vector in a nontrivial way. But it will have no effect on a vector with equal components. This statement has a geometric interpretation. Imagine the vectors as lying in the $x$-$y$ plane. Exchanging the components amounts to reflecting them on a mirror passing through the origin at $45^\circ$ exactly between the two axes. (Hence the name $M$.) Clearly any vector along the mirror is unaffected by this reflection, as shown in Fig.~\fr{9.2}. Let us choose as a representative from this direction one with $v_1=v_2=1$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-02}
+  \figcaption{9.2}{The effect of the operator $M$ is to act as a mirror through the origin at $45^\circ$.}
+\end{figure}
+
+From the figure it is clear that we can get another set of special vectors: these lie perpendicular to the mirror and get reflected to minus themselves, i.e., correspond to eigenvalue $-1$. These have equal and opposite components. Let us choose as a representative of this direction one with $v_1=-v_2=1$. Thus
+\begin{equation}
+\begin{bmatrix} 0 & 1\\ 1 & 0\end{bmatrix}\begin{bmatrix} 1\\ \pm 1\end{bmatrix}=\pm 1\begin{bmatrix} 1\\ \pm 1\end{bmatrix}. \eqn{9.5.3}
+\end{equation}
+It seems apparent that there are no other eigenvectors.
+
+We would like to ask the following questions at this point:
+\begin{itemize}
+\item How are the eigenvectors and eigenvalues to be found in the case of a general operator?
+\item Will the eigenvalues always be $\pm 1$? Will they always be real?
+\item
+% Source PDF 265
+\origpage{256}%
+Will the eigenvectors corresponding to different eigenvalues always be perpendicular as in the case of $M$?
+\item Will it generally be true that given one eigenvector, any multiple of it is also an eigenvector? In other words, will they always be defined only in their direction (as being parallel or perpendicular to the mirror in our example)?
+\item Will an $n\times n$ matrix always have $n$ eigenvectors and eigenvalues?
+\end{itemize}
+
+So we begin with the general eigenvalue equation:
+\begin{equation}
+\Omega\ket{V}=\omega\ket{V}. \eqn{9.5.4}
+\end{equation}
+Thus $\ket{V}$ is an \emph{eigenvector of $\Omega$ with eigenvalue $\omega$.} It is common to name the eigenvector by its eigenvalue. I will also use, as far as possible, lower case symbols for the eigenvalue corresponding to an operator denoted by the corresponding upper case symbol. Henceforth we will follow this convention and rewrite the eigenvalue equation as\fn{This nomenclature tells us at once that the vector $\ket{\omega}$ is an eigenvector of $\Omega$ with eigenvalue $\omega$. This can be very useful in, say quantum physics, where we may be working with many eigenvectors of many operators. This nomenclature is not common in mathematics literature.}
+\begin{equation}
+\Omega\ket{\omega}=\omega\ket{\omega}. \eqn{9.5.5}
+\end{equation}
+Suppose we wish to see if an operator has any eigenvectors and if so, what they are and what the corresponding eigenvalues are. We carry out the following
+% Source PDF 266
+\origpage{257}%
+manipulations on the eigenvalue equation:
+\begin{align}
+\Omega\ket{\omega} &= \omega\ket{\omega}=\omega I\ket{\omega} \eqn{9.5.6}\\
+(\Omega-\omega I)\ket{\omega} &= \ket{0} \eqn{9.5.7}\\
+\ket{\omega} &= (\Omega-\omega I)^{-1}\ket{0}. \eqn{9.5.8}
+\end{align}
+There, we solved the equation! That is the good news. The bad news is that the result is trivial since any matrix acting on the null vector (all components zero) is going to give the null vector. We have just found that the null vectors obeys the eigenvalue equation for any eigenvalue! Of course what we really want is a nonzero eigenvector (as in the mirror example) and some way to select out its eigenvalues ($\pm 1$) from all possible numbers. Looking at the last equation we see that the only possible hope is if the inverse operator multiplying the null vector is infinite. Suppose we go to some basis where all operators have become matrices. The inverse of any matrix is the cofactor transpose divided by the determinant. The cofactor of a finite matrix is clearly finite. \emph{Thus the determinant of $\Omega-\omega I$ must vanish if a nontrivial eigenvector is to exist.} If you imagine computing the determinant of such an $n\times n$ matrix you will see that it leads to a polynomial in $\omega$ of order $n$. This is called the \emph{characteristic polynomial.} An $n$-th order polynomial will have $n$ roots, i.e., vanish at $n$ points, possibly complex. These are the allowed eigenvalues. To find the eigenvectors, we must go back to the eigenvalue equation with this eigenvalue. Let us work out the example of $M$. The eigenvalue equation is
+\begin{equation}
+M\ket{m}=m\ket{m} \eqn{9.5.9}
+\end{equation}
+where we are labeling the eigenket by the eigenvalue. In concrete form (in our basis) the characteristic equation becomes
+\begin{equation}
+\begin{vmatrix} 0-m & 1\\ 1 & 0-m\end{vmatrix}=m^2-1=0 \eqn{9.5.10}
+\end{equation}
+with roots $\pm 1$ as advertised earlier. Let us now find the eigenvector corresponding to $m=1$. Its components obey
+\begin{equation}
+\begin{bmatrix} 0 & 1\\ 1 & 0\end{bmatrix}\begin{bmatrix} v_1\\ v_2\end{bmatrix}=+1\begin{bmatrix} v_1\\ v_2\end{bmatrix}. \eqn{9.5.11}
+\end{equation}
+Comparing coefficients we get two equations:
+\begin{align}
+v_1 &= v_2 \eqn{9.5.12}\\
+v_2 &= v_1. \eqn{9.5.13}
+\end{align}
+Notice that the two equations are redundant. But let us not complain: this is what made the determinant vanish and kept the problem alive. But how are we to find the two-dimensional vector given just one equation? The one good equation
+% Source PDF 267
+\origpage{258}%
+residing in the two equations above tells us the \emph{direction} of the eigenvector: its components are equal and it points in the $45^\circ$ direction, halfway between between the basis vectors. But what is its length? \emph{The eigenvalue equation will never tell us.} We know the reason in the case of the mirror, but what is it in general?
+
+To understand this go back to Eqn.~\er{9.5.5}. Multiply both sides by a scalar $a$ from the left, use the linearity of the operator to slide it past the operator to the ket as follows
+\begin{align}
+a\Omega\ket{\omega} &= a\omega\ket{\omega} \eqn{9.5.14}\\
+\Omega(a\ket{\omega}) &= \omega(a\ket{\omega}) \eqn{9.5.15}
+\end{align}
+and you see that \emph{if $\ket{\omega}$ is an eigenvector with eigenvalue $\omega$ so is $a\ket{\omega}$.} Thus the eigenvalue equation can determine the eigenvector only in its ``direction'' (i.e., determine the ratio of its components) but not its absolute value. One can pick any vector in this direction. We usually pick one that is normalized. In the present case that gives
+\begin{equation}
+\ket{m=+1}\to\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 1\end{bmatrix}. \eqn{9.5.16}
+\end{equation}
+where I use $\to$ rather than $=$ because you can't really equate an abstract vector to its representation in a basis. Hereafter I will not be so pedantic and use the $=$ sign which really means ``equal in this basis.''
+
+The eigenvector is still not unique, we can multiply all components by a unimodular phase factor without changing the norm. The usual procedure is to keep things as simple as possible and stop with the solution above. Note that eigenvectors related by rescaling are never counted as different solutions. There is however a second truly distinct eigenvector corresponding to eigenvalue $-1$. We can find it the same way and obtain
+\begin{equation}
+\ket{m=-1}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ -1\end{bmatrix}. \eqn{9.5.17}
+\end{equation}
+Assembling together the full solution we have:
+\begin{equation}
+\ket{m=+1}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 1\end{bmatrix}\qquad\qquad
+\ket{m=-1}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ -1\end{bmatrix}. \eqn{9.5.18}
+\end{equation}
+
+\begin{problem}{9.5.1}
+Provide the details leading to Eqn.~\er{9.5.18}.
+\end{problem}
+
+Let us return to $R_z(\pi/2)$ and consider its eigenvalue problem. We know that any vector along the $z$-axis will be \emph{invariant} with eigenvalue $1$. Are there any more eigenvectors? It is hard to imagine any other vector (not along the $z$-axis)
+% Source PDF 268
+\origpage{259}%
+that will not get changed in its direction by $R$. Since our intuition stops here, let us follow the machinery. The characteristic equation for the eigenvalue $r$ is
+\begin{equation}
+\begin{vmatrix} -r & -1 & 0\\ 1 & -r & 0\\ 0 & 0 & 1-r\end{vmatrix}=(r-1)(r^2+1)=0 \eqn{9.5.19}
+\end{equation}
+with the solutions\ednote{The determinant in \er{9.5.19} equals $(1-r)(r^2+1)$, the negative of the printed expression; the roots are not affected.}
+\begin{equation}
+r=1,i,-i. \eqn{9.5.20}
+\end{equation}
+We already know that the eigenvector corresponding to $r=1$ is
+\begin{equation}
+\ket{r=1}=\begin{bmatrix} 0\\ 0\\ 1\end{bmatrix} \eqn{9.5.21}
+\end{equation}
+as you may verify.
+
+It is clear why our intuition did not produce the other two eigenvectors: they do not correspond to real eigenvalues. Plugging back the eigenvalue $i$ we get the following equations for the components of the eigenvector:
+\begin{equation}
+\begin{bmatrix} 0 & -1 & 0\\ 1 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\begin{bmatrix} v_1\\ v_2\\ v_3\end{bmatrix}=i\begin{bmatrix} v_1\\ v_2\\ v_3\end{bmatrix} \eqn{9.5.22}
+\end{equation}
+which tell us
+\begin{align}
+-v_2 &= iv_1 \eqn{9.5.23}\\
+v_1 &= iv_2 \eqn{9.5.24}\\
+v_3 &= iv_3. \eqn{9.5.25}
+\end{align}
+The last equation tells us $v_3=0$. The first two parrot each other and tell us $v_2=-iv_1$. So we make a choice $v_1=1/\sqrt{2},v_2=-i/\sqrt{2},v_3=0$. We can similarly solve for the third vector. Here is the full set of eigenvectors labeled by the eigenvalues:
+\begin{equation}
+\ket{r=1}=\begin{bmatrix} 0\\ 0\\ 1\end{bmatrix}\quad
+\ket{r=i}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ -i\\ 0\end{bmatrix}\quad
+\ket{r=-i}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ i\\ 0\end{bmatrix} \eqn{9.5.26}
+\end{equation}
+
+\begin{problem}{9.5.2}
+Find the eigenvalues and normalized eigenvectors of $R_z(\theta)$.
+\end{problem}
+
+% Source PDF 269
+\origpage{260}%
+\begin{problem}{9.5.3}
+Find the eigenvalues and normalized eigenvectors of
+\[
+\begin{bmatrix} 1 & 3 & 1\\ 0 & 2 & 0\\ 0 & 1 & 4\end{bmatrix}\quad
+\begin{bmatrix} 0 & 0 & 1\\ 0 & 0 & 0\\ 1 & 0 & 0\end{bmatrix}\quad
+\begin{bmatrix} 1 & 1 & 0\\ 1 & 0 & 1\\ 0 & 1 & 1\end{bmatrix}
+\]
+and
+\[
+\begin{bmatrix} 0 & 1 & 0\\ 1 & 0 & 1\\ 0 & 1 & 0\end{bmatrix}\quad
+\begin{bmatrix} 2 & 2 & 0\\ 2 & 2 & 2\\ 0 & 2 & 2\end{bmatrix}\quad
+\begin{bmatrix} 5 & 0 & \sqrt{3}\\ 0 & 3 & 0\\ \sqrt{3} & 0 & 3\end{bmatrix}.
+\]
+\end{problem}
+
+You are no doubt wondering what all this is good for. We turn to that after making one final set of observations. If you look at the eigenvalues of $M$, Eqn.~\er{9.5.18}, you will notice that its two eigenvalues are real. Perhaps this is the property of all real matrices? No, look at the eigenvalues of $R_z(\pi/2)$, Eqn.~\er{9.5.20}, which equal $1,\pm i$. On the other hand the eigenvalues of $R_z(\pi/2)$ and in general $R_z(\theta)$ (Problem (\probr{9.5.2}.)) are unimodular. Notice also that in all three cases the eigenvectors are mutually orthogonal. (For complex eigenvectors remember to complex conjugate the components of the first vector in the inner product.) All these results are covered by the following two very important theorems:
+
+\begin{theorem}{9.7}
+The eigenvalues of a hermitian operator are real and its eigenvectors corresponding to different eigenvalues are orthogonal.
+\end{theorem}
+
+\begin{theorem}{9.8}
+The eigenvalues of a unitary matrix are unimodular and the eigenvectors corresponding to different eigenvalues are orthogonal.
+\end{theorem}
+
+\proofhead Since the proof is similar for the hermitian and unitary cases in the early stages they will be treated together initially. Thus let $\Omega$ be the operator, hermitian or unitary and let $\ket{\omega_1}$ and $\ket{\omega_2}$ be two of its eigenkets:
+\begin{align}
+\Omega\ket{\omega_1} &= \omega_1\ket{\omega_1} \eqn{9.5.27}\\
+\Omega\ket{\omega_2} &= \omega_2\ket{\omega_2}. \eqn{9.5.28}
+\end{align}
+Dotting the first with $\bra{\omega_2}$ and the second with $\bra{\omega_1}$ we find
+\begin{align}
+\me{\omega_2}{\Omega}{\omega_1} &= \omega_1\braket{\omega_2}{\omega_1} \eqn{9.5.29}\\
+\me{\omega_1}{\Omega}{\omega_2} &= \omega_2\braket{\omega_1}{\omega_2}. \eqn{9.5.30}
+\end{align}
+Now take the complex conjugate of the lower equations and use Eqn.~\er{9.3.36}.\fn{Or, if you like, take the adjoint, which means we write all factors in reverse order after changing bras to kets and vice versa, operators to their adjoints and scalars into their complex conjugates.} This gives
+\begin{equation}
+\me{\omega_2}{\Omega^\dagger}{\omega_1}=\omega_2^*\braket{\omega_2}{\omega_1} \eqn{9.5.31}
+\end{equation}
+% Source PDF 270
+\origpage{261}%
+Now consider the hermitian case $\Omega=\Omega^\dagger$. Then the left-hand sides of Eqns.~\er{9.5.29} and Eqn.~\er{9.5.31} become equal. Subtracting the right-hand sides we get
+\begin{equation}
+0=(\omega_1-\omega_2^*)\braket{\omega_2}{\omega_1} \eqn{9.5.32}
+\end{equation}
+which means \emph{one of the two factors must vanish.} If we consider the case where $1$ and $2$ refer to the same vector we find the eigenvalue is real:
+\begin{equation}
+\omega_1=\omega_1^* \eqn{9.5.33}
+\end{equation}
+since $\braket{\omega_1}{\omega_1}\neq 0$ for a nontrivial eigenket. If we next consider $1\neq 2$ with $\omega_1\neq\omega_2$, we find from the same equation that it is the dot product which must vanish:
+\begin{equation}
+\braket{\omega_2}{\omega_1}=0, \eqn{9.5.34}
+\end{equation}
+i.e., the eigenvectors are orthogonal.
+
+Notice that even after saying $1$ and $2$ referred to two different eigenvectors, it was additionally required that $\omega_1\neq\omega_2$. This is because the operator can be \emph{degenerate:} eigenvalues corresponding to two distinct, nonparallel vectors can sometimes be equal. The proof fails there. We shall assume for the moment no degeneracy and return to the degenerate case later.
+
+In the unitary case setting $\Omega^\dagger=\Omega^{-1}$ in Eqn.~\er{9.5.31}, we find
+\begin{align}
+\me{\omega_2}{\Omega^{-1}}{\omega_1} &= \omega_2^*\braket{\omega_2}{\omega_1} \eqn{9.5.35}\\
+\omega_1^{-1}\braket{\omega_2}{\omega_1} &= \omega_2^*\braket{\omega_2}{\omega_1} \eqn{9.5.36}\\
+0 &= (\omega_1^{-1}-\omega_2^*)\braket{\omega_2}{\omega_1}, \eqn{9.5.37}
+\end{align}
+where we have used the fact that the eigenvector of any operator is also the eigenvector of the inverse with the inverse eigenvalue. (Prove this.)
+
+Once again the zero must be either due to the inner product or the prefactor in brackets. If we choose $\ket{\omega_1}=\ket{\omega_2}$, we find the prefactor vanishes:
+\begin{equation}
+\omega_1^*=\omega_1^{-1}, \eqn{9.5.38}
+\end{equation}
+i.e., the eigenvalue is unimodular. If we choose the kets to be distinct with distinct eigenvalues in Eqn.~\er{9.5.37}, the inner product vanishes:
+\begin{equation}
+\braket{\omega_2}{\omega_1}=0, \eqn{9.5.39}
+\end{equation}
+i.e., the vectors with different eigenvalues are orthogonal. \proofend
+
+\emph{An important implication of these theorems is that every hermitian or unitary operator generates very naturally an orthonormal basis: the basis of its eigenvectors.} Recall that just like abstract kets or bras have a life of their own, so do operators, and that they turn into numbers, namely matrices, only in a given basis. As we change the basis, the matrix representing the operator will change, as will
+% Source PDF 271
+\origpage{262}%
+the components of the vectors. Of course relations between operators and vectors, such as $\ket{V'}=\Omega\ket{V}$ will remain true even though the numbers representing all three keep changing with the basis. With all this mind we ask: How does an operator look in the basis of its eigenvectors? \emph{It is diagonal with its eigenvalues on the diagonal.} Recall the mnemonic: the $n$-th column is the image of the $n$-th basis vector after the operator has acted on it. On the eigenbasis, the action is simply that of rescaling by the eigenvalue. More formally,
+\begin{equation}
+\me{\omega_j}{\Omega}{\omega_i}=\me{\omega_j}{\omega_i}{\omega_i}=\omega_i\delta_{ij}. \eqn{9.5.40}
+\end{equation}
+The action of a diagonal matrix is a lot simpler than that of a nondiagonal one. \emph{Thus if a problem involving a hermitian or unitary operator is given to us, it will be often profitable to cast the problem in the eigenbasis of the operator to use its simpler form therein. While all bases are mathematically equal, the eigenbasis is more equal than others.} In the section on applications you will see this point exploited repeatedly.
+
+\begin{problem}{9.5.4}
+We saw in Problem(\probr{8.4.10}.) that if $H$ is hermitian, $U=e^{iH}$ is unitary. Show that any eigenvector of $H$ with eigenvalue $h$ is also an eigenvector of $U$ with eigenvalue $e^{ih}$. Thus the theorem that assures us that hermitian operators have an orthonormal set of eigenvectors implies the same for unitary operators which can be written as $e^{iH}$. It turns out (see the next problem) that every unitary operator can be so written.
+\end{problem}
+
+\begin{problem}{9.5.5}
+Let us specialize to a complex two-dimensional vector space. It takes four complex numbers or eight real numbers to fully specify a complex matrix acting on its vectors. Consider a unitary matrix $U$ and hermitian matrix $H$. Show that hermiticity places four real conditions on $H$, so that it takes four real numbers to specify $H$. Show likewise that $U^\dagger U=1$ reduces the eight potential real degrees of freedom to four free ones by imposing four real constraints. Thus setting any given $U=e^{iH}$, we will be able to solve for $H$. The same logic holds in higher dimensions.
+\end{problem}
+
+\begin{problem}{9.5.6}
+The \emph{Cayley--Hamilton Theorem} states that every matrix obeys its characteristic equation. In other words, if $P(\omega)$ is the characteristic polynomial for the matrix $\Omega$, then $P(\Omega)$ vanishes as a matrix. This means that it will annihilate any vector. First prove the theorem for a hermitian $\Omega$ with nondegenerate eigenvectors.
+
+The Cayley--Hamilton theorem can be used to find inverses. Writing out $P(\Omega)=0$, we must get an expression of the form
+\begin{equation}
+a_n\Omega^n+a_{n-1}\Omega^{n-1}+\cdots+a_0=0. \eqn{9.5.41}
+\end{equation}
+Multiplying both sides by $\Omega^{-1}$ and rearranging, we have an expression for $\Omega^{-1}$ in terms of powers of $\Omega$ going up to $\Omega^{n-1}$. Repeat Problem~\probr{8.3.6}. using this theorem.
+\end{problem}
+
+% Source PDF 272
+\origpage{263}%
+\begin{theorem}{9.9}
+If $\Lambda$ and $\Omega$ are nondegenerate, hermitian and commuting, they share a common eigenbasis.
+\end{theorem}
+
+\proofhead We shall establish the theorem by showing that every eigenvector of $\Omega$ is also an eigenvector of $\Lambda$ and \emph{vice versa.} Let $\ket{\omega}$ be a (nondegenerate) eigenvector of $\Omega$:
+\[
+\Omega\ket{\omega}=\omega\ket{\omega}.
+\]
+Acting from the left with $\Lambda$, and using $\Lambda\Omega=\Omega\Lambda$ we find
+\begin{equation}
+\Omega(\Lambda\ket{\omega})=\omega(\Lambda\ket{\omega}) \eqn{9.5.42}
+\end{equation}
+which tells us that $\Lambda\ket{\omega}$ is an eigenvector of $\Omega$ with eigenvalue $\omega$. Now, $\Omega$ being nondegenerate, has only one such eigenvector, namely $\ket{\omega}$, up to the usual latitude in length. So we conclude $\Lambda\ket{\omega}$ must be proportional to $\ket{\omega}$:
+\begin{equation}
+\Lambda\ket{\omega}=\lambda\ket{\omega} \eqn{9.5.43}
+\end{equation}
+where $\lambda$ is the proportionality constant. \emph{But the above equation tells us that $\ket{\omega}$ is an eigenvector of $\Lambda$ (with eigenvalue $\lambda$).} Clearly this argument can be made for every eigenvector of $\Omega$ and also in the reverse direction to show that every eigenvector of $\Lambda$ is an eigenvector of $\Omega$. \proofend
+
+\subsection{Degeneracy}\label{sec:9.5.1}
+When one or more eigenvalues are repeated in solving for the roots of the characteristic polynomial, we say the operator is degenerate. In the nondegenerate case, having found the eigenvalues, we went back to the eigenvalue equation, one eigenvalue at a time, and found the corresponding eigenvector (in direction). With an eigenvalue repeated, we will clearly have some problems. Consider the following example of an operator $M$ represented by a matrix (also denoted by $M$):
+\begin{equation}
+M=\begin{bmatrix} 1 & 0 & 1\\ 0 & 2 & 0\\ 1 & 0 & 1\end{bmatrix}. \eqn{9.5.44}
+\end{equation}
+The characteristic equation is
+\begin{equation}
+(m-2)^2m=0 \eqn{9.5.45}
+\end{equation}
+% Source PDF 273
+\origpage{264}%
+with roots $m=0,2,2$. The case $m=0$ is solved as usual to give
+\begin{equation}
+\ket{m=0}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 0\\ -1\end{bmatrix}. \eqn{9.5.46}
+\end{equation}
+The eigenvalue $m=2$ gives us the following equations for the eigenvector:
+\begin{align}
+-v_1+v_3 &= 0 \eqn{9.5.47}\\
+0 &= 0 \eqn{9.5.48}\\
+v_1-v_3 &= 0. \eqn{9.5.49}
+\end{align}
+\emph{Instead of the usual case where one out of three equations is useless, here two equations are useless.} All we can get out of these three equations is
+\begin{equation}
+v_1=v_3, \eqn{9.5.50}
+\end{equation}
+which does not specify even a direction since nothing is known about $v_2$. \emph{Indeed the above equation merely ensures that the eigenvector lies in the plane perpendicular to the vector with $m=0$.} Thus any vector in this plane is an eigenvector with eigenvalue $2$! We can, if we want, choose any two orthonormal vectors in this plane as our eigenvectors. One arbitrary choice is setting $v_2=1$ for the first member of this pair and choosing the other to be orthogonal to this one:
+\begin{equation}
+\ket{m=2,\text{eigenvector 1}}=\frac{1}{\sqrt{3}}\begin{bmatrix} 1\\ 1\\ 1\end{bmatrix}\quad
+\ket{m=2,\text{eigenvector 2}}=\frac{1}{\sqrt{6}}\begin{bmatrix} 1\\ -2\\ 1\end{bmatrix}. \eqn{9.5.51}
+\end{equation}
+\emph{Thus in the degenerate case there exist infinitely many orthonormal sets of eigenvectors.}
+
+\begin{problem}{9.5.7}
+Find another set for the above case with $v_2=0$ for eigenvector \emph{1.}
+\end{problem}
+
+\begin{problem}{9.5.8}
+Find the eigenvalues and normalized eigenvectors of $P_x$, the projection operator in the $x$-direction.
+\end{problem}
+
+\begin{problem}{9.5.9}
+Find an orthonormal eigenbasis for the following matrices
+\begin{equation}
+\begin{bmatrix} 1 & -1 & -1\\ -1 & 1 & -1\\ -1 & -1 & 1\end{bmatrix}\quad
+\begin{bmatrix} 5 & 0 & 2\\ 0 & 1 & 0\\ 2 & 0 & 2\end{bmatrix}\quad
+\begin{bmatrix} 3 & 1 & 0\\ 1 & 3 & 0\\ 0 & 0 & 2\end{bmatrix} \eqn{9.5.52}
+\end{equation}
+In each case find the inverse by the Cayley--Hamilton Theorem. The answers are not given at the end. If you want, verify the inverse by multiplication with the given matrix.
+\end{problem}
+
+% Source PDF 274
+\noindent\origpage{265}%
+There are two main changes in the face of degeneracy. First, the kets cannot be fully specified by the eigenvalue. Thus $\ket{m=2}$ does not specify an eigenvector up to its normalization, but an entire eigenplane. In general, if an eigenvalue is repeated $r$-times, there will be $r$ useless equations and an $r$-dimensional eigenspace will result. Secondly, even though eigenvectors from different eigenspaces will still be orthogonal, we can get nonorthogonal eigenvectors \emph{within the degenerate space.} Let us note for future reference that \emph{if $\ket{m,1}$ and $\ket{m,2}$ are two eigenvectors of $M$ with eigenvalue $m$, so is any linear combination:}
+\begin{equation}
+M(a_1\ket{m,1}+a_2\ket{m,2})=a_1M\ket{m,1}+a_2M\ket{m,2}=m(a_1\ket{m,1}+a_2\ket{m,2}). \eqn{9.5.53}
+\end{equation}
+
+\begin{problem}{9.5.10}
+Show that the following matrices commute and find a common eigenbasis;
+\begin{equation}
+M=\begin{bmatrix} 1 & 0 & 1\\ 0 & 0 & 0\\ 1 & 0 & 1\end{bmatrix}\quad
+N=\begin{bmatrix} 2 & 1 & 1\\ 1 & 0 & -1\\ 1 & -1 & 2\end{bmatrix} \eqn{9.5.54}
+\end{equation}
+\end{problem}
+
+\begin{problem}{9.5.11}
+\emph{Important quantum problem.} Consider the three \emph{spin-1 matrices:}
+\begin{equation}
+S_x=\frac{1}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0\\ 1 & 0 & 1\\ 0 & 1 & 0\end{bmatrix}\quad
+S_y=\frac{1}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0\\ i & 0 & -i\\ 0 & i & 0\end{bmatrix}\quad
+S_z=\begin{bmatrix} 1 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & -1\end{bmatrix}, \eqn{9.5.55}
+\end{equation}
+which represent the components of the \emph{internal angular momentum} of some elementary particle at rest. That is to say, the particle has some angular momentum unrelated to $\vect{r}\times\vect{p}$. The operator $S^2=S_x^2+S_y^2+S_z^2$ represents the total angular momentum squared. The dynamical state of the system is given by a \emph{state vector} in the complex three dimensional space on which these spin matrices act. By this we mean that all available information on the particle is stored in this vector. According to the laws of quantum mechanics
+\begin{itemize}
+\item A measurement of the angular momentum along any direction will give only one of the eigenvalues of the corresponding spin operator.
+\item The probability that a given eigenvalue will result is equal to the absolute value squared of the inner product of the state vector with the corresponding eigenvector. (The state vector and all eigenvectors are normalized.)
+\item The state of the system immediately following this measurement will be the corresponding eigenvector.
+\end{itemize}
+\noindent (a) What are the possible values we can get if we measure spin along the $z$-axis?\par
+\noindent (b) What are the possible values we can get if we measure spin along the $x$ or
+% Source PDF 275
+\origpage{266}%
+$y$-axis?\par
+\noindent (c) Say we got the largest possible value for $S_x$. What is the state vector immediately afterwards?\par
+\noindent (d) If $S_z$ is now measured what are the odds for the various outcomes? Say we got the largest value. What is the state just after the measurement? If we remeasure $S_x$ at once, will we once again get the largest value?\par
+\noindent (e) What are the outcomes when $S^2$ is measured?\par
+\noindent (f) From the four operators $S_x,S_y,S_z,S^2$, what is the largest number of commuting operators we can pick at a time?\par
+\noindent (g) A particle is in a state given by a column vector
+\[
+\ket{V}=\begin{bmatrix} 1\\ 2\\ 3\end{bmatrix}.
+\]
+First rescale the vector to normalize it. What are the odds for getting the three possible eigenvalues of $S_z$? What is the statistical or weighted average of these values? Compare this to $\me{V}{S_z}{V}$.\par
+\noindent (h) Repeat all this for $S_x$.
+\end{problem}
+
+\section{Applications of Eigenvalue Theory}\label{sec:9.6}
+We will deal with a few examples which involve hermitian and unitary operators. In all the examples the following notion will be exploited: \emph{every hermitian operator generates an orthonormal basis, namely the basis of its eigenvectors and in this basis it has its eigenvalues on the diagonal and zeros elsewhere.}
+
+\subsection{Normal modes of vibration: two coupled masses}\label{sec:9.6.1}
+Consider the problem depicted in Fig.~\fr{9.3}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-03}
+  \figcaption{9.3}{The coupled mass system.}
+\end{figure}
+
+% Source PDF 276
+\origpage{267}%
+Two masses $m$ are resting on a frictionless table between two walls, as shown in the figure. The first mass is connected to the left wall by a spring of force constant $k$, and to the second mass by an identical spring; and the second mass is likewise connected to the right wall by another identical spring. The distance between the walls is such that when all the masses are at rest and in equilibrium, none of the springs is stretched or compressed. The $x$-axis runs from wall to wall and $x_1$ and $x_2$ refer to the displacement of each mass \emph{from its equilibrium position.}
+
+Let us assume that at time $t=0$ all masses are at rest, but displaced from equilibrium by $x_1(0)$ and $x_2(0)$, respectively. The problem is to find the subsequent displacements $x_1(t),x_2(t)$.
+
+The first step is to write down the equations of motion. If the masses are displaced by $x_1$ and $x_2$, the first experiences a leftward force of magnitude $kx_1$ due to the spring to its left and a rightward force $k(x_2-x_1)$ from the (middle) spring to its right. The second mass experiences a leftward force $k(x_2-x_1)$ due the middle spring and a leftward force $kx_2$ due to the right most spring. Thus from Newton's Second Law
+\begin{align}
+\ddot{x}_1(t) &= -\frac{2k}{m}x_1(t)+\frac{k}{m}x_2(t) \eqn{9.6.1}\\
+\ddot{x}_2(t) &= \frac{k}{m}x_1(t)-\frac{2k}{m}x_2(t). \eqn{9.6.2}
+\end{align}
+This problem is so important we will attack it at various levels.
+
+First note that we are dealing with a pair of simultaneous differential equations.\fn{No prior knowledge of differential equations is needed to follow this discussion, except for the fact that a differential equation is a relation in which a function and its derivatives appear.} Thus the evolutions of $x_1(t)$ and $x_2(t)$ are intertwined. (When we try to solve for $x_1(t)$, we find it depends on what $x_2(t)$ is doing and vice versa.) This in turn comes from the coupling between the masses due to the middle spring. Cut that spring out and you see at once that each mass will oscillate with frequency $\omega=\sqrt{k/m}$. But of course the middle spring is there and we must deal with the coupled equations.
+
+Let us approach the coupled equations as we did a pair of simultaneous algebraic equations: try to form combinations that isolate one or the other unknown. (In the case of algebraic equations we were just trying to find two fixed numbers subject to two algebraic equations, while here we are trying to find two functions of time subject to two differential equations.) If we add and subtract the two equations and divide both sides by $\sqrt{2}$ (where the last operation is not necessary but convenient) we find
+\begin{align}
+\ddot{x}_+(t) &= -\frac{k}{m}x_+(t) \eqn{9.6.3}\\
+\ddot{x}_-(t) &= -\frac{3k}{m}x_-(t),\qquad\text{where} \eqn{9.6.4}\\
+% Source PDF 277
+x_\pm(t) &= \frac{x_1(t)\pm x_2(t)}{\sqrt{2}}. \eqn{9.6.5}
+\end{align}
+
+\origpage{268}%
+This is very nice. \emph{It means the variables $x_\pm$ behave like two decoupled simple harmonic oscillators of frequencies $\sqrt{k/m}$ and $\sqrt{3k/m}$, respectively.} As for the solutions describing these motions, the equation they obey tell us they are functions which when differentiated twice are proportional to themselves. These are just sines and cosines of appropriate frequency.\fn{They can also be exponentials, which are equivalent to sines and cosines.} The requirement that the initial velocity equals zero means we rule out the sines and end up with
+\begin{align}
+x_+(t) &= x_+(0)\cos\sqrt{k/m}\,t \eqn{9.6.6}\\
+x_-(t) &= x_-(0)\cos\sqrt{3k/m}\,t. \eqn{9.6.7}
+\end{align}
+Notice that if we set $t=0$, both sides reduce nicely to the initial values $x_\pm(0)$.
+
+We have now solved the problem we posed ourselves, of finding $x_1(t)$ and $x_2(t)$ given $x_1(0)$ and $x_2(0)$. Here is the procedure
+\begin{itemize}
+\item From $x_1(0)$ and $x_2(0)$ form the combinations $x_\pm(0)$.
+\item Go forward in time to evaluate $x_\pm(t)$ which differ from the initial values simply by the cosine factor of appropriate frequency.
+\item Revert back to old coordinates to find $x_1(t)$ and $x_2(t)$.
+\end{itemize}
+\noindent Thus for example
+\begin{equation}
+\begin{aligned}
+x_1(t) &= \frac{x_+(t)+x_-(t)}{\sqrt{2}}\\
+ &= \frac{x_+(0)\cos\sqrt{k/m}\,t+x_-(0)\cos\sqrt{3k/m}\,t}{\sqrt{2}}\\
+ &= \frac{(x_1(0)+x_2(0))\cos\sqrt{k/m}\,t+(x_1(0)-x_2(0))\cos\sqrt{3k/m}\,t}{2}\\
+ &= \tfrac{1}{2}[x_1(0)(\cos\sqrt{k/m}\,t+\cos\sqrt{3k/m}\,t)\\
+ &\mathrel{\phantom{=}}{}+x_2(0)(\cos\sqrt{k/m}\,t-\cos\sqrt{3k/m}\,t)].
+\end{aligned} \eqn{9.6.8}
+\end{equation}
+A similar calculation gives
+\begin{align}
+x_2(t) &= \frac{1}{2}[x_1(0)(\cos\sqrt{k/m}\,t-\cos\sqrt{3k/m}\,t) \notag\\
+ &\qquad{}+x_2(0)(\cos\sqrt{k/m}\,t+\cos\sqrt{3k/m}\,t)]. \eqn{9.6.9}
+\end{align}
+
+While we have solved this particular coupled mass problem with some inspired guessing, many questions remain, such as:
+\begin{itemize}
+\item
+% Source PDF 278
+\origpage{269}%
+How do we know in general if such magic variables like $x_\pm$, which describe decoupled oscillators, exist?
+\item How are the frequencies of vibration, $\sqrt{k/m}$, $\sqrt{3k/m}$, related to the parameters in the problem?
+\item How do we go about finding them, especially when we have several coupled variables?
+\end{itemize}
+
+The answers to these questions lie in the domain of the eigenvalue problem which we have so far studied without any serious motivation. We will now see how a systematic procedure for solving such problems emerges from this formalism.
+
+First we write the equations of motion (\ern{9.6.1}-\ern{9.6.2}) in matrix form
+\begin{equation}
+\begin{bmatrix} \ddot{x}_1(t)\\ \ddot{x}_2(t)\end{bmatrix}=\begin{bmatrix} -\frac{2k}{m} & \frac{k}{m}\\[1.2ex] \frac{k}{m} & -\frac{2k}{m}\end{bmatrix}\begin{bmatrix} x_1(t)\\ x_2(t)\end{bmatrix}, \eqn{9.6.10}
+\end{equation}
+or in more compact form and in obvious notation:
+\begin{equation}
+\ddot{x}=Mx \eqn{9.6.11}
+\end{equation}
+where $x$ is a column vector, called the \emph{state vector}, and $M$ is a $2\times 2$ matrix.
+
+Next we recognize that the matrix equation \er{9.6.11} stands for an abstract equation
+\begin{equation}
+\ket{\ddot{x}}=M\ket{x} \eqn{9.6.12}
+\end{equation}
+written in a basis $\ket{1},\ket{2}$ where the basis states have the following interpretation:
+\begin{align}
+\ket{1}\to\begin{bmatrix} 1\\ 0\end{bmatrix} &= \begin{bmatrix} \text{mass 1 displaced by unity}\\ \text{mass 2 undisplaced}\end{bmatrix} \eqn{9.6.13}\\
+\ket{2}\to\begin{bmatrix} 0\\ 1\end{bmatrix} &= \begin{bmatrix} \text{mass 1 undisplaced}\\ \text{mass 2 displaced by unity}\end{bmatrix} \eqn{9.6.14}
+\end{align}
+A general state is written as
+\begin{equation}
+\ket{x}=x_1\ket{1}+x_2\ket{2} \eqn{9.6.15}
+\end{equation}
+in the abstract, and in this basis as
+\begin{equation}
+\begin{bmatrix} x_1\\ x_2\end{bmatrix}=x_1\begin{bmatrix} 1\\ 0\end{bmatrix}+x_2\begin{bmatrix} 0\\ 1\end{bmatrix}. \eqn{9.6.16}
+\end{equation}
+
+The present basis is very natural physically, since the components of the state vector, $x_1$ and $x_2$, have a direct interpretation as the displacements of the
+% Source PDF 279
+\origpage{270}%
+masses. On the other hand, this basis is inconvenient for the solution of the problem since $M$ is non-diagonal and couples the variables.
+
+So now we argue as follows. Since the matrix $M$ is a real and symmetric (due to Newton's third law), it has its own basis of eigenvectors $\ket{m_I}\equiv\ket{I},\ket{m_{II}}\equiv\ket{II}$ with eigenvalues $m_I$ and $m_{II}$. It takes very little time to find that
+\begin{equation}
+\ket{I}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 1\end{bmatrix}\quad m_I=-\frac{k}{m}\qquad
+\ket{II}=\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ -1\end{bmatrix}\quad m_{II}=-\frac{3k}{m}. \eqn{9.6.17}
+\end{equation}
+
+So let us expand the state vector as follows:
+\begin{equation}
+\ket{x}=x_I\ket{I}+x_{II}\ket{II}. \eqn{9.6.18}
+\end{equation}
+where $x_I=\braket{I}{x}$ and $x_{II}=\braket{II}{x}$. \emph{If we go to this basis, $M$ will become diagonal and the components of $\ket{x}$ in that basis, $x_I$ and $x_{II}$, will evolve independently.} In other words, Eqn.~\er{9.6.12} will become
+\begin{equation}
+\begin{bmatrix} \ddot{x}_I\\ \ddot{x}_{II}\end{bmatrix}=\begin{bmatrix} -\frac{k}{m} & 0\\[.8ex] 0 & -\frac{3k}{m}\end{bmatrix}\begin{bmatrix} x_I\\ x_{II}\end{bmatrix}. \eqn{9.6.19}
+\end{equation}
+Thus $x_I$ and $x_{II}$ obey the equations of two decoupled harmonic oscillators with frequencies $\omega_I=\sqrt{k/m}$ and $\omega_{II}=\sqrt{3k/m}$.
+
+\emph{We now understand $x_\pm$ from the earlier analysis: they are just the projections of the state vector on the eigenvectors of $M$. Likewise, the frequencies of oscillations are just (square roots of minus) the eigenvalues of $M$.}
+
+That $x_I$ and $x_{II}$ obey these decoupled equations can also be seen as follows. Let us apply $\ket{\ddot{x}(t)}=M\ket{x(t)}$ to Eqn.~\er{9.6.18}. We find
+\begin{equation}
+\ddot{x}_I(t)\ket{I}+\ddot{x}_{II}(t)\ket{II}=Mx_I(t)\ket{I}+Mx_{II}(t)\ket{II}=m_Ix_I(t)\ket{I}+m_{II}x_{II}(t)\ket{II}. \eqn{9.6.20}
+\end{equation}
+Equating the coefficients of the orthogonal vectors on both sides we find the two equations governing $x_I$ and $x_{II}$. This analysis also makes clear why we choose to work with the eigenbasis of $M$: its action on them is just to multiply by the eigenvalue. In any event we have
+\begin{align}
+x_I(t) &= x_I(0)\cos\omega_It \eqn{9.6.21}\\
+x_{II}(t) &= x_{II}(0)\cos\omega_{II}t, \eqn{9.6.22}
+\end{align}
+\emph{which constitutes the complete solution to the problem we set out to solve, except it is in the new basis.} What the solution tells us is this. We want to know the future given some initial data at $t=0$. We are used to giving them in terms of the initial displacements of the masses: $x_1(0)$ and $x_2(0)$. Their evolution is coupled. But suppose we give instead $x_I(0)$ and $x_{II}(0)$. Their future values are trivially determined: multiply each initial value by $\cos\omega_it$, $i=
+% Source PDF 280
+I,II$. \origpage{271}%
+As for the initial values, they are the components of the initial state vector in the eigenbasis and so
+\begin{align}
+x_I(0)=\braket{I}{x(0)}=\begin{bmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\end{bmatrix}\begin{bmatrix} x_1(0)\\ x_2(0)\end{bmatrix} &= \frac{x_1(0)+x_2(0)}{\sqrt{2}} \eqn{9.6.23}\\
+x_{II}(0)=\braket{II}{x(0)}=\begin{bmatrix} \frac{1}{\sqrt{2}} & \frac{-1}{\sqrt{2}}\end{bmatrix}\begin{bmatrix} x_1(0)\\ x_2(0)\end{bmatrix} &= \frac{x_1(0)-x_2(0)}{\sqrt{2}}. \eqn{9.6.24}
+\end{align}
+
+The preceding two equations express the new coordinates in terms of the old ones at time zero, but these relations clearly hold at all times. Inverting them we find
+\begin{align}
+x_1(t) &= \frac{x_I(t)+x_{II}(t)}{\sqrt{2}} \notag\\
+ &= \frac{x_I(0)\cos\omega_I(t)+x_{II}(0)\cos\omega_{II}(t)}{\sqrt{2}} \notag\\
+ &= \frac{(x_1(0)+x_2(0))\cos\omega_I(t)+(x_1(0)-x_2(0))\cos\omega_{II}(t)}{2} \eqn{9.6.25}\\
+x_2(t) &= \frac{(x_1(0)+x_2(0))\cos\omega_I(t)-(x_1(0)-x_2(0))\cos\omega_{II}(t)}{2}. \eqn{9.6.26}
+\end{align}
+which can be written in matrix form as\ednote{In \er{9.6.25} and \er{9.6.26} $\cos\omega_I(t)$ and $\cos\omega_{II}(t)$ stand for $\cos\omega_It$ and $\cos\omega_{II}t$.}
+\begin{align}
+\begin{bmatrix} x_1(t)\\ x_2(t)\end{bmatrix} &= \frac{1}{2}\begin{bmatrix} c_I(t)+c_{II}(t) & c_I(t)-c_{II}(t)\\ c_I(t)-c_{II}(t) & c_I(t)+c_{II}(t)\end{bmatrix}\begin{bmatrix} x_1(0)\\ x_2(0)\end{bmatrix} \eqn{9.6.27}\\
+x(t) &= U(t)x(0), \eqn{9.6.28}
+\end{align}
+where $c_i(t)=\cos\omega_it$. This is the complete solution to the problem. \emph{Given any initial state vector in the old basis, we are able to find the state vector at all future times by simply multiplying the initial state by a matrix $U(t)$.} This matrix or the abstract operator it represents is called the \emph{propagator.}
+
+The eigenvectors have a privileged role as initial states. \emph{If at $t=0$ we start in an eigenstate, we remain in a state which is that eigenvector times an overall time dependent factor.} This is clearest from the solutions to the equations of motion in the eigenbasis: if at $t=0$, $x_I=1$ and $x_{II}=0$, then at later times $x_I(t)=\cos\omega_It$ and $x_{II}(t)=0$. Coming back to the old basis this means that under time evolution
+\begin{equation}
+\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 1\end{bmatrix}\to\frac{1}{\sqrt{2}}\begin{bmatrix} 1\\ 1\end{bmatrix}\cos\sqrt{\frac{k}{m}}t. \eqn{9.6.29}
+\end{equation}
+Let us understand this. If we start the system with both masses equally displaced, the middle spring is unaffected. In response to the end springs the masses begin to vibrate independently at frequency $\sqrt{k/m}$. Since they are
+% Source PDF 281
+\origpage{272}%
+always in step the distance between them stays fixed and the middle spring never comes into play. The masses continue to vibrate with equal displacements. This is called a \emph{normal mode of vibration. In a normal mode, the coordinates all have a common time dependence which can be pulled out of the state vector. The coordinates oscillate in step.} Stated differently, the direction of the state vector never changes. If you look at the other eigenvector you get the other normal mode: the masses are initially displaced by equal and opposite amounts. This too will persist with time. The middle spring is distorted twice as much as the end ones now and the net restoring force on each mass is three times as due to one spring and we get a frequency $\sqrt{3k/m}$. The masses continue to have equal and opposite displacements for all times. No other ratio of initial displacements (i.e., ``direction'' of state vector) is preserved with time. For example if the first mass is displaced by unity and the other undisplaced, the initial ratio of displacements does not persist.
+
+\begin{problem}{9.6.1}
+Find the future state of a system with $x_1(0)=1$ and $x_2(0)=0$ at $t=0$.
+\end{problem}
+
+\begin{problem}{9.6.2}
+Find the normal modes and eigenfrequencies if the middle spring has a force constant $2k$.
+\end{problem}
+
+\begin{problem}{9.6.3}
+Find the normal modes and frequencies for a triple mass problem where there are three equal masses $m=1$ hooked up in series with four springs all having force constant $k=1$.
+\end{problem}
+
+\noindent We have introduced the normal modes at the end of the discussion. They can also enter at the very beginning in an equivalent approach to the problem which will now be described. Let us go back to the basic Eqn.~\er{9.6.12}. Our goal is to find all solutions to the problem, for all possible initial conditions (with zero initial velocity). But we first set a more modest goal and look for solutions of special form
+\begin{equation}
+\ket{x(t)}=\ket{x(0)}f(t). \eqn{9.6.30}
+\end{equation}
+There is no guarantee that such a solution, with all components sharing a common time dependence, exists. But let us plug this \emph{ansatz} into the equation of motion and divide both sides by $f(t)$ to find:
+\begin{equation}
+\frac{\ddot{f}(t)}{f(t)}\ket{x(0)}=M\ket{x(0)}. \eqn{9.6.31}
+\end{equation}
+Since the right-hand side has no dependence on time, neither can the left-hand side. this means that
+\begin{equation}
+\frac{\ddot{f}(t)}{f(t)}=\text{constant}=-\omega^2, \eqn{9.6.32}
+\end{equation}
+% Source PDF 282
+\origpage{273}%
+where we have chosen to name the constant $-\omega^2$ in anticipation of what is to unfold. The solution to this equation with zero initial velocity is
+\begin{equation}
+f(t)=f(0)\cos\omega t. \eqn{9.6.33}
+\end{equation}
+We are not done yet: plugging Eqn.~\er{9.6.32} into Eqn.~\er{9.6.31}, we find an eigenvalue equation:
+\begin{equation}
+M\ket{x(0)}=-\omega^2\ket{x(0)}. \eqn{9.6.34}
+\end{equation}
+Thus we find that
+\begin{itemize}
+\item The \emph{ansatz} Eqn.~\er{9.6.30} will work if $f(t)$ is a cosine.
+\item The (negative squared of the) frequency of the cosine must be one of the eigenvalues of the eigenvalue Eqn.~\er{9.6.34}.
+\item The initial state vector must be the corresponding eigenvector.
+\end{itemize}
+\noindent So we have found all (two) solutions of the assumed form. What about the general solution? From the fact that the equation of motion is linear one can readily verify that given two solutions, any linear combination with constant coefficients is also a solution. Let us apply this to the normal modes $\ket{I(t)}=\ket{I}\cos\omega_It$ and $\ket{II(t)}=\ket{II}\cos\omega_{II}t$. Thus
+\begin{equation}
+\ket{x(t)}=x_I(0)\ket{I}\cos\omega_It+x_{II}(0)\ket{II}\cos\omega_{II}t \eqn{9.6.35}
+\end{equation}
+is also a solution. How general is it? At $t=0$, the initial state is
+\begin{equation}
+\ket{x(0)}=x_I(0)\ket{I}+x_{II}(0)\ket{II}. \eqn{9.6.36}
+\end{equation}
+\emph{But the normal modes are the eigenvectors of a hermitian operator and hence form a complete orthonormal basis.} Thus you can form any initial state you want. This means we can solve the initial value problem with any displacement of the masses.
+
+This simple problem exemplifies the strategy employed to solve a whole family of problems in mechanics, quantum mechanics, and so on. For example, in quantum mechanics there is a state vector (recall the spin problem) $\ket{\psi}$ which contains all the information about the system and evolves in time according to Schr\"odinger's equation:
+\begin{equation}
+i\hbar\frac{\partial\ket{\psi}}{\partial t}=H\ket{\psi} \eqn{9.6.37}
+\end{equation}
+where $H$ is a hermitian operator called the \emph{hamiltonian.} How do we find the state $\ket{\psi(t)}$ given $\ket{\psi(0)}$? Exactly as we did here. We will first find the eigenvectors of $H$, go to that basis, solve the problem trivially, and come back to the old basis in which $H$ was given. There will also be normal modes for
+% Source PDF 283
+\origpage{274}%
+which the state at a later time is the initial state times a time-dependent factor. You may remember learning in some elementary course that a system like the hydrogen atom will remain stable if it is in some allowed quantum state with some quantized value of energy. The normal modes are precisely these states: the stable states of hydrogen are given by the eigenvectors of the hamiltonian and the corresponding eigenvalues are the energy levels you learned about.
+
+\subsection{Quadratic forms}\label{sec:9.6.2}
+Consider a real function of two variables expanded in a Taylor series about a stationary point which we take for convenience to be the origin of coordinates:
+\begin{equation}
+f(x,y)=f(0,0)+\frac{x^2}{2}f_{xx}+\frac{y^2}{2}f_{yy}+\frac{xy}{2}f_{xy}+\frac{yx}{2}f_{yx}+\text{higher-order terms}. \eqn{9.6.38}
+\end{equation}
+In this expansion we have no first order derivatives since we are expanding about a stationary point and we have purposely avoided lumping the cross derivative terms using the equality $f_{xy}=f_{yx}$.
+
+This stationary point could be a maximum, minimum, or saddle point. With just one variable we knew for example that if $f_{xx}>0$, then we were at a minimum since any deviation cause a positive definite increase $\frac{x^2}{2}f_{xx}$. The problem here is due to the cross terms $xy$ which have no definite sign. Thus even if all the second derivatives were positive, we could not guarantee the function would go up in all directions. On the other hand if these cross terms were absent we could say that we have a minimum if $f_{xx}>0$, $f_{yy}>0$, a maximum if both were negative and a saddle point if they were of mixed sign.
+
+To proceed further let us associate a vector $\ket{r}$ with the displacement from the stationary point. Clearly in our coordinate system
+\begin{equation}
+\ket{r}\to\begin{bmatrix} x\\ y\end{bmatrix} \eqn{9.6.39}
+\end{equation}
+and
+\begin{align}
+\Delta f=f(x,y)-f(0,0) &= \frac{1}{2}[x\ \,y]\begin{bmatrix} f_{xx} & f_{xy}\\ f_{yx} & f_{yy}\end{bmatrix}\begin{bmatrix} x\\ y\end{bmatrix} \eqn{9.6.40}\\
+ &= \frac{1}{2}\me{r}{F}{r}, \eqn{9.6.41}
+\end{align}
+where $F$ is the matrix of second derivatives. It is real and symmetric and has two orthonormal eigenvectors $\ket{I}$ and $\ket{II}$. Suppose we expand $\ket{r}$ in terms
+% Source PDF 284
+\origpage{275}%
+of these with coefficients $x_I$ and $x_{II}$. Then $\me{r}{F}{r}$ has no cross terms and
+\begin{equation}
+\Delta f=f(x,y)-f(0,0)=\frac{1}{2}(f_Ix_I^2+f_{II}x_{II}^2) \eqn{9.6.42}
+\end{equation}
+where $f_I$ and $f_{II}$ are the eigenvalues of $F$. Now we know by inspection that if both eigenvalues are positive, we are at a minimum since no matter what our displacement from the stationary point, $f$ goes up. Likewise if both eigenvalues are negative, we are at a maximum. In the mixed case we have a saddle point with a maximum along the eigenvector with negative eigenvalue and minimum along the other one. \emph{In summary, to decide if a stationary point is a maximum, minimum, or saddle point, we must solve the eigenvalue problem of the matrix of second derivatives.}
+
+Suppose our $f$ really described the saddle on a horse and that we had chosen our axes so that they were at some oblique direction with respect to the horse. The eigenvectors would then end up pointing parallel and perpendicular to the length of the horse, i.e., aligned with the saddle point's natural axes. So if in some movie you see a dashing physicist hesitate for a split second before jumping on the horse, remember he is diagonalizing a two by two matrix.
+
+Let us consider as an example
+\begin{equation}
+f(x,y)=xy(4+x)-(2x+y)^2. \eqn{9.6.43}
+\end{equation}
+Since
+\begin{equation}
+f_x=2x(y-4)\qquad f_y=x^2-2y, \eqn{9.6.44}
+\end{equation}
+the stationary points are at
+\begin{equation}
+(x=0,y=0),\quad(x=\pm\sqrt{8},y=4) \eqn{9.6.45}
+\end{equation}
+The second derivatives are
+\begin{equation}
+f_{xx}=2y-8,\ \ f_{yy}=-2,\ \ f_{xy}=2x. \eqn{9.6.46}
+\end{equation}
+At the origin the matrix of second derivatives is diagonal with both entries negative, i.e, the origin is a maximum. At the other two points it becomes
+\begin{equation}
+\begin{bmatrix} 0 & \pm\sqrt{32}\\ \pm\sqrt{32} & -2\end{bmatrix}. \eqn{9.6.47}
+\end{equation}
+The eigenvalues are found to be $-1\mp\sqrt{33}$, so that we are at a saddle point. The corresponding eigenvectors are $[-\frac{\sqrt{32}}{1+\sqrt{33}},1]^T\rule[-2.3ex]{0pt}{2.3ex}$ and $[-\frac{\sqrt{32}}{1-\sqrt{33}},1]^T$.\ednote{These are the eigenvectors at $x=+\sqrt{8}$, for the eigenvalues $-1-\sqrt{33}$ and $-1+\sqrt{33}$ in that order; at $x=-\sqrt{8}$ the first components change sign.}
+
+All this is depicted in Fig.~\fr{9.4}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-04}
+  \figcaption{9.4}{The contour plot of $f(x,y)=xy(4+x)-(2x+y)^2$. The bright areas are higher. Besides the maximum at the origin, note the two saddle points with the eigendirections indicated. As we move along the short direction, the function starts going up (lighter shading) while along the other, it goes down.}
+\end{figure}
+
+% Source PDF 285
+\origpage{276}%
+\begin{problem}{9.6.4}
+Consider $f(xy)=x+y-xy-y^2/2$. Find its stationary point and see if it is a maximum, minimum, or saddle point. Locate the eigendirections.
+\end{problem}
+
+\begin{problem}{9.6.5}
+By solving once and for all the $2\times 2$ eigenvalue equation for a general hermitian matrix verify that the sum and product of the eigenvalues equal the trace and determinant, respectively. Thus if the determinant is negative we surely have a saddle point. If positive, both eigenvalues have the same sign, but what is that sign?
+\end{problem}
+
+\begin{problem}{9.6.6}
+Using the results from the previous problem show that $f(x,y)=(x-1)^3-3x-4y^2$ has a maximum at the origin and a saddle point at $(2,0)$. Show likewise that $f(x,y)=x^4+y^4-2x^2(1-y^2)+2y^2$ has a saddle point at the origin and minima at $(\pm 1,0)$.
+\end{problem}
+
+% Source PDF 286
+\origpage{277}%
+\begin{problem}{9.6.7}
+Find and classify the stationary points of $f(x,y)=y(4+x)-(2x+y)^2$.
+\end{problem}
+
+\noindent The expression $f=\me{r}{F}{r}$, is an example of a \emph{quadratic form} with an obvious generalization to complex vector spaces. (See the following problem.)
+
+\begin{problem}{9.6.8}
+\emph{\textbf{Important}} Consider Eqn.~\er{9.2.15} expressing $\braket{V}{W}$ in terms of the components of the vectors and the inner products $\braket{i}{j}$ among the basis vectors. Since we know nothing about the basis other than its linear independence, we can pick $\braket{i}{j}$ freely, \emph{as long as the inner product in Eqn.~\er{9.2.15} obeys Axioms B-I to B-III.} Starting with $\braket{V}{W}=V^\dagger SW$, where $V$ and $W$ are column vectors containing the components of $\ket{V}$ and $\ket{W}$, and $S_{ij}=\braket{i}{j}$ is the matrix of inner products, show that B-III is automatically satisfied, B-I requires that $S$ must be hermitian, and B-II demands that it have positive eigenvalues. The orthonormal basis with $S=I$, is a special case that satisfies all this.
+\end{problem}
+
+\section{Function Spaces}\label{sec:9.7}
+We have seen that functions can be elements of a vector space. We return to this theme for a more detailed analysis. We defined addition of two functions to be the pointwise addition: if $f+g=h$, then $h(x)=f(x)+g(x)$. On the other hand we know that to add two vectors, we must add their components. \emph{Thus the function $f$ has an infinite number of components, namely the values it takes in the continuum of points labeled by the real variable $x$.} Since we have been working so far in finite dimensional spaces, let us back off a bit and see if we can start with what we know. Let us say we want our functions to be defined in the interval $0\leq x\leq L$. Let us assume that they are smooth and differentiable. A good example is the function describing the displacement $f(x)$ of a string clamped at $x=0$ and $x=L$. Say we want to tell someone on another planet what our string is doing at some time. One way is to fax the snapshot. Let us say that we can only send some digital information by Morse code. Then we can proceed as follows. We divide the interval of length $L$ into $N$ equal parts and measure the displacements $f(x_i)\equiv f_i$ at $N$ points $x_i\;|i=1,2\cdots N$. If $N$ is large enough the person at the other hand can get a fairly good idea of what the string is doing by connecting the dots. If he is not satisfied, we can double or triple $N$. (Even the fax only scans the picture at a countable number of points!) At fixed $N$, the functions are elements of a finite $N$-dimensional vector space. We can assemble the values of the function into a column vector. We can add and scalar multiply the column
+% Source PDF 287
+\origpage{278}%
+vectors and do all the standard vector manipulations of a finite dimensional linear vector space.
+
+Let us associate a ket $\ket{f}$ with each such discretized function. The equation
+\begin{equation}
+\begin{bmatrix} f_1\\ f_2\\ \vdots\\ f_N\end{bmatrix}
+=f_1\begin{bmatrix} 1\\ 0\\ \vdots\\ 0\end{bmatrix}
++f_2\begin{bmatrix} 0\\ 1\\ \vdots\\ 0\end{bmatrix}
++\cdots f_N\begin{bmatrix} 0\\ 0\\ \vdots\\ 1\end{bmatrix} \eqn{9.7.1}
+\end{equation}
+is the concrete realization of the abstract vector equation
+\begin{equation}
+\ket{f}=f_1\ket{1}+f_2\ket{2}+\cdots+f_N\ket{N}. \eqn{9.7.2}
+\end{equation}
+The basis vector $\ket{j}$ describes a situation where the displacement is unity at the discrete location $j$ and zero elsewhere.
+
+Now consider an inner product. The obvious choice is
+\begin{equation}
+\braket{f}{g}=\sum_{i=1}^{N}f_ig_i. \eqn{9.7.3}
+\end{equation}
+It obeys all the axioms. Since we are still speaking of a string, the space is real and there is no need to conjugate anything.
+
+Now we let $N\to\infty$ by increasing the number of points without limit. There is no problem with addition and scalar multiplication. The scalar product however diverges as we subdivide further and further. The way out is to modify the definition by a positive prefactor $\Delta=L/N$ which does not violate any of the axioms for the inner product. But now
+\begin{align}
+\braket{f}{g} &= \lim_{\Delta\to 0}\sum_{i=1}^{N}f_ig_i\Delta \eqn{9.7.4}\\
+ &\to \int_0^L f(x)g(x)\,dx \eqn{9.7.5}
+\end{align}
+by the usual definition of an integral. \emph{Thus the inner product of two functions is the integral of their product.} We will say that two functions are orthogonal if this inner product vanishes, and say a function is normalized if the integral of its square equals unity. The space of square integrable functions is an example of a \emph{Hilbert space.} Thus one can speak of an orthonormal set of functions in a Hilbert space just as in finite dimensions. Here is an example of such a set of functions defined in the interval $0\leq x\leq L$ and vanishing at the end points:
+\begin{align}
+\ket{m} &\to m(x)=\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\qquad m=1,2,\ldots\infty \eqn{9.7.6}\\
+\braket{m}{n} &= \frac{2}{L}\int_0^L\sin\frac{m\pi x}{L}\sin\frac{n\pi x}{L}=\delta_{mn}. \eqn{9.7.7}
+\end{align}
+% Source PDF 288
+\begin{problem}{9.7.1}
+\origpage{279}%
+Verify the normalization for the case $m=n$ and the orthogonality for $m,n\leq 2$.
+\end{problem}
+
+Consider another example. Let us forget the string and consider complex functions in the same interval. We no longer demand that they vanish at the end points, but only that they be \emph{periodic}
+\begin{equation}
+f(0)=f(L). \eqn{9.7.8}
+\end{equation}
+The correct inner product is of course modified as follows
+\begin{equation}
+\braket{f}{g}=\int_0^L f^*(x)g(x)\,dx. \eqn{9.7.9}
+\end{equation}
+An orthonormal set for this case is
+\begin{equation}
+\ket{m}\to\frac{1}{\sqrt{L}}e^{2\pi imx/L}\quad m=0,\pm1,\pm2,\ldots\,. \eqn{9.7.10}
+\end{equation}
+\begin{problem}{9.7.2}
+Verify the orthonormality of these functions.
+\end{problem}
+
+\subsection{Generation of orthonormal bases}\label{sec:9.7.1}
+Where did we get these orthonormal functions? By solving the eigenvalue equation of some hermitian operator of course! \emph{The operator in question is related to $D$, the derivative operator. It acts on an input function and spits out its derivative:}
+\begin{equation}
+D\ket{f}=\Bigl|\od{f}{x}\Bigr\rangle. \eqn{9.7.11}
+\end{equation}
+Since both the input and the output are viewed as vectors, $D$ is no different from any other operator we have seen before, except for the fact that it acts on infinite-dimensional vectors. Let us first note that $D$ is a linear operator since the act of differentiation is a linear operation that does not involve, say, the square of the function being differentiated. However $D$ is not hermitian. Here is why. Consider first the finite-dimensional case where a matrix obeying:
+\begin{equation}
+M_{ij}=M_{ji}^* \eqn{9.7.12}
+\end{equation}
+is called hermitian. We have seen that this implies (see Eqn.~\er{9.3.37})
+\begin{equation}
+\me{V}{M}{W}^*=\me{W}{M}{V}. \eqn{9.7.13}
+\end{equation}
+
+Let us subject $D$ to this test. Let us ask if
+\[ \me{f}{D}{g}=\me{g}{D}{f}^*? \]
+
+% Source PDF 289
+\origpage{280}%
+This is the same as asking if
+\[ \int_0^L f^*(x)\od{g}{x}\,dx \]
+equals
+\begin{align}
+\left(\int_0^L g^*(x)\od{f}{x}\,dx\right)^{\!*} &= \int_0^L g(x)\od{f^*}{x}\,dx \eqn{9.7.14}\\
+ &= gf^*\big|_0^L-\int_0^L f^*(x)\od{g}{x}\,dx \eqn{9.7.15}
+\end{align}
+where in reaching the last line, we have used the rule for integral of a product, or done ``integration by parts''. We see that hermiticity of $D$ is lost on two counts. First we have the surface term coming from the end points. Next the integral in the last equation has the wrong sign. Both get fixed if we do the following:
+\begin{itemize}
+\item Use the operator $-iD$. The extra $i$ will change sign under conjugation and kill the minus sign in front of the integral, as you must check.
+\item Restrict the functions to those that are \emph{periodic}: $f(0)=f(L)$. (A special case of this is $f(0)=f(L)=0$.) This amounts to joining the two ends of the interval into a circle of circumference $L$ and demanding that the functions are continuous on this circle. This kills the surface term.
+\end{itemize}
+
+\emph{To summarize $-iD$ is a hermitian operator on periodic functions.} (We could just as easily use $76iD$. The key feature is the introduction of the $i$.)
+
+Let us now find its eigenfunctions. They obey
+\begin{equation}
+-i\od{f}{x}=\lambda f, \eqn{9.7.16}
+\end{equation}
+where $\lambda$ is the eigenvalue. This equation asks us to find a function which reproduces itself under differentiation. The differential operator is a nontrivial operator which generally changes function to other functions---for example, $x^2$ goes into $2x$. On the other hand we know that on the exponential functions its action is simply that of rescaling. Thus
+\begin{equation}
+f(x)=Ae^{i\lambda x} \eqn{9.7.17}
+\end{equation}
+where $A$ is the arbitrary scale of the \emph{eigenfunction.} We solved an infinite-dimensional eigenvalue equation by inspection! There was no characteristic equation to solve, nothing! (Naively you would think that in infinite dimensions you will have to find the roots of an infinite-order characteristic polynomial. We got away easily because the infinite-dimensional vectors we are looking for have components $f(x)$ that vary smoothly with the index $x$.) Notice something remarkable:
+% Source PDF 290
+\origpage{281}%
+the eigenvalue can be any number you want! In fact $\lambda$ can even be complex. How about the notion that hermitian operators will have real eigenvalues only? It is alive and well, only we have failed to weed out functions that do not meet the periodicity requirement which in turn ensures $-iD$ is hermitian. By demanding
+\begin{equation}
+e^{i\lambda L}=e^{i\lambda 0}=1 \eqn{9.7.18}
+\end{equation}
+we find the following restriction on the eigenvalues:
+\begin{equation}
+\lambda=\frac{2\pi m}{L}\qquad m=0,\pm1,\pm2\ldots\,. \eqn{9.7.19}
+\end{equation}
+The normalization condition is easily found to be $A=1/\sqrt{L}$ so that the final set of orthonormal eigenvectors is given by
+\begin{equation}
+\ket{m}\to f_m(x)=\frac{1}{\sqrt{L}}\exp\left[\frac{2\pi imx}{L}\right]. \eqn{9.7.20}
+\end{equation}
+Thus we regain the exponential basis functions quoted earlier. Their orthogonality is assured by repeating the finite-dimensional proof almost verbatim. (The proof is literally the same in the Dirac notation which does not change its form as we go to infinite dimensions. The key ingredient---that surface terms vanish---is hidden in that notation, where we simply assume $\me{f}{(-iD)}{g}=\me{g}{(-iD)}{f}^*$.) There is however one subtlety with infinite dimensions. True, we have found an infinite number of orthonormal functions. But do they form a complete basis? In the finite-dimensional case if we have $N$ orthonormal eigenvectors in $N$ dimensions we are done. The corresponding statement for infinite dimensions is more complicated. For example if we drop the functions with $m=\pm67$, we still have an infinite number of orthonormal functions, which are clearly not a complete basis: there is no way to write $e^{\pm2\pi i\cdot67\cdot x/L}$ in terms of the other functions. We have to prove something called \emph{completeness} to know we have all of them. This point will be discussed briefly at the end of the following subsection on the vibrating string. For the present we ignore this point and proceed to write for any periodic function of period $L$
+\begin{equation}
+f(x)=\sum_m f_m\frac{1}{\sqrt{L}}\exp\left[\frac{2\pi imx}{L}\right] \eqn{9.7.21}
+\end{equation}
+which is the concrete version of
+\begin{equation}
+\ket{f}=\sum_m f_m\ket{m}. \eqn{9.7.22}
+\end{equation}
+The expansion in Eqn.~\er{9.7.21} is called the \emph{exponential Fourier series} and the coefficients $f_m$ are called \emph{Fourier coefficients.} (Note that we take both signs of the integer $m$ since $\exp[\frac{2\pi imx}{L}]$ and $\exp[-\frac{2\pi imx}{L}]$ are linearly independent and orthogonal functions.) The expansion of a periodic function in terms of these
+% Source PDF 291
+\origpage{282}%
+exponentials is analogous to the expansion of an arrow in terms of $\vect{i}$, $\vect{j}$, and $\vect{k}$. To find the coefficient of the expansion we simply dot both sides with the basis vector:
+\begin{equation}
+f_m=\braket{m}{f}=\int_0^L\frac{1}{\sqrt{L}}\exp\left[-\frac{2\pi imx}{L}\right]f(x)\,dx. \eqn{9.7.23}
+\end{equation}
+
+As a concrete example consider the function defined as follows inside the interval $[-1\leq x\leq1]$
+\begin{equation}
+f(x)=x^2\quad[-1\leq x\leq1] \eqn{9.7.24}
+\end{equation}
+\emph{and which is periodically repeated outside this interval with period $L=2$.} We can expand it in terms of the function $\frac{1}{\sqrt{2}}\exp[2\pi imx/2]=\frac{1}{\sqrt{2}}\exp[i\pi mx]$. The coefficient $f_m$ is
+\begin{align}
+f_m &= \frac{1}{\sqrt{2}}\int_{-1}^{1}x^2e^{-im\pi x}\,dx \notag\\
+ &= \frac{1}{\sqrt{2}}\left[\frac{2\sin m\pi}{m\pi}+\frac{4\cos m\pi}{m^2\pi^2}-\frac{4\sin m\pi}{m^3\pi^3}\right] \notag\\
+ &= \frac{1}{\sqrt{2}}\frac{(-1)^m\cdot4}{m^2\pi^2}, \eqn{9.7.25}
+\end{align}
+where we have exploited the fact that the function is even in $x$ so that $e^{-im\pi x}$ can be replaced by its even part $\cos m\pi x$, and where in the last step, we have assumed $m\neq0$. As for the case $m=0$ you can have fun taking the limit of the above expression using the Taylor series for the sines and cosines, or more easily, compute the integral of $\frac{1}{\sqrt{2}}x^2$. In any event, we find
+\begin{equation}
+f(x)=\frac{1}{3}+\sum_{m=\pm1,\pm2..}\frac{2(-1)^m}{m^2\pi^2}e^{i\pi mx} \eqn{9.7.26}
+\end{equation}
+Notice that the $1/3$ up front is just the mean value of $f$ over the period. As a check on the calculation, consider $f(1)$ which equals 1. Thus it must be true that
+\begin{equation}
+1=\frac{1}{3}+\sum_{m=\pm1,\pm2..}\frac{2(-1)^m}{m^2\pi^2}e^{i\pi m}=\frac{1}{3}+\sum_{m=\pm1,\pm2..}\frac{2}{m^2\pi^2} \eqn{9.7.27}
+\end{equation}
+which reduces to
+\[ \sum_1^\infty\frac{1}{m^2}=\frac{\pi^2}{6}, \]
+which is true, as per any standard Table of Sums.\fn{By comparing at $x=0$, you should find that $1-1/4+1/9-1/16+\ldots=\pi^2/12$.}
+
+To get a feeling for how the series with a finite number of terms approximates the real answer, consider Fig.~\fr{9.5}.
+% Source PDF 292
+\origpage{283}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-05}
+  \figcaption{9.5}{The Fourier series for $f(x)=x^2$ for $-1\leq x\leq1$ and a few more periods. In the second case, the nonperiodic function $x^2$ is shown for comparison.}
+\end{figure}
+
+At the top is the approximation going up to $m=3$. Notice how well the series fits the function $x^2$, also shown alongside. At the bottom is the fit with $m=5$. Now I show three periods and the non-periodic version of $x^2$ as well as the version periodicized through the series. The weakest point is at $|x|=1$, where the periodicized function has a cusp and the Fourier series needs more terms to approximate it satisfactorily there than anywhere else.
+\begin{problem}{9.7.3}
+(a): Expand $f(x)=2xh/L$ for $0\leq x\leq L/2$ and $f(x)=2h(L-x)/L$ for $L/2\leq x\leq L$ in an exponential Fourier series. (b) What do you think is the value of $\sum_{odd}\frac{1}{m^2}$ where $\sum_{odd}$ stands for the sum over all positive odd integers?
+\end{problem}
+% Source PDF 293
+\begin{problem}{9.7.4}
+\origpage{284}%
+Expand the following functions specified within one period, in terms of exponential series: (a) $f(x)=\begin{cases}1&\text{for }{-\pi}<x<0\\ 0&\text{for }0<x<\pi\end{cases}$\par\noindent
+(b) $f(x)=e^{-x}\qquad{-1}\leq x\leq1$.
+\end{problem}
+\begin{problem}{9.7.5}
+A series LCR circuit has $R=60$, $L=1$ and $C=2\cdot10^{-6}$. If the applied voltage is a wave form which rises linearly from $0$ to $200$ in $.01$ seconds, instantly plunges to zero, and starts its next linear growth, find the steady state current. (Hint: The term with $m=0$ needs to be dealt with carefully. You may have to take the limit as $m\to0$ instead of simply setting it to zero.)
+\end{problem}
+
+If you do not like complex basis functions for periodic functions we can get a real basis by using $-D^2$, the square of the previous operator. This is also hermitian on periodic functions.
+\begin{problem}{9.7.6}
+Verify the hermiticity of $D^2$ on periodic functions by integrating by parts twice.
+\end{problem}
+\noindent
+Let us look at the eigenvalue equation for $-D^2$:
+\begin{equation}
+-\odd{f}{x}=\lambda^2f, \eqn{9.7.28}
+\end{equation}
+where we have chosen to call the eigenvalue $\lambda^2$ in anticipation of what is coming. We are now looking for a function that is left alone (except for rescaling) upon double differentiation. There are \emph{two linearly independent} candidates
+\begin{align}
+f(x) &= \sin\lambda x \eqn{9.7.29}\\
+f(x) &= \cos\lambda x \eqn{9.7.30}
+\end{align}
+for each eigenvalue. \emph{Thus we have a degeneracy and we can take any linear combination of these.} In particular we can form $e^{\pm i\lambda x}$ from these. That is to say, the $-iD$ operator can help $-D^2$ make up its mind on choice of basis within the degenerate space. Conversely, consider linear combinations of two distinct eigenfunctions of $-iD$: $\exp[\pm\frac{2\pi imx}{L}]$. These will no longer be eigenfunctions of $-iD$. However $-D^2$ is blind to the sign of the eigenvalue of $-iD$ and accepts any linear combination as an eigenfunction. If we demand that the combinations be real functions, we get the sines and cosines.
+
+Proceeding, we will once again find that periodicity will require that $\lambda=2\pi m/L$. We do not however consider negative $m$ since we do not get new functions that way: the cosine is invariant under $m\to-m$ and the sine goes into minus itself. Stated differently, since exponentials with $+m$ and $-m$ were combined to give the sines and cosines; nothing new will come from starting with $-m$ and $+m$. Once more with feeling: in the eigenvalue problem of $-D^2$
+\begin{itemize}
+% Source PDF 294
+\item \origpage{285}%
+There is one basis vector for every integer, positive or negative.
+\item We can associate an exponential function with each.
+\item We can also pair the nonzero integers of opposite signs and form sines and cosines for each positive integer. The vector with $m=0$ stands by itself: it is real as such.
+\end{itemize}
+\noindent
+The normalization of the trigonometric functions follows from that of the exponentials readily. If $\ket{m}$ and $\ket{{-m}}$ are normalized exponentials, so are the two combinations labeled by a degeneracy index $\alpha$
+\begin{align}
+\ket{m,\alpha=1} &= \frac{\ket{m}+\ket{{-m}}}{\sqrt{2}} \eqn{9.7.31}\\
+\ket{m,\alpha=2} &= \frac{\ket{m}-\ket{{-m}}}{\sqrt{2}i}. \eqn{9.7.32}
+\end{align}
+Multiplying and dividing the right-hand sides by $\sqrt{2}$ to bring in the sines and cosines it is clear that the normalized trigonometric functions are
+\begin{align}
+\ket{m,\alpha=1} &\to \sqrt{\frac{2}{L}}\cos\frac{2\pi mx}{L} \tag{9.7.34}\label{eq:9.7.33}\\ % printed so; should be 9.7.33
+\ket{m,\alpha=2} &\to \sqrt{\frac{2}{L}}\sin\frac{2\pi mx}{L}. \eqn{9.7.34}
+\end{align}
+The\ednote{Both of these equations are numbered (9.7.34) in the book; the first should be (9.7.33).} expansion of a periodic function will now take the form
+\begin{equation}
+f(x)=\frac{a_0}{\sqrt{L}}+\sum_{m=1}^{\infty}a_m\sqrt{\frac{2}{L}}\cos\frac{2m\pi x}{L}+\sum_{m=1}^{\infty}b_m\sqrt{\frac{2}{L}}\sin\frac{2m\pi x}{L}. \eqn{9.7.35}
+\end{equation}
+which is the concrete version of
+\begin{equation}
+\ket{f}=\sum_{m=0}^{\infty}\sum_{\alpha=1}^{2}f_{m,\alpha}\ket{m\alpha}, \eqn{9.7.36}
+\end{equation}
+where $\alpha$ is a label within the degenerate space at each $m$ that tells us if it is a sine or cosine. (In the sector $m=0$, there is no sine.) To find any coefficient of expansions we dot both sides with the corresponding eigenfunctions. For example
+\begin{equation}
+b_{17}=\int_0^L\sqrt{\frac{2}{L}}\sin\left[\frac{2\pi\cdot17\cdot x}{L}\right]f(x)\,dx. \eqn{9.7.37}
+\end{equation}
+\begin{problem}{9.7.7}
+Repeat problem \probr{9.7.3}. in terms of sines and cosines. Compare to the answer you got with the exponential Fourier series.
+\end{problem}
+% Source PDF 295
+\begin{problem}{9.7.8}
+\origpage{286}%
+(i) Obtain the series in terms of sines and cosines for $f(x)=e^{-|x|}$ in the interval $-1\leq x\leq1$. (ii) Repeat for the case $f(x)=\cosh x$.\par\noindent
+Show that
+\[ f(x)=\frac{\sinh\pi}{\pi}\left[1+2\sum_1^\infty\frac{(-1)^n}{1+n^2}(\cos nx-n\sin nx)\right] \]
+represents the function $e^x$ in the interval $-\pi\leq x\leq\pi$ (and its periodicized version outside.) Show how you can get the series for $\sinh x$ and $\cosh x$ from the above.
+\end{problem}
+\finehead{Convergence questions}
+We will not discuss the question of convergence of the Fourier series in any depth. First note that since the sines, cosines, and exponential functions are bounded by unity, we may replace the Fourier series with one where all these functions are replaced by unity and test for convergence. For example
+\begin{equation}
+f(x)=\sum_1^\infty\frac{\cos n\pi x}{n^2} \eqn{9.7.38}
+\end{equation}
+converges since the sum over $1/n^2$ does. But the sum need not always reproduce the function even if it converges: if the function has a jump, the series will converge to the average of the two values at the jump. In this sense the Fourier series will exist for any function which has a finite number of jumps per period, has a finite number of maxima and minima and $\int|f(x)|\,dx$ over a period exists.
+
+Unlike in the case of power series, which either converge or do not, for infinite series of sines and cosines we must distinguish between \emph{uniform convergence} and absolute convergence. If we pick a point $x$ where the sum converges, it means that given an $\varepsilon>0$, we can find an $N(\varepsilon,x)$ such that $|f(x)-f_{N(\varepsilon,x)}(x)|<\varepsilon$ where $f_N$ is the partial sum up to $N$ terms. But $N(\varepsilon,x)$ can vary from point to point. In other words, as we approach certain points, it may require more and more terms to come within $\varepsilon$ of the limit and stay there.
+\begin{definition}{9.10}
+We say the sum converges uniformly in some interval $[a\leq x\leq b]$ if for a given $\varepsilon$ we can find an $N(\varepsilon)$ common to all $x$.
+\end{definition}
+\noindent
+One can find series which converge absolutely but not uniformly and vice versa. We do not get into these questions. All you must note at this point is that given a Fourier series, there is in general no guarantee that its term-by-term derivative will exist or reproduce the derivative of the function in question. On the other hand it is safe to integrate the convergent series term-by-term and the result will be a series that is better behaved. The reason is that each derivative brings an extra factor $n$ to the numerator of the Fourier coefficient, while each integration brings an extra $n$ to the denominator.
+
+% Source PDF 296
+\begin{fineprint}
+\subsection{Fourier integrals}\label{sec:9.7.2}
+\noindent
+\origpage{287}%
+We want to extend the notion of a Fourier series for periodic functions to nonperiodic functions by viewing them as limits of periodic functions whose periods $L$ have gone to infinity.
+
+Let us write the familiar case as
+\begin{align}
+f(x) &= \sum_m f_m\frac{e^{2\pi imx/L}}{L} \eqn{9.7.39}\\
+f_m &= \int_0^L e^{-2\pi imx/L}f(x)\,dx. \eqn{9.7.40}
+\end{align}
+Notice that the normalization of the eigenfunctions has been changed: instead of having a factor $1/\sqrt{L}$ in the Fourier series and in the inverse (which is the second formula above, which gives the coefficients in terms of the function) we have just a factor $1/L$ in the series. You should check that the above equations still define a consistent pair of Fourier and inverse Fourier transforms. Let us now introduce a variable
+\begin{equation}
+k=m\frac{2\pi}{L}\equiv m\Delta. \eqn{9.7.41}
+\end{equation}
+Note that when $m$ goes up by unity, $k$ goes up by $dk=\frac{2\pi}{L}\equiv\Delta$. In terms of $k$ the two equations above become
+\begin{align}
+f(x) &= \frac{1}{2\pi}\sum_m f_m\frac{2\pi}{L}e^{ikx} \eqn{9.7.42}\\
+f_m &= \int_0^L e^{-ikx}f(x)\,dx, \eqn{9.7.43}
+\end{align}
+where we have multiplied and divided by $2\pi$ in the first equation. As $L\to\infty$, and $\Delta\to0$, the $k$ becomes a continuous variable, $f_m$ becomes $f(k)$ and the sum over $m$ becomes an integral over $k$:
+\begin{equation}
+\frac{2\pi}{L}\sum_m\to\int dk \eqn{9.7.44}
+\end{equation}
+so that in the limit of infinite $L$, we end up with
+\begin{align}
+f(x) &= \int_{-\infty}^{\infty}e^{ikx}f(k)\frac{dk}{2\pi} \eqn{9.7.45}\\
+f(k) &= \int_{-\infty}^{\infty}e^{-ikx}f(x)\,dx \eqn{9.7.46}
+\end{align}
+which are referred to as the \emph{Fourier Transform} and \emph{Inverse Fourier Transform}, respectively. Let us consider one example, the Fourier transform of the \emph{Gaussian}:
+\begin{equation}
+f(x)=e^{-x^2}. \eqn{9.7.47}
+\end{equation}
+For this,
+\begin{align}
+f(k) &= \int_{-\infty}^{\infty}e^{-ikx}e^{-x^2}\,dx \eqn{9.7.48}\\
+ &= \int_{-\infty}^{\infty}e^{-(x-ik/2)^2}e^{-k^2/4}\,dx \eqn{9.7.49}\\
+ &= e^{-k^2/4}\int_{-\infty-ik/2}^{\infty-ik/2}e^{-z^2}\,dz. \eqn{9.7.50}
+\end{align}
+% Source PDF 297
+\origpage{288}%
+In going to the second line we have completed squares in the exponent by adding and subtracting $-k^2/4$. In the next we have introduced a complex variable $z=x-ik/2$ and written the limits on the integral in terms of $z$. Notice that the $z$-integral now runs parallel to the real axis, but a distance $ik$ below it.\ednote{So printed. Completing the square in Eqn.~\er{9.7.48} gives $e^{-(x+ik/2)^2}$, so that $z=x+ik/2$ and the line of integration lies a distance $k/2$ \emph{above} the real axis (for $k>0$). The result, Eqn.~\er{9.7.51}, is not affected.} We now argue that since the integrand is free of singularities in the region between the real axis and this line, we may shift the contour up to the real axis in the $z$-integral. Recalling that this integral equals $\sqrt{\pi}$, we find
+\begin{equation}
+f(k)=\sqrt{\pi}e^{-k^2/4} \eqn{9.7.51}
+\end{equation}
+so that the transform of a gaussian is a gaussian also. Had we chosen our original function to be
+\begin{equation}
+f(x)=e^{-x^2/a^2} \eqn{9.7.52}
+\end{equation}
+so that this bell-shaped curve had a width of order $a$, we would have found that its transform $f(k)$ had a width of order $1/a$.
+\begin{problem}{9.7.9}
+Verify the above claim. It follows that a gaussian in $k$ of width $a$ transforms back to a gaussian in $x$ of width $1/a$.
+\end{problem}
+\noindent
+In quantum theory we deal with a function $f(x)$ whose height measures the likelihood of finding the particle at the point $x$ and whose transform $f(k)$ measures the likelihood of finding it with momentum $p=\hbar k$, where $\hbar$ is called \emph{Planck's constant.} The above example shows that if the particle is localized in a region of width $a$ its momentum has a spread of order $\hbar/a$. This is the origin of the uncertainty principle $\Delta x\Delta p\simeq\hbar$.
+\begin{problem}{9.7.10}
+Use contour integration to show that the transform of
+\begin{equation}
+f(x)=\frac{1}{x^2+a^2} \eqn{9.7.53}
+\end{equation}
+is
+\begin{equation}
+f(k)=\frac{\pi}{a}e^{-|k|a}. \eqn{9.7.54}
+\end{equation}
+Invert the transform to get back $f(x)$. Do not use contour integration since $f(k)$ is not an analytic function. Just do the simple exponential integrals involved.
+\end{problem}
+\noindent
+If we combine the Fourier transform and its inverse we get
+\begin{align}
+f(x) &= \int_{-\infty}^{\infty}\frac{dk}{2\pi}e^{ikx}\int_{-\infty}^{\infty}dy\,e^{-iky}f(y) \eqn{9.7.55}\\
+ &= \int_{-\infty}^{\infty}f(y)R(x-y)\,dy\ \text{where} \eqn{9.7.56}\\
+R(x-y) &= \int_{-\infty}^{\infty}\frac{dk}{2\pi}e^{ik(x-y)}. \eqn{9.7.57}
+\end{align}
+Earlier we had introduced the Dirac delta function $\delta(x-y)$ with the following properties:
+\begin{itemize}
+\item $\delta(x-y)=0$ if $x\neq y$.
+\item $\delta(x-y)$ blows up at $x=y$ in such a way that the area under it equals unity:
+\begin{equation}
+\int\delta(x-y)\,dy=1 \eqn{9.7.58}
+\end{equation}
+if the region of integration contains the point $y=x$.
+% Source PDF 298
+\item \origpage{289}%
+As a result of the above if $f(y)$ is any smooth function
+\begin{align}
+\int\delta(x-y)f(y)\,dy &= \int_{x-\varepsilon}^{x+\varepsilon}f(y)\delta(x-y)\,dy\quad\varepsilon\to0 \eqn{9.7.59}\\
+ &= f(x)\int_{x-\varepsilon}^{x+\varepsilon}\delta(x-y)\,dy \eqn{9.7.60}\\
+ &= f(x). \eqn{9.7.61}
+\end{align}
+In short the integral of any function with the delta function pulls out the value of the function at $y=x$.
+\end{itemize}
+\noindent
+It follows from all of the above and Eqn.~\er{9.7.56} that
+\begin{equation}
+R(x-y)=\delta(x-y)=\int_{-\infty}^{\infty}\frac{dk}{2\pi}e^{ik(x-y)}. \eqn{9.7.62}
+\end{equation}
+This is a very useful formula for the Dirac delta function and will be recalled towards the end of the next chapter.
+\end{fineprint}
+
+\subsection{Normal modes: vibrating string}\label{sec:9.7.3}
+Consider a string of length $L$ with points on it labeled by $x$ running between $0$ and $L$. Let $\psi(x,t)$ be its displacement from equilibrium at time $t$ at position $x$. Our job is to find $\psi(x,t)$ given $\psi(x,0)$. Once again we will assume for convenience that the initial velocity is zero at all points.
+
+This is an extension of the coupled mass problem. There we had only two coordinates to follow, here we have an infinite number: the displacement at each point $x$. (Note that unlike in the coupled mass problem, where $x$ was the dynamical variable, here it is a label for the vibrating degrees of freedom $\psi(x)$.)
+
+To proceed we need the equation of motion for the string. This is the wave equation:
+\begin{equation}
+\frac{1}{v^2}\pdd{\psi}{t}=\pdd{\psi}{x}, \eqn{9.7.63}
+\end{equation}
+where $v$ is the velocity of propagation of waves in the string.
+
+At any given time the string is described by a function of $x$. We may therefore associate with that function a ket $\ket{\psi(t)}$. The equation obeyed by the ket is then
+\begin{equation}
+\frac{1}{v^2}\ket{\ddot{\psi}(t)}=D^2\ket{\psi(t)} \eqn{9.7.64}
+\end{equation}
+which is mathematically the same as the coupled mass problem (compare with Eqns.~(\ern{9.6.30}--\ern{9.6.34}) except for the fact that the two dimensional vector space
+% Source PDF 299
+\origpage{290}%
+has been replaced by an infinite-dimensional Hilbert space. The strategy is still the same. We first look for normal modes:
+\begin{equation}
+\ket{\psi(t)}=\ket{\psi(0)}f(t). \eqn{9.7.65}
+\end{equation}
+Once again $f$ will be a cosine and more precisely if
+\begin{equation}
+\frac{\ddot{f}(t)}{f(t)}=\text{constant}=-\omega^2 \eqn{9.7.66}
+\end{equation}
+then
+\begin{equation}
+f(t)=f(0)\cos\omega t \eqn{9.7.67}
+\end{equation}
+and
+\begin{equation}
+D^2\ket{\psi(0)}=-\frac{\omega^2}{v^2}\ket{\psi(0)}\equiv-k^2\ket{\psi(0)}. \eqn{9.7.68}
+\end{equation}
+
+\emph{So what we find is that the ansatz we made, Eqn.~\er{9.7.65}, is viable only if $f(t)$ is a cosine and $\psi(0)\rangle$ is an eigenket of $D^2$.}\ednote{The opening bar of the ket $\ket{\psi(0)}$ is missing in the book.}
+
+Let us note for future use that
+\begin{equation}
+\omega=kv. \eqn{9.7.69}
+\end{equation}
+Going back from the ket to the function it represents, Eqn.~\er{9.7.68} becomes:
+\begin{equation}
+\odd{\psi(x,0)}{x}+k^2\psi(x,0)=0 \eqn{9.7.70}
+\end{equation}
+which is readily solved to give
+\begin{equation}
+\psi(x,0)=A\cos kx+B\sin kx. \eqn{9.7.71}
+\end{equation}
+But the displacement must vanish at $x=0$. This kills the coefficient of the cosine. As for the sine, the condition that the displacement vanish at the other end gives either $B=0$, which renders the solution trivial, or
+\begin{equation}
+k=\frac{m\pi}{L}, \eqn{9.7.72}
+\end{equation}
+which is the case we are interested in. The normalized eigenfunctions are then
+\begin{equation}
+\ket{m}\to\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L} \eqn{9.7.73}
+\end{equation}
+and the normal modes of vibration are
+\begin{equation}
+\ket{m(t)}\to\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\cos\frac{m\pi vt}{L}. \eqn{9.7.74}
+\end{equation}
+
+% Source PDF 300
+\origpage{291}%
+In the case of coupled masses, we saw that we could excite a normal mode if we pulled the two masses by equal, or equal and opposite, amounts. To excite a string into a pure normal mode takes more than two hands: you must initially deform it into a perfect sine wave $\sin(m\pi x/L)$ and let it go. If you just pluck it, you will excite all the modes that enter the Fourier expansion of the initial deformation.
+
+By mimicking what we did with the coupled masses, we can write the general solution as
+\begin{equation}
+\psi(x,t)=\sum_{m=1}^{\infty}\psi_m\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\cos\frac{m\pi vt}{L}. \eqn{9.7.75}
+\end{equation}
+To find $\psi_m$ use
+\begin{equation}
+\psi_m=\braket{m}{\psi(0)}=\int_0^L\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\psi(x,0)\,dx. \eqn{9.7.76}
+\end{equation}
+Consider a specific example where
+\begin{equation}
+\psi(x,0)=x(L-x) \eqn{9.7.77}
+\end{equation}
+in which case
+\begin{equation}
+\psi_m=\sqrt{\frac{2}{L}}\int_0^L\sin\frac{m\pi x}{L}x(L-x)\,dx=\sqrt{\frac{2}{L}}\frac{4L^3}{m^3\pi^3}\qquad m\text{ odd}. \eqn{9.7.78}
+\end{equation}
+\begin{problem}{9.7.11}
+Work out the integral and derive the above result.
+\end{problem}
+
+Depicted in Fig.~\fr{9.6} is the subsequent behavior of the string
+\begin{equation}
+\psi(x,t)=\sum_{\text{odd}}\frac{8L^2}{m^3\pi^3}\sin\frac{m\pi x}{L}\cos\frac{m\pi vt}{L} \eqn{9.7.79}
+\end{equation}
+for the case $L=v=1$ over a period $0\leq t\leq2$.
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-06}
+  \figcaption{9.6}{The motion of the string with $L=v=1$ and $\psi(x,0)=x(L-x)$ for one full period $0\leq t\leq2$. (We truncate the series at $m=5$.)}
+\end{figure}
+\begin{problem}{9.7.12}
+A string of length $L$ that supports waves at velocity $v$ is displaced at $t=0$ to have a triangular profile, symmetric about its midpoint, where the displacement is $h$. Find the displacement at all future times. (First write down a function that describes the initial displacement.)
+\end{problem}
+\begin{problem}{9.7.13}
+A string of length $\pi$ has the following initial displacement: rises linearly between $0$ and $\pi/4$ to reach unit height, drops linearly to height $-1$ by $3\pi/4$, rises linearly back to zero at the other end. What is its subsequent evolution, assuming velocity $v=1$?
+\end{problem}
+
+% Source PDF 301
+\origpage{292}%
+Sometimes you will be asked to solve the string problem for the case where the initial displacement is $h$ for the first half of the string and zero for the second. This configuration violates the condition that the string displacement vanish at the ends. This initial condition should be interpreted to mean that the displacement grows from zero to $h$ in a very small distance from the left end and likewise drop to zero in a very tiny distance around the midpoint. If you expand this initial function in terms of the normal modes, they will sum to the right answer everywhere except at $x=0$ and $x=L/2$, where the series will sum to a $h/2$, the average of the two values associated with the discontinuity.
+\begin{problem}{9.7.14}
+Do the time evolution for the problem where the string of length $L$ and wave velocity $v$ has an initial displacement $h$ for the left half and zero for the right half.
+\end{problem}
+
+We will now discuss the question of completeness within the limited context of the vibrating string. The question is this: we have an infinite number of basis
+% Source PDF 302
+\origpage{293}%
+functions, but are they complete in the sense that any displacement of the string can be written as a sum of these? Take the case of the string displaced into a triangular shape with a height of $h$ at the midpoint. Suppose we expand it as
+\begin{equation}
+f(x)=\sum_1^\infty f_n\sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L} \eqn{9.7.80}
+\end{equation}
+where
+\begin{equation}
+f_n=\frac{8h}{\pi^2n^2}\sqrt{\frac{L}{2}}\sin\frac{\pi n}{2} \eqn{9.7.81}
+\end{equation}
+and want to see if we missed some components along the way. Suppose $f$ were a finite-dimensional vector with components $f_n$ in a basis known to be complete and we had expanded it in another orthonormal basis with components $f_n'$. In the new basis we would simply project the vectors along the new basis vectors to find the new components. If all were going well, we would find that even though the components change with the basis, the length squared of the vector would come out the same as before:
+\begin{equation}
+\sum f_n^2=\sum f_n'^2. \eqn{9.7.82}
+\end{equation}
+If we dropped a basis vector from the new basis, it would still be orthonormal, but its lack of completeness would be betrayed by the fact that the right-hand side would come out smaller. (It can happen that the vector we picked did not have a component in the direction omitted. But some other vector will reveal the problem.) Let us now transcribe this logic to the case of the string. The original description of the string in terms of $f(x)$ is obviously complete since $f(x)$ tells us everything about the string everywhere. The new description in terms of $f_n$ should therefore satisfy \emph{Parseval's Theorem}
+\begin{equation}
+\int_0^L f^2(x)\,dx=\sum_1^\infty f_n^2. \eqn{9.7.83}
+\end{equation}
+(On the right-hand side, we use a sum, as is appropriate to a countable basis, in finding the norm squared.) The verification of this for the special initial condition is left as an exercise.
+\begin{problem}{9.7.15}
+Show that Parseval's theorem is satisfied by the coefficients in Eqn.~\er{9.7.81} using
+\[ \sum_{k=1}^{\infty}\frac{1}{(2k-1)^4}=\frac{\pi^4}{96}. \]
+\end{problem}
+\noindent
+As mentioned earlier, lack of completeness can be exposed by even one failure of Parseval's theorem while no amount of successful trials can assure us the basis is complete since it can happen that none of the examples we took had components in the missing direction(s). Is there a test that will establish once and for all the completeness of the basis? There is, but it goes beyond the scope of this book.
+
+% Source PDF 303
+\begin{fineprint}
+\section{Some Terminology}\label{sec:9.8}
+\noindent
+\origpage{294}%
+Suppose $\ket{1},\ket{2}\ldots\ket{i}\ldots\ket{n}$ is an orthonormal basis. Let us generate a new set of vectors
+\begin{align}
+\ket{1'} &= U\ket{1} \eqn{9.8.1}\\
+\ket{i'} &= U\ket{i} \eqn{9.8.2}\\
+\ket{n'} &= U\ket{n}, \eqn{9.8.3}
+\end{align}
+where $U$ is unitary. \emph{Then the primed vectors form another orthonormal basis.} The proof is simple. Take the adjoint of these equations to get
+\begin{equation}
+\bra{i'}=\bra{i}U^\dagger \eqn{9.8.4}
+\end{equation}
+Now dot this with $\ket{j'}=U\ket{j}$ to get
+\begin{equation}
+\braket{i'}{j'}=\me{i}{U^\dagger U}{j}=\braket{i}{j}=\delta_{ij} \eqn{9.8.5}
+\end{equation}
+\emph{Thus a unitary transformation converts an orthonormal basis to another.} In other words, unitary transformations are the generalizations of rotations to complex vector spaces. The converse is also true: given any two orthonormal bases, we can find a unitary transformation that connects them. The proof is left to you. In view of the above, it is clear that the rows and columns of $U$ are orthonormal.
+
+By this argument, the passage from some given orthonormal basis to the eigenbasis $\ket{I}$, $\ket{II}$... of a hermitian operator $H$ must be through some $U$. That is
+\begin{equation}
+\ket{I}=U\ket{1} \eqn{9.8.6}
+\end{equation}
+and so on. Let us look at the matrix elements of this $U$. By the mnemonic, its first column contains the components of the basis vector after the action of $U$. But the effect of $U$ is to convert $\ket{1}$ to the first normalized eigenvector $\ket{I}$. Thus the first column of $U$ contains the first eigenvector components and likewise for the other columns. You can verify that with these entries, the matrix will be unitary.
+
+Consider next the statement that a hermitian operator is diagonal in its eigenbasis with eigenvalues on the diagonal. This means that if $\ket{I}$, $\ket{J}$ are the eigenvectors of $H$:
+\begin{equation}
+\me{I}{H}{J}=\me{i}{U^\dagger HU}{j}=\text{diagonal matrix}. \eqn{9.8.7}
+\end{equation}
+Thus $U^\dagger HU$ is a diagonal matrix in the \emph{original} basis. \emph{We say that $H$ has been diagonalized by the unitary transformation $U$.} Thus for every hermitian matrix we can find a unitary matrix $U$ (built out of its eigenvectors) such that $U^\dagger HU$ is diagonal.
+
+Not only does the unitary operator preserve the orthonormality of the basis vectors, it preserves the inner product between any two vectors. Thus if $\ket{V'}=U\ket{V}$ and $\ket{W'}=U\ket{W}$ then
+\begin{equation}
+\braket{V'}{W'}=\braket{UV}{UW}=\me{V}{U^\dagger U}{W}=\braket{V}{W}. \eqn{9.8.8}
+\end{equation}
+\begin{problem}{9.8.1}
+Consider the coupled mass problem. Explicitly write out $U$, the matrix of normalized eigenvectors of $M$. Show that $U^\dagger MU$ is diagonal.
+\end{problem}
+\end{fineprint}
+
+\begin{fineprint}
+\section{Tensors: An Introduction}\label{sec:9.9}
+\noindent
+Let us begin by recalling the distinction between scalars and vectors. Let $\phi(\vect{r})$ be a scalar field and $\vect{W}(\vect{r})$ a vector field. Under a rotation of axes, the points in space get renamed. The point
+% Source PDF 304
+\origpage{295}%
+$(x_1,x_2,x_3)$ turns into
+\begin{equation}
+x_i'=\sum_{j=1}^{3}R_{ij}x_j \eqn{9.9.1}
+\end{equation}
+where $R$ is a rotation matrix, parametrized by some rotation angles, obeying
+\begin{equation}
+R^T=R^{-1}. \eqn{9.9.2}
+\end{equation}
+Note that we have switched from $(x,y,z)$ to $(x_1,x_2,x_3)$. The advantage of this notation will become quite apparent.
+
+If $\phi$ is a scalar field, its numerical value at a point is unaltered by the change of coordinates. Thus if it stands for temperature, a person in a rotated coordinate system will ascribe to a given point the same value of temperature, even though he calls the point by a different name. We express this by saying
+\begin{equation}
+\phi'(x')=\phi(x) \eqn{9.9.3}
+\end{equation}
+where $x$ stands for all three coordinates. \emph{Thus a scalar is invariant under a rotation of axes.} (It may also be invariant under other transformations, such as reflections, but we restrict our discussion to rotations.)
+
+By contrast, if $\vect{W}$ is a vector field, it will appear to have different components at one and the same point to the two observers. To be precise,
+\begin{equation}
+W_i'(x')=\sum_{j=1}^{3}R_{ij}W_j(x). \eqn{9.9.4}
+\end{equation}
+Note that the components of $\vect{W}$ transform the same way as the components of $\vect{r}$, as is clear from Eqns.~(\ern{9.9.1}--\ern{9.9.4}). \emph{Indeed by definition, a vector in three dimensions is any object described by three components which respond to coordinate transformations the way $\vect{r}$ does.}
+
+We are now ready to discuss tensors. Consider first a situation where one vector, the cause, produces another, the effect. For example, according to Newton a force $\vect{F}$ produces an acceleration $\vect{a}$. The relation between the two is
+\begin{equation}
+\vect{F}=m\vect{a}. \eqn{9.9.5}
+\end{equation}
+Likewise in a wire, the applied electric field $\vect{E}$ causes a current density $\vect{j}$ given by
+\begin{equation}
+\vect{j}=\sigma\vect{E} \eqn{9.9.6}
+\end{equation}
+which is just Ohm's law written in terms of the field and current density instead of voltage and current. The proportionality constant $\sigma$ is the \emph{conductivity.}
+
+Note that in both cases the effect is linear in the cause and parallel to it, allowing us to relate the two by a scalar, $m$ or $\sigma$. But what if the cause and effect are still linearly related but not parallel? For example if one takes electrons in the $x-y$ plane, and applies a magnetic field perpendicular to it, one finds that an electric field in the plane will produce a current in the plane, linear in the field, but no longer parallel to the field. The linear relationship takes the form
+\begin{align}
+j_x &= \sigma_{xx}E_x+\sigma_{xy}E_y \eqn{9.9.7}\\
+j_y &= \sigma_{yx}E_x+\sigma_{yy}E_y \eqn{9.9.8}\\
+j_i &= \sum_{j=1}^{2}\sigma_{ij}E_j. \eqn{9.9.9}
+\end{align}
+You will recognize this as a matrix relation
+\begin{equation}
+j=\sigma E \eqn{9.9.10}
+\end{equation}
+in which the conductivity matrix $\sigma_{ij}$ converts the applied field to the current by matrix multiplication. But it is also a \emph{tensor} equation and $\sigma_{ij}$ are the four components of a \emph{second-rank tensor.} This name
+% Source PDF 305
+\origpage{296}%
+implies something very definite about how things look in a rotated frame. So let us see how the above equation appears in a rotated frame. First, since $\vect{j}$ and $\vect{E}$ are vectors, the old components are related to the new ones by
+\begin{align}
+j' &= Rj \eqn{9.9.11}\\
+E' &= RE, \eqn{9.9.12}
+\end{align}
+where $R$ is the rotation matrix. Thus Eqn.~\er{9.9.10} can be written as
+\begin{align}
+R^Tj' &= \sigma R^TE' \eqn{9.9.13}\\
+j' &= R\sigma R^TE' \eqn{9.9.14}\\
+j_i' &= \sum_{a=1}^{2}\sum_{b=1}^{2}R_{ia}R_{lb}\sigma_{ab}E_l'. \eqn{9.9.15}
+\end{align}
+Now,\ednote{In Eqn.~\er{9.9.15} the index $l$ is also to be summed, from 1 to 2; the book omits this sum.} the observer in the primed frame will relate the current density and field using a conductivity tensor $\sigma_{il}'$ defined by
+\begin{equation}
+j_i'=\sum_{l=1}^{2}\sigma_{il}'E_l'. \eqn{9.9.16}
+\end{equation}
+Upon comparing the two preceding equations we find
+\begin{equation}
+\sigma_{il}'=\sum_{a=1}^{2}\sum_{b=1}^{2}R_{ia}R_{lb}\sigma_{ab}. \eqn{9.9.17}
+\end{equation}
+When we compare this transformation law to the one for vectors, \emph{we notice that the tensor has two indices and each gets rotated by its own $R$ matrix.} The rank is two because the tensor has two indices.
+
+In the same fashion, a tensor of rank three will have components $T_{ijk}$ which transform as follows
+\begin{equation}
+T_{ijk}'=\sum_{a=1}^{2}\sum_{b=1}^{2}\sum_{c=1}^{2}R_{ia}R_{jb}R_{kc}T_{abc}. \eqn{9.9.18}
+\end{equation}
+It is not possible to view this tensor $T$ as a matrix.
+
+\emph{In general a rank $N$ tensor will have $N$ indices and need a product of $N$ rotation matrices to rotate each of its indices.} In this terminology a scalar has rank $0$, and a vector has rank $1$. This definition works in all dimensions.
+
+Einstein proposed that in dealing with tensors we adopt the convention that any repeated index is to be summed over. In the \emph{Einstein convention} the above equation is written as
+\begin{equation}
+T_{ijk}'=R_{ia}R_{jb}R_{kc}T_{abc}. \eqn{9.9.19}
+\end{equation}
+We will follow it from now on.
+
+The process of summing over a common index is called \emph{contraction} or the \emph{inner product} and it reduces the overall rank by two. For example in
+\begin{equation}
+j_i=\sigma_{ij}E_j \eqn{9.9.20}
+\end{equation}
+we have on the left a rank one object and on the right a sum over products of a rank two object and rank one object. However the whole right-hand side transforms like a rank $3-2=1$ object due to the sum or contraction over the index $j$.
+
+How does contraction get rid of two indices? Consider a contraction you already know: the dot product of two vectors
+\begin{equation}
+\phi=V_iW_i=\vect{V}\cdot\vect{W} \eqn{9.9.21}
+\end{equation}
+% Source PDF 306
+\origpage{297}%
+Potentially this has two indices. Let us look at its transformation law:
+\begin{equation}
+\phi'=V_i'W_i'=R_{ia}R_{ib}V_aW_b=R_{ai}^TR_{ib}V_aW_b=(R^TR)_{ab}V_aW_b=\delta_{ab}V_aW_b=V_aW_a=\phi. \eqn{9.9.22}
+\end{equation}
+Thus $\phi$ is a scalar that goes into itself, i.e., has rank zero. Note how the two $R$'s neutralized each other because they were inverses. This is generally what happens in a contraction.
+
+Given two vectors $V$ and $W$, one can form a second-rank tensor $T$ with elements:
+\begin{equation}
+T_{ij}=V_iW_j. \eqn{9.9.23}
+\end{equation}
+This is called an \emph{outer product.} (In contrast to the inner product or contraction, the outer product of two tensors gives a tensor of higher rank.) The rotation properties of this object are transparent and assure us of its rank two tensorial character. In $d$ dimensions it will have $d^2$ components. However it is possible to form rank two objects with fewer components. Consider in three dimensions the tensor
+\begin{equation}
+A_{ij}=V_iW_j-W_iV_j. \eqn{9.9.24}
+\end{equation}
+Notice that:
+\begin{equation}
+A_{ij}=-A_{ji} \eqn{9.9.25}
+\end{equation}
+i.e., the tensor is \emph{antisymmetric} in its indices. This means in particular that $A_{ii}=0$. The six nonzero components are not fully independent due to antisymmetry: given $A_{12},A_{23},A_{31}$, the other three follow. \emph{Thus an antisymmetric tensor in three dimensions has by coincidence the same number of independent components as a vector and can be treated as such. You will no doubt know what this vector is called: it is the cross product of $\vect{V}$ and $\vect{W}$.} (This coincidence is what makes it possible to uniquely define the cross product of two vectors as a vector perpendicular to both.)
+
+If you have been following this discussion carefully you will have noted the following: while it is true that the antisymmetric tensor $A$ has six nonzero components, it remains to be shown that the components in the rotated frame will be related to those in the old frame before we can call it a second-rank tensor. Let us verify this:
+\begin{align}
+A_{ij}' &= V_i'W_j'-W_i'V_j' \eqn{9.9.26}\\
+ &= R_{ia}R_{jb}V_aW_b-R_{ia}R_{jb}W_aV_b \eqn{9.9.27}\\
+ &= R_{ia}R_{jb}(V_aW_b-W_aV_b) \eqn{9.9.28}\\
+ &= R_{ia}R_{jb}A_{ab}. \eqn{9.9.29}
+\end{align}
+The point to note is that the transformed antisymmetric tensor is expressed in terms of the old one and nothing else.
+
+Sometimes a tensor can have the property that its components are the same in all coordinate systems. Consider the tensor with components
+\begin{equation}
+T_{ij}=\delta_{ij}. \eqn{9.9.30}
+\end{equation}
+
+In a rotated system the components will be
+\begin{align}
+T_{ij}' &= R_{ia}R_{jb}\delta_{ab} \eqn{9.9.31}\\
+ &= R_{ia}R_{ja}=R_{ia}R_{aj}^T=\delta_{ij}. \eqn{9.9.32}
+\end{align}
+Notice that the invariance is with respect to rotations and not some arbitrary transformations.
+
+Since
+\begin{equation}
+x_i'=R_{ij}x_j \eqn{9.9.33}
+\end{equation}
+we may write
+\begin{equation}
+R_{ij}=\pd{x_i'}{x_j} \eqn{9.9.34}
+\end{equation}
+and define a vector as one which transforms as
+\begin{equation}
+V_i'=\pd{x_i'}{x_j}V_j \eqn{9.9.35}
+\end{equation}
+% Source PDF 307
+\origpage{298}%
+and tensors of higher rank in a similar fashion. The power of this definition is that even if the primed and unprimed coordinates are not linearly related, (as they were in the case of rotations), the definition holds. I mention this for your future use and will not discuss it further.
+
+Before continuing with more tensor analysis, let us consider a few more examples of tensors.
+
+If you spin an ellipsoid along its long axis going through its center of mass, (call it the $y$-axis) with some angular velocity, it will have a certain angular momentum in that direction. If you spin it around its short axis (call it the $x$-axis) with the same angular velocity it will have a different (larger) angular momentum parallel to the angular velocity. It follows that if you spin it along an axis half way between the two, i.e., such that the angular velocity has equal $x$ and $y$ components, the angular momentum will not have equal $x$ and $y$ components, i.e., will not be in the same direction as the angular velocity Thus in general, we will have
+\begin{equation}
+L_i=I_{ij}\omega_j, \eqn{9.9.36}
+\end{equation}
+where $\vect{L}$ and $\bvec{\omega}$ are the angular momentum and velocity and $I_{ij}$ is called the \emph{moment of inertia tensor.} (We have been using $I$ to denote the unit matrix. But $I$ is also a commonly used symbol for the moment of inertia. To prevent confusion, in this section we will use $I$ to stand for the moment of inertia only.)
+
+If an object is made of point masses $m^\alpha$ with coordinates $\vect{r}^\alpha$, $I$ is given by
+\begin{equation}
+I_{ij}=\sum_\alpha m^\alpha(\delta_{ij}(r^\alpha)^2-r_i^\alpha r_j^\alpha)\equiv\sum_\alpha I_{ij}^\alpha. \eqn{9.9.37}
+\end{equation}
+
+Thus the moment of inertia tensor $I$ of a collection of objects is the sum over the moment of inertia tensor $I_{ij}$ of each object. This is a nice example of tensor addition. \emph{As with vectors, the addition of tensors is possible only between tensors of same rank (same number of indices) and dimension (the indices run over the same range) and done component by component.}
+
+Let us consider an example. A rigid body is made of masses placed at the edges of a unit cube in the first octant, with one corner at the origin and its edges parallel to the axes. At each corner the mass is $m$ times the sum of the coordinates. For example at $(1,1,1)$ we have a mass $3m$. The moment of inertia of this object is
+\begin{equation}
+I=m\begin{bmatrix}16&-5&-5\\ -5&16&-5\\ -5&-5&16\end{bmatrix}. \eqn{9.9.38}
+\end{equation}
+\begin{problem}{9.9.1}
+Derive this expression for the inertia tensor $I$.
+\end{problem}
+\noindent
+By writing out the components explicitly, or by inspecting Eqn.~\er{9.9.37}, we notice that $I$ is a real symmetric (i.e., hermitian) matrix. This means that it will have three orthogonal eigenvectors. If $\bvec{\omega}$ is along one of them, it follows from Eqn.~\er{9.9.36} that $\vect{L}$ will be parallel to $\bvec{\omega}$. These directions are called the \emph{principal axes} of the object. Any object, even a (rigid) elephant, will have three such axes, a fact that is not so obvious physically (but well-known to elephant twirlers) but follows from the theorem about hermitian matrices.
+\begin{problem}{9.9.2}
+(a): An object is made of eight equal masses $m$ placed at the edges of a unit cube centered at the origin. Find its moment of inertia tensor for rotations about the origin. Find its eigenvectors and eigenvalues. Note that due to degeneracy, any axis is an eigen or principal axis. Now you would have expected this for a sphere but not a cube. The result however follows from the mathematics done earlier in this chapter.
+
+(b): Find the moment of inertia tensor if only two of the masses, at coordinates $\pm(1/2,1/2,1/2)$ are present. What are the principal axes and moments of inertia? Try to guess at least some parts of the answer before doing the calculation. (Hint: Can you line up the masses along some axis? What will be the inertia for this case? Given this axes, where are the other two axes?)
+\end{problem}
+
+% Source PDF 308
+\origpage{299}%
+If the object has a continuous distribution of mass, $I$ can be written as an integral. It will still be hermitian and all of the above results will hold.
+
+Consider next a crystal to which we apply an electric field. This will cause the cloud of electrons in each atom to shift away from the nucleus, producing a dipole moment, defined as the product of the electron charge and the separation from the nucleus. The dipole moment per unit volume is called $\vect{P}$, the \emph{polarization.} Once again if the crystal has different polarizability in different directions, the polarization and electric field vectors will not generally be parallel. The two will be related by
+\begin{equation}
+P_i=\alpha_{ij}E_j, \eqn{9.9.39}
+\end{equation}
+where $\alpha_{ij}$ is called the \emph{polarizability tensor.}
+
+After these examples, we return to the general study of tensors. Now, we have defined a vector by the transformation rule Eqn.~\er{9.9.35} repeated below:
+\[ V_i'=\pd{x_i'}{x_j}V_j. \]
+Now I will point out another vector you know which does not obey this rule! Consider $\del\phi$, the gradient of a scalar. Its components in the primed frame will be
+\begin{align}
+V_i' &= \pd{\phi}{x_i'} \eqn{9.9.40}\\
+ &= \pd{\phi}{x_j}\pd{x_j}{x_i'} \eqn{9.9.41}\\
+ &= \pd{x_j}{x_i'}V_j. \eqn{9.9.42}
+\end{align}
+In general
+\begin{equation}
+\pd{x_j}{x_i'}\neq\pd{x_i'}{x_j} \eqn{9.9.43}
+\end{equation}
+and one must make a distinction between the two vectors: those that transform like $\vect{r}$ and are called \emph{contravariant vectors} and those that transform like the gradient and are called \emph{covariant vectors.} (Tensors of higher rank will be similarly classified with respect to each of their indices.) The reason we did not make the distinction is that in the case of rotations
+\begin{align}
+\pd{x_j}{x_i'} &= R_{ji}^T \eqn{9.9.44}\\
+ &= R_{ij} \eqn{9.9.45}\\
+ &= \pd{x_i'}{x_j}. \eqn{9.9.46}
+\end{align}
+
+For most purposes the above treatment of tensors will do. The notable exception is relativity. You will learn about the unavoidable distinction between covariant and contravariant tensors in special relativity. You will also learn that the electric and magnetic fields are really the six independent components of an antisymmetric tensor $f_{\mu\nu}$ where the indices run over four values (three for space and one for time). As for general relativity, the bad news is that you will need to know a lot more tensor analysis than we have covered. The good news is that it is usually taught as part of the course.
+\end{fineprint}
+
+% Source PDF 309
+\section{Summary}\label{sec:9.10}
+\origpage{300}%
+Here are the key ideas from this chapter.
+\begin{itemize}
+\item You must know that there are axioms that define a linear vector space. Preferably you will know them by heart.
+\item Definition of linear independence, basis, dimensionality, components, uniqueness of expansion.
+\item Know how to add abstract vectors (component by component) and multiply them by scalars.
+\item Know the concrete formula for the inner product in an orthonormal basis:
+\[ \braket{V}{W}=\sum_i v_i^*w_i \]
+and that it is linear in the ket, antilinear in the bra, and that $\braket{V}{V}$ vanishes only when the vector does.
+\item Know how to expand a vector $\ket{V}$ in terms of a given orthonormal basis. In other words, if
+\[ \ket{V}=\sum_i v_i\ket{i} \]
+then the coefficients of expansion are
+\[ v_i=\braket{i}{V}. \]
+\item Know that there exists a Gram--Schmidt procedure and the key idea behind it.
+\item The Schwarz and triangle inequalities:
+\begin{gather*}
+|\braket{V}{W}|<|V|\,|W|\\
+|V+W|<|V|+|W|.
+\end{gather*}
+\item Definition of a linear operator
+\[ \Omega(a\ket{V}+b\ket{W})=a\Omega\ket{V}+b\Omega\ket{W}. \]
+and the mnemonic for finding the matrix elements
+\[ \Omega_{ij}=\braket{i}{j'}=\me{i}{\Omega}{j}. \]
+% Source PDF 310
+\item \origpage{301}%
+The eigenvalue problem
+\[ \Omega\ket{\omega}=\omega\ket{\omega} \]
+is solved by (i) writing all the entities in a basis, (ii) finding the roots of the characteristic polynomial $P(\omega)=|\Omega-\omega I|$, (iii) and plugging in the eigenvalues one at time to get the eigenvectors (up to a scale). Be aware that if there is degeneracy, special treatment is needed.
+\item Know that the eigenvectors of a hermitian operator are orthogonal and eigenvalues are real. These eigenvectors form a basis.
+\item Good knowledge of coupled mass problem, normal modes and solution for propagator in terms of the former. In other words, given an equation
+\[ \ket{\ddot{x}}=M\ket{x} \]
+(i) find the eigenvectors of $M$ (which form an orthonormal basis), (ii) expand the initial state in terms of them by taking the appropriate inner products, (iii) attach to the expansion coefficients the simple cosine time dependence (for the case of vanishing initial velocity) to get the state at future times.
+\item Know that a stationary point of $f(x,y)$ is a maximum, minimum, or saddle point according as the eigenvalues of the matrix of second derivatives are both negative, positive, or of opposite sign. Know the generalization to functions of more variables.
+\item Be familiar with the idea of functions as vectors; their inner product
+\[ \braket{f}{g}=\int f^*(x)g(x)\,dx \]
+and the notion of functions being normalized or orthogonal on the basis of this inner product.
+\item Know that $-iD$ is hermitian with respect to periodic functions and generate orthonormal basis functions $\frac{1}{\sqrt{L}}\exp[\frac{2\pi imx}{L}]$ obeying
+\[ \braket{m}{m'}=\int_0^L\frac{1}{\sqrt{L}}\exp\left[-\frac{2\pi imx}{L}\right]\frac{1}{\sqrt{L}}\exp\left[\frac{2\pi im'x}{L}\right]=\delta_{mm'}. \]
+In terms of these we obtain the exponential Fourier series:
+\[ \ket{f}=\sum_{m=0,\pm1,..}f_m\ket{m}\qquad\qquad f_m=\braket{m}{f} \]
+% Source PDF 311
+\origpage{302}%
+while in concrete form
+\begin{align*}
+f(x) &= \sum_m f_m\frac{1}{\sqrt{L}}\exp\left[\frac{2\pi imx}{L}\right]\\
+f_m &= \int_0^L\frac{1}{\sqrt{L}}\exp\left[-\frac{2\pi imx}{L}\right]f(x)\,dx.
+\end{align*}
+Similarly $-D^2$ has sines and cosines as its eigenfunctions and permits the expansion in Fourier trigonometric series:
+\[ f(x)=\frac{a_0}{\sqrt{L}}+\sum_{m=1}^{\infty}a_m\sqrt{\frac{2}{L}}\cos\frac{2m\pi x}{L}+\sum_{m=1}^{\infty}b_m\sqrt{\frac{2}{L}}\sin\frac{2m\pi x}{L} \]
+which is the concrete version of
+\[ \ket{f}=\sum_{m=0}^{\infty}\sum_{\alpha=1}^{2}f_{m,\alpha}\ket{m\alpha}, \]
+where $\alpha$ is a label within the degenerate space at each $m$ that tells us if it is a sine or cosine. (In the sector $m=0$, there is no sine.) To find any coefficient of expansions we dot both sides with the corresponding eigenfunctions. For example
+\[ b_{17}=\int_0^L\sqrt{\frac{2}{L}}\sin\frac{2\pi\cdot17\cdot x}{L}f(x)\,dx. \]
+\item For nonperiodic functions we resort to Fourier integrals:
+\[ f(x)=\int_{-\infty}^{\infty}e^{ikx}f(k)\frac{dk}{2\pi}\qquad f(k)=\int_{-\infty}^{\infty}e^{-ikx}f(x)\,dx. \]
+\item The Dirac delta function $\delta(x-x_0)$ is nonzero only at $x=x_0$ where it is infinitely-tall in such a way as to enclose unit area. As a result
+\[ \int_{a<x_0}^{b>x_0}f(x)\delta(x-x_0)\,dx=f(x_0). \]
+The delta function has the following expansion:
+\[ \delta(x-y)=\int_{-\infty}^{\infty}\frac{dk}{2\pi}e^{ik(x-y)}. \]
+\item The equation of the vibrating string
+\[ \frac{1}{v^2}\pdd{\psi}{t}=\pdd{\psi}{x} \]
+% Source PDF 312
+\origpage{303}%
+(for vanishing initial velocity) is dealt with as follows. We expand $\psi(x,0)$ in terms of the eigenfunctions of $D^2$ (vanishing at the ends $x=0,L$) and append a cosine time dependence for future times:
+\begin{gather*}
+\psi(x,t)=\sum_{m=1}^{\infty}\psi_m\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\cos\frac{m\pi vt}{L}\\
+\psi_m=\braket{m}{\psi(0)}=\int_0^L\sqrt{\frac{2}{L}}\sin\frac{m\pi x}{L}\psi(x,0)\,dx.
+\end{gather*}
+\end{itemize}
+

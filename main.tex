@@ -93,7 +93,7 @@
 \renewcommand*\l@section[2]{{\tocnumdot\@dottedtocline{1}{1.5em}{2.6em}{#1}{#2}}}
 \renewcommand*\l@subsection[2]{{\tocnumdot\@dottedtocline{2}{4.1em}{3.3em}{#1}{#2}}}
 \let\bookl@chapter\l@chapter
-\renewcommand*\l@chapter[2]{\bookl@chapter{\MakeUppercase{#1}}{#2}}
+\renewcommand*\l@chapter[2]{\vskip-.65em\bookl@chapter{\MakeUppercase{#1}}{#2}\nopagebreak}
 \makeatother
 % \frontchapter{Preface}: unnumbered front-matter heading with its running head.
 \newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\pdfbookmark[0]{#1}{#1}}
@@ -164,9 +164,13 @@
 % ---------- Notes and page anchors ----------
 \newcommand{\fn}[1]{\footnote{#1}}  % the book numbers its footnotes within a chapter
 % Editorial notes are marked with an asterisk, distinct from the book's own.
+\usepackage{perpage}
+\newcounter{ednote}
+\MakePerPage{ednote}% *, **, ... on each page
 \newcommand{\ednote}[1]{%
+  \stepcounter{ednote}%
   \begingroup
-  \renewcommand{\thefootnote}{*}%
+  \renewcommand{\thefootnote}{\ifcase\value{ednote}\or *\or **\or ***\else ****\fi}%
   \footnote[0]{\normalfont\footnotesize\emph{Transcription note.} #1}%
   \endgroup}
 % Anchors at the folios of the printed edition (for the index).
@@ -232,6 +236,7 @@
 
 \input{preface}
 
+\makeatletter\renewcommand*\@mkboth[2]{\markboth{Contents}{}}\makeatother
 \tableofcontents
 \markboth{Contents}{}
 \clearpage
@@ -244,16 +249,16 @@
 \input{chapter3}
 \input{chapter4}
 \input{chapter5}
-% \input{chapter6}
-% \input{chapter7}
-% \input{chapter8}
-% \input{chapter9}
-% \input{chapter10}
+\input{chapter6}
+\input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
 
 % ================= Back matter =================
-% \backmatter
-% \pagestyle{front}
-% \input{answers}
-% \input{index}
+\backmatter
+\pagestyle{front}
+\input{answers}
+\input{index}
 
 \end{document}
