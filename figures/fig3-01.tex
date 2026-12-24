@@ -1,0 +1,24 @@
+% Level curves of f = x^2 + 2xy, i.e. y = (c/x - x)/2, for c = -9 + 12 i/13 (39 levels between the
+% extreme values -9 and 27 on the square, as in the printed plot), clipped to |x|,|y| <= 3.
+\begin{tikzpicture}[x=1.24cm,y=1.24cm,font=\small]
+  \foreach \i in {1,...,38}{%
+    \pgfmathsetmacro{\c}{-9+12*\i/13}%
+    \pgfmathsetmacro{\a}{abs(3-sqrt(9+\c))}% here the curve meets y = 3 or y = -3
+    \foreach \s in {1,-1}
+      \draw[thinline] plot[domain=0:1,samples=41,variable=\t]
+        ({\s*\a*pow(3/\a,\t)},{\s*(\c/(\a*pow(3/\a,\t))-\a*pow(3/\a,\t))/2});}
+  % the level -9 only just touches the corners
+  \draw[thinline](-3,3)--(-2.86,3) (3,-3)--(2.86,-3);
+  \draw[axis](-3.12,-3.12) rectangle (3.12,3.12);
+  \foreach \k in {-3,...,3}{
+    \draw[axis](\k,-3.12)--++(0,.07) (\k,3.12)--++(0,-.07) (-3.12,\k)--++(.07,0) (3.12,\k)--++(-.07,0);
+    \node[below=1pt] at (\k,-3.12){$\k$};
+    \node[left=1pt] at (-3.12,\k){$\k$};}
+  \foreach \k in {-15,...,15}
+    \draw[thinline](.2*\k,-3.12)--++(0,.04) (.2*\k,3.12)--++(0,-.04) (-3.12,.2*\k)--++(.04,0) (3.12,.2*\k)--++(-.04,0);
+  \draw[line width=2.6pt,line cap=butt](-3.12,0)--(3.12,0) (0,-3.12)--(0,3.12);
+  \draw[line width=2.6pt](0,0) circle[radius=2];
+  \draw[line width=2.6pt,line join=miter](-3.68,-3.56) rectangle (3.24,3.24);
+  \node[font=\normalsize] at (-4,0){$y$};
+  \node[font=\normalsize] at (0,-3.85){$x$};
+\end{tikzpicture}
