@@ -1,0 +1,18 @@
+% Fig. 5.1 (printed p. 95). z and z* are exact mirror images in the x axis.
+\begin{tikzpicture}[scan,x=1.4pt,y=-1.4pt]
+  \coordinate (O) at (79,100);
+  \coordinate (z) at (158,50);
+  \coordinate (zs) at (158,150);
+  \draw[axis] (18,100)--(182,100) node[right=2pt]{$x$};
+  \draw[axis] (79,163)--(79,20) node[above=1pt]{$y$};
+  \draw[heavy] (O)--(z) node[pos=.55,anchor=south east,inner sep=2pt]{$r$};
+  \draw[heavy] (O)--(zs);
+  \node[dot,minimum size=1.7mm] at (z) {};
+  \node[dot,minimum size=1.7mm] at (zs) {};
+  % the arc from the x axis to the line Oz: angle atan(50/79)
+  \draw[thinline,line width=.6pt] plot[domain=0:32.33,samples=20,variable=\t]
+    ({79+23*cos(\t)},{100-23*sin(\t)});
+  \node at ({79+30*cos(16.2)},{100-30*sin(16.2)}) {$\theta$};
+  \node[anchor=west,xshift=3pt,yshift=1pt] at (z) {$z=x+iy=re^{i\theta}$};
+  \node[anchor=west,xshift=5pt] at (zs) {$z^*=x-iy$};
+\end{tikzpicture}

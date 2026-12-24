@@ -1,0 +1,15 @@
+% Figure 1.4: ln x on .1<x<5
+\begin{tikzpicture}[x=1.98cm,y=1.5cm,font=\small]
+  \draw[axis] (-.13,0)--(5.13,0) node[right]{$x$};
+  \draw[axis] (0,-2.4)--(0,1.7) node[above]{$\ln x$};
+  \foreach \i in {1,...,25} \draw[thinline] (\i*.2,0)--++(0,.6mm);
+  \foreach \v in {2,...,5}
+    \draw[thinline] (\v,0)--++(0,1.2mm) (\v,0) node[below]{$\v$};
+  \draw[thinline] (1,0)--++(0,1.2mm);
+  \node[below right,inner xsep=1pt] at (1,0) {$1$};
+  \foreach \i in {-11,...,8} \draw[thinline] (0,\i*.2)--++(.6mm,0);
+  \foreach \v in {-2,-1,1}
+    \draw[thinline] (0,\v)--++(1.2mm,0) (0,\v) node[left]{$\v$};
+  % x = e^t, so that the steep part is sampled evenly
+  \draw[curve] plot[domain=-2.302585:1.609438,samples=121,variable=\t] ({exp(\t)},\t);
+\end{tikzpicture}

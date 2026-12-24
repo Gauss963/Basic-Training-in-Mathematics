@@ -1,0 +1,25 @@
+% r = 3.2 cm, theta = 40 degrees; PQ is the tangent at P, PR the perpendicular on OC.
+\begin{tikzpicture}[font=\small]
+  \def\r{3.2}\def\t{40}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (\t:\r);
+  \coordinate (R) at ({\r*cos(\t)},0);
+  \coordinate (C) at (\r,0);
+  \coordinate (Q) at ({\r/cos(\t)},0);
+  \draw[heavy] (O) circle[radius=\r];
+  \draw[curve] (R)--(P)--(O)--(Q)--cycle;
+  \draw[curve] (P)--(Q);
+  \draw[curve] (.85,0) arc[start angle=0,end angle=\t,radius=.85];
+  \draw[curve] ($(R)+(-.24,0)$) |- ($(R)+(0,.24)$);
+  \begin{scope}[shift={(P)},rotate=\t]
+    \draw[curve] (-.27,0) |- (0,-.27);
+  \end{scope}
+  \node[below=1pt] at (O) {$O$};
+  \node[above right=0pt] at (P) {$P$};
+  \node[below=1pt] at (R) {$R$};
+  \node[below right=1pt] at (C) {$C$};
+  \node[right=1pt] at (Q) {$Q$};
+  \node[above left=0pt] at (\t:{.58*\r}) {$r$};
+  \node at (\t/2:1.2) {$\theta$};
+  \node at ({(\r*cos(\t)+\r)/2-.03},.42) {$s$};
+\end{tikzpicture}%

@@ -1,0 +1,24 @@
+% Figure 4.1: integral test. Unit of x = 31 pt, origin at (37,112); the bars and the
+% corners of the rectangles lie on the curve at x = 1, 2, 3.
+\begin{tikzpicture}[scan]
+  % rectangles of height f(1) and f(2)
+  \draw[thinline] (68,53.5) -- (99,53.5) -- (99,72);
+  \draw[thinline] (99,72) -- (130,72) -- (130,82.3);
+  % axes
+  \draw[heavy] (37,21) -- (37,121);
+  \draw[heavy] (8.5,112) -- (191,112);
+  % ordinates
+  \draw[heavy] (68,112) -- (68,53.5);
+  \draw[heavy] (99,112) -- (99,72);
+  \draw[heavy] (130,112) -- (130,82.3);
+  % f(x)
+  \draw[heavy] (53,22) .. controls (53.3,34) and (59.5,45.5) .. (68,53.5)
+    .. controls (77,62) and (88,67.2) .. (99,72)
+    .. controls (109,76.4) and (119.5,79.8) .. (130,82.3)
+    .. controls (146,86.1) and (163,88.3) .. (181,88.3);
+  \node[above] at (37,20) {$f(x)$};
+  \node[below] at (68,114) {$1$};
+  \node[below] at (99,114) {$2$};
+  \node[below] at (130,114) {$3$};
+  \node[below] at (191,114) {$x$};
+\end{tikzpicture}

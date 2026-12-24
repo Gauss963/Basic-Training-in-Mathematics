@@ -1,0 +1,17 @@
+% f(x) = (x^2-5x+6)/(x-1) exp(-x/5), computed, cut off at y = 2.8 and y = -7.05 as printed;
+% the heavy vertical line is the asymptote x = 1. Minor ticks every 0.4 on both axes.
+\begin{tikzpicture}[x=17.35pt,y=15.7pt,font=\small,
+    declare function={f(\x)=(\x*\x-5*\x+6)/(\x-1)*exp(-\x/5);}]
+  \draw[curve] (-4.4,4.35) rectangle (13.4,-9.05);
+  \draw[axis] (-2.35,0)--(12.35,0) node[right=3pt] {$x$};
+  \draw[axis] (0,-7.05)--(0,2.8) node[above=3pt] {$y$};
+  \foreach \i in {-5,...,30} \draw[thinline] (.4*\i,0)--++(0,.6mm);
+  \foreach \i in {-17,...,6} \draw[thinline] (0,.4*\i)--++(.6mm,0);
+  \foreach \x in {-2,2,4,6,8,10,12} {\draw[axis] (\x,0)--++(0,1mm);\node[below=3pt] at (\x,0) {$\x$};}
+  \foreach \y in {2,-2,-4} {\draw[axis] (0,\y)--++(1mm,0);\node[left=1pt] at (0,\y) {$\y$};}
+  \draw[axis] (0,-6)--++(1mm,0);\node[left=6pt] at (0,-5.9) {$-6$}; % clear of the curve
+  \draw[curve] (1,2.8)--(1,-7.05);
+  \draw[curve] plot[domain=-.8604:.5465,samples=61,smooth] (\x,{f(\x)});
+  \draw[curve] plot[domain=1.3161:2.2,samples=61,smooth] (\x,{f(\x)})
+            -- plot[domain=2.2:12,samples=121,smooth] (\x,{f(\x)});
+\end{tikzpicture}%

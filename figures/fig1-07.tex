@@ -1,0 +1,14 @@
+% S(x) = (x^2+x-6)/(4+cosh x), computed; ticks as printed (minor: 1 and 0.05).
+% Numerator and denominator are divided by E = exp(|x|/2), as cosh 10 is too large for TeX.
+\begin{tikzpicture}[x=.7cm,y=2.9cm,font=\footnotesize,
+    declare function={E(\x)=exp(abs(\x)/2);
+      S(\x)=((\x*\x+\x-6)/E(\x))/(4/E(\x)+E(\x)/2+.5/E(\x)/E(\x)/E(\x));}]
+  \draw[axis] (-10.5,0)--(10.5,0);
+  \draw[axis] (0,-1.28)--(0,.52);
+  \foreach \i in {-10,...,10} \draw[thinline] (\i,0)--++(0,.6mm);
+  \foreach \i in {-25,...,10} \draw[thinline] (0,\i/20)--++(.6mm,0);
+  \foreach \x in {-10,-5,5,10} {\draw[axis] (\x,0)--++(0,1mm);\node[below=2pt] at (\x,0) {$\x$};}
+  \foreach \y in {0.5,0.25,-0.25,-0.5,-0.75,-1} {\draw[axis] (0,\y)--++(1mm,0);\node[left=1pt] at (0,\y) {$\y$};}
+  \draw[axis] (0,-1.25)--++(1mm,0) node[right=1pt] {$-1.25$}; % on the right, clear of the curve
+  \draw[curve] plot[domain=-10:10,samples=201,smooth] (\x,{S(\x)});
+\end{tikzpicture}%

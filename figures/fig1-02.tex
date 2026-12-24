@@ -1,0 +1,13 @@
+% Figure 1.2: e^x on -2<x<2
+\begin{tikzpicture}[x=2.3cm,y=.77cm,font=\small]
+  \draw[axis] (-2.1,0)--(2.1,0) node[right]{$x$};
+  \draw[axis] (0,-.17)--(0,7.55) node[above right,inner sep=2pt]{$e^x$};
+  \foreach \i in {-10,...,10} \draw[thinline] (\i*.2,0)--++(0,.7mm);
+  \foreach \v in {-2,-1,1,2}
+    \draw[thinline] (\v,0)--++(0,1.3mm) (\v,0) node[below]{$\v$};
+  \foreach \i in {1,...,37} \draw[thinline] (0,\i*.2)--++(.7mm,0);
+  \foreach \v in {2,...,7}
+    \draw[thinline] (0,\v)--++(1.3mm,0) (0,\v) node[left]{$\v$};
+  \node[above left,inner ysep=1.5pt] at (0,1) {$1$};
+  \draw[curve] plot[domain=-2:2,samples=121] (\x,{exp(\x)});
+\end{tikzpicture}

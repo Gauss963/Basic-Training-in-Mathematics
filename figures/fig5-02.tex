@@ -1,0 +1,39 @@
+% Fig. 5.2 (printed p. 99). Left: the LCR circuit; right: two impedances in parallel.
+\begin{tikzpicture}[scan,x=1.75pt,y=-1.75pt,wire/.style={line width=.8pt},
+    tip/.style={wire,-{Latex[length=1.9mm,width=1.5mm]}},
+    name/.style={font=\footnotesize\sffamily\bfseries}]
+  % ---- simple LCR circuit ----
+  % coil: a trochoid of three loops, continued along its end tangents to the wires
+  \draw[wire] (94,45)--(94,35)--(108.88,35)--(110.125,31.5)
+    plot[domain=-90:1170,samples=253,variable=\t]
+      ({117.25+10.5*\t/360+4.5*sin(\t)},{31.5-4.7*cos(\t)})
+    --(157.12,35)--(163,35)--(163,49);
+  \draw[wire] (163,54.5)--(163,70)--(149,70)
+    --(144.75,60)--(140.5,70)--(136.25,60)--(132,70)--(127.75,60)--(123.5,70)--(119.25,60)--(115,70)
+    --(94,70)--(94,59);
+  \draw[wire] (157,49)--(169,49) (157,54.5)--(169,54.5);
+  \draw[wire] (94,52) circle[radius=7*1.75pt];
+  \draw[tip] (94,70)--(94,62);
+  \node at (94,52) {$V$};
+  \node at (89,65) {$I$};
+  \node at (133.5,20.5) {$L$};
+  \node at (132,76) {$R$};
+  \node at (174,51.75) {$C$};
+  \node[name] at (128.5,85.5) {SIMPLE LCR CIRCUIT};
+  % ---- parallel circuit ----
+  \draw[wire] (199,45)--(199,39)--(211,39);
+  \draw[tip] (199,45)--(199,39.6);
+  \draw[wire] (218,32.5)--(211,32.5)--(211,45.5)--(218,45.5);
+  \draw[wire] (218,28) rectangle (240,37);
+  \draw[wire] (218,41) rectangle (240,50);
+  \draw[wire] (240,32.5)--(249,32.5)--(249,45.5)--(240,45.5);
+  \draw[wire] (249,39)--(265,39)--(265,70)--(199,70)--(199,59);
+  \draw[wire] (199,52) circle[radius=7*1.75pt];
+  \node at (199,52) {$V$};
+  \node at (202.5,33.5) {$I$};
+  \node at (213,28) {$I_1$};
+  \node at (213,50.5) {$I_2$};
+  \node at (229,32.5) {$Z_1$};
+  \node at (229,45.5) {$Z_2$};
+  \node[name] at (231,85.5) {PARALLEL CIRCUIT};
+\end{tikzpicture}
