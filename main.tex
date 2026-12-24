@@ -1,0 +1,218 @@
+% R. Shankar
+% BASIC TRAINING IN MATHEMATICS: A FITNESS PROGRAM FOR SCIENCE STUDENTS (1995)
+% LaTeX transcription, re-set on A4. Compile with: tectonic main.tex
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry} % the printed page is 155 x 235 mm; this one is A4
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{lmodern}                % Computer Modern mathematics, as in the book ...
+\usepackage{newtxtext}              % ... with Times text
+\XeTeXtracingfonts=0                % otherwise every font that is loaded is reported as a "warning"
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.9]
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,intersections,decorations.pathmorphing,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
+
+% ---------- Figures ----------
+\definecolor{Shade}{gray}{.45}      % the dark strips and patches of the book
+\definecolor{LightShade}{gray}{.8}
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  axis/.style={line width=.5pt},                         % the book draws axes without arrowheads
+  curve/.style={line width=1pt},
+  heavy/.style={line width=1.4pt},
+  thinline/.style={line width=.4pt},
+  arrow/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.5mm]}},
+  dot/.style={circle,fill,inner sep=0pt,minimum size=1.3mm},
+  % Coordinates in printer's points measured on the printed page (y downwards),
+  % enlarged by 20% for the wider A4 text block.
+  scan/.style={x=1.2pt,y=-1.2pt,font=\small},
+}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=centerlast}
+\renewcommand{\figurename}{Figure}
+% \figcaption{1.1}{text}: caption with the number of the book, labelled fig:1.1.
+\newcommand{\figcaption}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+% Running heads as in the book: "2 ... Chapter 1" on the left-hand page,
+% "Differential Calculus of One Variable ... 3" on the right-hand page.
+\fancypagestyle{main}{\fancyhf{}%
+  \fancyhead[LE]{\small\thepage}\fancyhead[RE]{\small Chapter \thechapter}%
+  \fancyhead[LO]{\small\leftmark}\fancyhead[RO]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+% Front matter: the same, with the title on both pages.
+\fancypagestyle{front}{\fancyhf{}%
+  \fancyhead[LE,RO]{\small\thepage}\fancyhead[RE,LO]{\small\leftmark}%
+  \renewcommand{\headrulewidth}{0pt}}
+% Chapter openings carry the folio at the foot.
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+
+% ---------- Headings ----------
+% A bold numeral on the right, then the title in capitals on the left.
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright}{\filleft\huge\bfseries\thechapter}{5ex}{\LARGE\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{8ex}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{.7em}{}
+\titlespacing*{\section}{0pt}{5ex plus 1ex minus .4ex}{2.4ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{.7em}{}
+\titlespacing*{\subsection}{0pt}{4ex plus 1ex minus .3ex}{1.8ex plus .3ex}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Contents: "1.1." with a full stop, and room for "10.4.1.".
+\makeatletter
+\newcommand{\tocnumdot}{\let\oldnumberline\numberline\def\numberline##1{\oldnumberline{##1.}}}
+\renewcommand*\l@section[2]{{\tocnumdot\@dottedtocline{1}{1.5em}{2.6em}{#1}{#2}}}
+\renewcommand*\l@subsection[2]{{\tocnumdot\@dottedtocline{2}{4.1em}{3.3em}{#1}{#2}}}
+\let\bookl@chapter\l@chapter
+\renewcommand*\l@chapter[2]{\bookl@chapter{\MakeUppercase{#1}}{#2}}
+\makeatother
+% \frontchapter{Preface}: unnumbered front-matter heading with its running head.
+\newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{}\phantomsection\pdfbookmark[0]{#1}{#1}}
+
+% ---------- Numbered equations and references ----------
+% All numbers are given as printed.
+%   \eqn{1.2.3}     tags and labels an equation
+%   \er{1.2.3}      "(1.2.3)", linked;  \ern{1.2.3} the same without parentheses
+%   \fr{1.1} \sr{3.2} \chr{6} \probr{1.6.9}  figure, section, chapter and problem numbers
+% A number becomes a link as soon as its target has been transcribed.
+\makeatletter
+\newcommand{\reflink}[2]{\@ifundefined{r@#1}{#2}{\hyperref[#1]{#2}}}
+\makeatother
+\newcommand{\eqn}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\er}[1]{\textup{(\reflink{eq:#1}{#1})}}
+\newcommand{\ern}[1]{\reflink{eq:#1}{#1}}
+\newcommand{\fr}[1]{\reflink{fig:#1}{#1}}
+\newcommand{\sr}[1]{\reflink{sec:#1}{#1}}
+\newcommand{\chr}[1]{\reflink{ch:#1}{#1}}
+\newcommand{\probr}[1]{\reflink{prob:#1}{#1}}
+
+% ---------- Definitions, problems, fine print ----------
+% \begin{problem}{1.6.12}[Implicit Differentiation] ... \end{problem}; italic text,
+% in which \emph gives upright words, as in the book.
+\NewDocumentEnvironment{problem}{mo}
+  {\par\Needspace{3\baselineskip}\addvspace{2.6ex plus .6ex}\phantomsection\label{prob:#1}%
+   \noindent\textbf{Problem #1.\IfValueT{#2}{ (#2).}}\enspace\itshape\ignorespaces}
+  {\par\addvspace{2.6ex plus .6ex}}
+\newenvironment{definition}[1]
+  {\par\Needspace{3\baselineskip}\addvspace{2ex plus .5ex}%
+   \noindent\textbf{Definition #1.}\enspace\itshape\ignorespaces}
+  {\par\addvspace{2ex plus .5ex}}
+% Passages the book sets in fine print (they may be skipped on a first reading).
+\newenvironment{fineprint}{\par\addvspace{2.4ex plus .6ex}\small\sffamily}{\par\addvspace{2.4ex plus .6ex}}
+\newcommand{\finehead}[1]{\par\Needspace{3\baselineskip}\noindent\hspace*{1.5em}\textbf{#1}\par\nobreak\noindent\ignorespaces}
+% An italic statement displayed on its own.
+\newenvironment{statement}{\begin{quote}\itshape}{\end{quote}}
+\setlist[itemize]{label=\textbullet,leftmargin=2.2em,labelsep=.7em,itemsep=1.2ex,topsep=1.4ex,parsep=.4ex}
+
+% ---------- Notation ----------
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\od}[2]{\frac{d #1}{d #2}}
+\newcommand{\odd}[2]{\frac{d^2 #1}{d #2^2}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+
+% ---------- Notes and page anchors ----------
+\newcommand{\fn}[1]{\footnote{#1}}  % the book numbers its footnotes within a chapter
+% Editorial notes are marked with an asterisk, distinct from the book's own.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\ast}}%
+  \footnote[0]{\normalfont\footnotesize\emph{Transcription note.} #1}%
+  \endgroup}
+% Anchors at the folios of the printed edition (for the index).
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+
+\hypersetup{pdftitle={Basic Training in Mathematics: A Fitness Program for Science Students},pdfauthor={R. Shankar}}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+\pagestyle{front}
+% The cover is drawn as an overlay on the current page, so no page break is forced;
+% the cover and its verso have no folios or PDF page anchors.
+\hypersetup{pageanchor=false}
+\newcommand{\coverpage}[1]{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};
+  \end{tikzpicture}%
+  \null\clearpage}
+\coverpage{cover/basic-training-in-mathematics-cover.pdf}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\Huge\bfseries Basic Training in Mathematics\par}
+  \vspace{.7cm}
+  {\LARGE\bfseries A Fitness Program for Science Students\par}
+  \vspace{2.6cm}
+  {\LARGE\bfseries R.~SHANKAR\par}
+  \vspace{.4cm}
+  {\itshape Yale University\\ New Haven, Connecticut\par}
+  \vfill
+  {\Large SPRINGER SCIENCE+BUSINESS MEDIA, LLC\par}
+  \vspace{1.2cm}
+  {\small This \LaTeX{} transcription was prepared for readability;\\
+   the text follows the edition of 1995, re-set on A4.\par}
+\end{titlepage}
+\setcounter{page}{4}
+\thispagestyle{empty}
+\vspace*{5cm}
+\begin{center}\Large For\\[2.2cm] UMA\end{center}
+\clearpage
+
+\input{preface}
+
+\tableofcontents
+\markboth{Contents}{}
+\clearpage
+
+% ================= Main matter =================
+\mainmatter
+\pagestyle{main}
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+% \input{chapter6}
+% \input{chapter7}
+% \input{chapter8}
+% \input{chapter9}
+% \input{chapter10}
+
+% ================= Back matter =================
+% \backmatter
+% \input{answers}
+% \input{index}
+
+\end{document}
