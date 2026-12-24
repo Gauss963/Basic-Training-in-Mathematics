@@ -111,14 +111,20 @@
 \newcommand{\probr}[1]{\reflink{prob:#1}{#1}}
 
 % ---------- Definitions, problems, fine print ----------
+% \emph inside italic text gives upright words. (The standard test looks at the slant
+% of the font, which XeTeX reports as zero for this italic.)
+\makeatletter
+\DeclareRobustCommand\em{\@nomath\em\edef\@tempa{\f@shape}\def\@tempb{it}%
+  \ifx\@tempa\@tempb\expandafter\eminnershape\else\expandafter\itshape\fi}
+\makeatother
 % \begin{problem}{1.6.12}[Implicit Differentiation] ... \end{problem}; italic text,
 % in which \emph gives upright words, as in the book.
 \NewDocumentEnvironment{problem}{mo}
-  {\par\Needspace{3\baselineskip}\addvspace{2.6ex plus .6ex}\phantomsection\label{prob:#1}%
+  {\par\addvspace{2.6ex plus .6ex}\Needspace{3\baselineskip}\phantomsection\label{prob:#1}%
    \noindent\textbf{Problem #1.\IfValueT{#2}{ (#2).}}\enspace\itshape\ignorespaces}
   {\par\addvspace{2.6ex plus .6ex}}
 \newenvironment{definition}[1]
-  {\par\Needspace{3\baselineskip}\addvspace{2ex plus .5ex}%
+  {\par\addvspace{2ex plus .5ex}\Needspace{3\baselineskip}%
    \noindent\textbf{Definition #1.}\enspace\itshape\ignorespaces}
   {\par\addvspace{2ex plus .5ex}}
 % Passages the book sets in fine print (they may be skipped on a first reading).
@@ -142,7 +148,7 @@
 % Editorial notes are marked with an asterisk, distinct from the book's own.
 \newcommand{\ednote}[1]{%
   \begingroup
-  \renewcommand{\thefootnote}{\ensuremath{\ast}}%
+  \renewcommand{\thefootnote}{*}%
   \footnote[0]{\normalfont\footnotesize\emph{Transcription note.} #1}%
   \endgroup}
 % Anchors at the folios of the printed edition (for the index).

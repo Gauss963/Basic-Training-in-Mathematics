@@ -1,0 +1,873 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 1 (printed pp. 1-31, scanned PDF pp. 14-44)
+% Source PDF 14
+\chapter{Differential Calculus of One Variable}\label{ch:1}
+\origpage{1}%
+\section{Introduction}\label{sec:1.1}
+
+Students taking the course on mathematical methods generally protested vigorously when told that we were going to start with a review of calculus, on the grounds that they knew it all. Now, that proved to be the case for some, while for many it was somewhat different: either they once knew it, or thought they once knew it, or actually knew someone who did, and so on. Since everything hinges on calculus rather heavily, we will play it safe and review it in the first three chapters. However, to keep the interest level up, the review will be brief and only subtleties related to differential and integral calculus will be discussed at any length. The main purpose of the review is to go through results you probably know and ask where they come from and how they are interrelated and also to let you know where you really stand. If you find any portion where you seem to be weak, you must find a book on calculus, work out many more problems than are assigned here, and remedy the defect at once.
+
+\section{Differential Calculus}\label{sec:1.2}
+
+Let us assume you know what a function $f(x)$ is: a machine that takes in a value of $x$ and spits out a value $f$ which depends on $x$. For example $f(x)=x^2+5$ is a function. You put in $x=3$ and it gives back the value $f=3^2+5=14$. We refer to $f$ as the \emph{dependent variable} and $x$ as the \emph{independent variable}. Note that in some other problem $x$ can be the location of a particle at time $t$ in which case $x(t)$ is the dependent variable and $t$ is the independent variable.
+
+We will assume the function is continuous: this means that you can draw the graph of $f$ without taking the pen off the paper. More formally:
+% Source PDF 15
+\origpage{2}%
+\begin{definition}{1.1}
+A function $f(x)$ is \emph{continuous} at $x=a$ if for any $\epsilon>0$, however small, we can find a $\delta$ such that $|f(x)-f(a)|<\varepsilon$ for $|x-a|<\delta$.
+\end{definition}
+\noindent For example the function
+\begin{alignat}{2}
+f(x) &= |x| &\qquad x&\neq 0 \eqn{1.2.1}\\
+f(0) &= 66 &\qquad x&=0 \eqn{1.2.2}
+\end{alignat}
+is not continuous at the origin even though $|f(x)-0|$ can be made as small as we want as we approach the origin, i.e., $f(x)$ has a nice limit as we approach the origin, but the limiting value is not the value of the function at the origin. On the other hand if we choose $f(0)=0$, the function becomes continuous.
+
+In other words, as we approach the point in question, not only must the values encountered approach a limit, the limit must equal the value ascribed to that point by the function, if the function is to be declared continuous.
+
+The \emph{derivative} of the function, denoted by $f'(x)$, $f^{(1)}$, $Df$ or $\od{f}{x}$, is defined by the limit
+\begin{align}
+\od{f}{x} &= \lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x} \notag\\
+ &\equiv \lim_{\Delta x\to 0}\frac{\Delta f}{\Delta x}. \eqn{1.2.3}
+\end{align}
+
+Thus the derivative measures the rate of change of the dependent variable with respect to the independent variable. For example in the case of $x(t)$,which is the position of a particle at time $t$, $dx/dt$ is the instantaneous velocity.
+
+Let us now compute a derivative taking as an example, $f(x)=x^2$. We have
+\begin{align}
+f(x+\Delta x) &= x^2+2x\Delta x+(\Delta x)^2 \notag\\
+\Delta f &= 2x\Delta x+(\Delta x)^2 \notag\\
+\frac{\Delta f}{\Delta x} &= 2x+\Delta x. \eqn{1.2.4}
+\end{align}
+If we now take the limit $\Delta x\to 0$, we get
+\[
+\od{(x^2)}{x}=2x.
+\]
+Clearly the function has to be continuous before we can carry out the derivative operation. However, continuity may not be enough. Consider for example $f(x)=|x|$ at the origin. If we choose a positive $\Delta x$, we get one value for the derivative $(+1)$, while if we choose a negative $\Delta x$, we get a different slope $(-1)$. This fact is also clear if one draws a graph of $|x|$ and notices that there is no unique slope at the origin.
+
+Once you know how to differentiate a function, i.e., take its derivative, you can take the derivative of the derivative by appealing repeatedly to the above definition
+% Source PDF 16
+\origpage{3}%
+of the derivative. For example, the derivative of the derivative of $x^2$, also called its second derivative, is 2. The second derivative of $|x|$ is zero everywhere, except at the origin, where it is ill defined.
+
+The second derivative is denoted by
+\[
+\odd{f}{x}=f''(x)=D^2f=f^{(2)}(x).
+\]
+The extension of this notation to higher derivatives is obvious.
+
+Let us note that if $f$ and $g$ are two functions
+\begin{equation}
+D(af(x)+bg(x))=aDf+bDg, \eqn{1.2.5}
+\end{equation}
+where $a$ and $b$ are constants. One says that taking the derivative is a \emph{linear} operation. One refers to $L=af+bg$ as a \emph{linear combination}, where the term \emph{linear} signifies that $f$ and $g$ appear linearly in L, as compared to, say, quadratically. \emph{Eqn.~(\ern{1.2.5}) tells us that the derivative of a linear combination of two functions is the corresponding linear combination of their derivatives.} To prove the above, one simply goes back to the definition Eqn.~\er{1.2.3}. One changes $x$ by $\Delta x$ and sees what happens to $L$. One finds that $\Delta L$ is a linear combination of $\Delta f$ and $\Delta g$, with coefficients $a$ and $b$. Dividing by $\Delta x$ and using the definition of $Df$ and $Dg$, the result follows.
+
+One can also deduce from the definition that
+\begin{equation}
+D[fg]=gDf+fDg \eqn{1.2.6}
+\end{equation}
+as well as the \emph{chain rule}:
+\begin{equation}
+Df(u(x))=\od{f}{u}\od{u}{x}. \eqn{1.2.7}
+\end{equation}
+\begin{problem}{1.2.1}
+Demonstrate these two results from first principles.
+\end{problem}
+\noindent For example if $u(x)=x^2+1$ and $f(u)=u^2$, then
+\[
+\od{f}{x}=(2u)(2x)=2(x^2+1)(2x).
+\]
+You can check the correctness of this by brute force: express $u$ in terms of $x$ \emph{first} so that $f$ is explicitly a function of just $x$, and then take its derivative.
+\begin{problem}{1.2.2}
+Show from first principles that $D(1/x)=-1/x^2$.
+\end{problem}
+
+Similarly, one can deduce from the definition of the derivative that
+\begin{equation}
+D(f/g)=\frac{gDf-fDg}{g^2}. \eqn{1.2.8}
+\end{equation}
+% Source PDF 17
+\origpage{4}%
+\begin{problem}{1.2.3}
+Prove the above by applying the rule for differentiating the product to the case where $f$ and $1/g$ are multiplied. (In taking the derivative of $1/g$ you must use the chain rule.)
+\end{problem}
+
+Another useful result is
+\begin{equation}
+\od{f}{x}\od{x}{f}=1 \eqn{1.2.9}
+\end{equation}
+to be understood as follows. First we view $f$ as a function of $x$ and calculate $\od{f}{x}$, the derivative at some point. Next we invert the relationship and write $x$ as a function of $f$ and compute $\od{x}{f}$ \emph{at the same point.} The above result connects these two derivatives. (For example if $f(x)=x^2$, the inverse function is $x=\sqrt{f}$.) The truth of this result is obvious geometrically. Suppose we plot $f$ versus $x$. Let us then take two nearby points separated by $(\Delta x,\Delta f)$, with both points lying on the graph. Now, the increments $\Delta f$ and $\Delta x$ satisfy
+\[
+\frac{\Delta f}{\Delta x}\cdot\frac{\Delta x}{\Delta f}=1
+\]
+and they will continue to do so as we send them both to zero. But in the limit they turn into the corresponding derivatives since $\Delta f$ is the change in $f$ due to a change $\Delta x$ in $x$ (that is to say, the amount by which we must move in the vertical direction to return to the graph if we move away from it horizontally by $\Delta x$) and vice versa.
+
+After these generalities, let us consider the derivatives of some special cases which are frequently used. First consider $f(x)=x^n$ for $n$ a positive integer. From the binomial theorem, we have
+\begin{align}
+\Delta f &= f(x+\Delta x)-f(x) \notag\\
+ &= (x+\Delta x)^n-x^n \notag\\
+ &= \sum_{r=0}^{n}\frac{n!}{r!(n-r)!}x^{n-r}(\Delta x)^r-x^n \notag\\
+ &= nx^{n-1}\Delta x+\mathcal{O}(\Delta x)^2 \eqn{1.2.10}
+\end{align}
+where $\mathcal{O}(\Delta x)^2$ stands for terms of order $(\Delta x)^2$ or higher. If we now divide both sides by $\Delta x$ and take the limit $\Delta x\to 0$,we obtain
+\begin{equation}
+Dx^n=nx^{n-1}. \eqn{1.2.11}
+\end{equation}
+It is useful to see what one would do if one did not know the binomial theorem. \emph{To find the derivative, all we need is the change in $f$ to first order in $\Delta x$, since upon dividing by $\Delta x$, and taking the limit $\Delta x\to 0$, all higher order terms will vanish.} With this in mind, consider
+\begin{equation}
+(x+\Delta x)^n=\underbrace{(x+\Delta x)(x+\Delta x)\cdots(x+\Delta x)}_{n\text{ times}}. \eqn{1.2.12}
+\end{equation}
+% Source PDF 18
+\origpage{5}%
+The leading term comes from taking the $x$ from each bracket. There is clearly just one contribution to this term. To order $\Delta x$, we must take an $x$ from every bracket except one, where we will pick the $\Delta x$. There are clearly $n$ such terms, corresponding to the $n$ brackets. Thus
+\[
+\Delta x^n=nx^{n-1}\Delta x
+\]
+\emph{to this order.} The result now follows.
+
+Armed with this result, we can now calculate the derivative of any polynomial
+\begin{equation}
+P_n(x)=\sum_{m=0}^{n}a_mx^m \eqn{1.2.13}
+\end{equation}
+by using the linearity of the differentiation process.
+
+What about the derivative of $x^{\frac{1}{2}}$? If we blindly use Eqn.~\er{1.2.11}, we get
+\begin{equation}
+Dx^{\frac{1}{2}}=\frac{1}{2x^{\frac{1}{2}}} \eqn{1.2.14}
+\end{equation}
+However, we must think a bit since the binomial theorem, as we learned it in school, is established (say by induction) for positive integer powers only. (Since $x^n$ is defined as the product of $n$ factors of $x$, this makes sense only for positive integer $n$.) We will return to the question of raising $x$ to any power and then show that Eqn.~\er{1.2.11} holds for all cases, even irrational $n$. For the present let us just note that Eqn.~\er{1.2.14} follows from Eqn.~\er{1.2.9}. Let $f(x)=x^2$. Then $\od{f}{x}=2x$. Inverting, we begin with $x=f^{\frac{1}{2}}$. According to equation \er{1.2.9}
+\[
+\od{x}{f}=\od{f^{\frac{1}{2}}}{f}=\frac{1}{df/dx}=\frac{1}{2x}=\frac{1}{2f^{\frac{1}{2}}}
+\]
+which is just Eqn.~\er{1.2.14}. Notice that in checking that the two derivatives are indeed inverses of each other, we evaluate them at the same point in the $(x,f)$ plane, i.e., we replace $x$ by $f^{\frac{1}{2}}$ which is the value assigned to that $x$ by the functional relation $f=x^2$.
+
+\section{Exponential and Log Functions}\label{sec:1.3}
+
+We now turn to the broader question of what $x^p$ means, where the power $p$ is not necessarily a positive integer. (Until we understand this, we cannot address the
+% Source PDF 19
+\origpage{6}%
+question of what the derivative of $x^p$ is.) What does it mean to multiply $x$ by itself $p$ times in this case? One proceeds to give a meaning to this as follows.\fn{This example is very instructive since it tells us how a familiar concept is to be generalized. The basic idea is to list the properties of the familiar case and ask if a more general set of entities can be found satisfying these conditions. For example in mathematical physics one sometimes needs to define integrals in $p$ dimensions, where $p$ is not integer. Clearly the notion of the integral as the area or volume bounded by some curve or surface has to be abandoned. Instead some other features of integration have to be chosen for the generalization.}
+
+The key step is to demand that the fundamental principle, which is true for positive integer powers:
+\begin{align}
+x^mx^n &= \underbrace{x\cdots x}_{m\text{ times}}\bullet\underbrace{x\cdots x}_{n\text{ times}} \notag\\
+ &= x^{m+n}, \eqn{1.3.1}
+\end{align}
+i.e., that exponents add upon multiplication, be true even when they are no longer positive integers. With this we can now define $x^{\frac{1}{p}}$, where $p$ is an integer, as that number which satisfies
+\begin{equation}
+\underbrace{x^{\frac{1}{p}}\cdots x^{\frac{1}{p}}}_{p\text{ times}}=x. \eqn{1.3.2}
+\end{equation}
+\emph{Thus we define $x^{\frac{1}{p}}$ as that number which when multiplied by itself $p$ times yields $x$.} (There may well be more than one choice that works, as you know from the square root case. We then stick to any one branch, say the positive branch in the case of the square root.) Note that this definition does not tell us a systematic way to actually find $x^{\frac{1}{p}}$. At present, all we see is a trial and error search. Later we shall find a more systematic way to find $x^{\frac{1}{p}}$. For the present let us note that the above definition gives us enough information to find the derivative of $x^{\frac{1}{p}}$. Let $y=x^{\frac{1}{p}}$. We want $\od{y}{x}$. Let us find $\od{x}{y}$ and invert it:
+\begin{align}
+\od{x}{y} &= \od{(y^p)}{y} \notag\\
+ &= py^{p-1}\text{ (valid since $p$ is an integer)} \notag\\
+\od{y}{x} &= \frac{1}{py^{p-1}} \notag\\
+ &= \frac{1}{p}x^{(\frac{1}{p}-1)}. \eqn{1.3.3}
+\end{align}
+Thus we find that Eqn.~\er{1.2.11} is valid for the exponent $\frac{1}{p}$. Once we know $x^{\frac{1}{p}}$, we can define $x^{\frac{q}{p}}$ for integer $q$ as the $q$-th power of $x^{\frac{1}{p}}$. We can find its derivative by using the chain rule, Eqn.~\er{1.2.7} and verify that Eqn.~\er{1.2.11} holds for any rational power $\frac{p}{q}$.
+
+% Source PDF 20
+\origpage{7}%
+We can also use Eqn.~\er{1.3.1} to define negative powers. What does $x^{-m}$ mean, for integer $m$? We demand that it satisfy
+\[
+x^n\bullet x^{-m}=x^{(n-m)}.
+\]
+It is clear that if we set
+\[
+x^{-m}=\frac{1}{\underbrace{x\cdots x}_{m\text{ times}}}
+\]
+the desired result obtains. Thus negative powers are the inverses of positive powers. It also follows that
+\begin{align}
+x^0 &= x^{(m-m)} \notag\\
+ &= x^m\bullet\frac{1}{x^m} \notag\\
+ &= 1 \eqn{1.3.4}
+\end{align}
+
+Thus we have managed to give a meaning to any rational power of $x$. We are not done yet for two reasons. First, we still want to finish off the irrational powers, powers not of the form $\frac{p}{q}$. Second, we do not want a trial and error definition of powers, we want something more direct, that is to say, a scheme by which given the base ($x$ in our case) and a power, there is a direct algorithm for computing it.
+
+To this end let us now ask what $a^x$ means for any $x$. Note that $x$ is now the exponent, not the base. This is because we want to vary the exponent continuously over all real values, and wish to denote this variable by $x$. To define $a^x$, we compute its derivative with respect to $x$. You may wonder how we can compute the derivative of something before having defined it! Watch!
+\begin{align}
+\Delta a^x &= a^{(x+\Delta x)}-a^x \eqn{1.3.5}\\
+ &= a^x(a^{\Delta x}-1) \eqn{1.3.6}\\
+ &= a^x(1+\ln(a)\Delta x+\cdots-1) \eqn{1.3.7}\\
+\od{a^x}{x} &= a^x\ln(a). \eqn{1.3.8}
+\end{align}
+
+The above steps need some explanation. In Eqn.~\er{1.3.5} we are just implementing the definition of $\Delta y$ for the case $y=a^x$. In the next equation we are using the law for adding exponents. Eqn.~\er{1.3.7} is the most subtle. There we are trying to write an expression for $a^{\Delta x}$. It is clear that it is very close to 1. This is because $a^0=1$. The deviation from 1 has a term linear in $\Delta x$, with a coefficient that depends on $a$, and we call it the function $\ln(a)$, pronounced ``Ellen of a''. Higher order terms in $\Delta x$ will not matter for the derivative. Let us get a feel for $\ln(a)$, which is also called the \emph{natural logarithm of $a$}. Compare for example $2^{.001}$ to $3^{.001}$. The first quantity, when raised to the 1000-th power gives
+% Source PDF 21
+\origpage{8}%
+2, while the second gives 3. Approximating $2^{.001}$ and $3^{.001}$ as above, in terms of $\ln 2$ and $\ln 3$, we find $(1+.001\ln 2)^{1000}=2$ while $(1+.001\ln 3)^{1000}=3$. Clearly $\ln(3)>\ln(2)$. It is also clear that $\ln(a)$ grows monotonically with $a$. In addition $\ln(1)=0$ because 1 raised to any power will never leave the value 1. On the other hand, if $a<1$, raising it to a positive power will lower its value, thus $\ln a$ will be negative. There is clearly some $a>1$ for which $\ln a=1$. Let us call this number $e$. So by definition
+\begin{equation}
+\od{e^x}{x}=e^x. \eqn{1.3.9}
+\end{equation}
+We do not know the value of $e$ yet, but let us proceed. By taking higher derivatives, we find the amazing result
+\begin{equation}
+D^ne^x=e^x. \eqn{1.3.10}
+\end{equation}
+Now I will reveal our strategy. We are trying to find out what $a^x$ means for all $a$. We first take the case $a=e$. What we do know about $f(x)=e^x$ is the following:
+\begin{enumerate}
+\item At $x=0$, the function equals 1, since anything to power 0 equals 1.
+\item At the same point, all derivatives equal 1.
+\end{enumerate}
+
+It turns out that this is all we need to find the function everywhere. The trick is to use what is called a Taylor series, and it goes as follows. Let $f(x)$ be some function which we are trying to reconstruct based on available information at the origin. Let us say the function is given by
+\begin{equation}
+f(x)=6+2x+3x^2+5x^3 \eqn{1.3.11}
+\end{equation}
+but we do not know that. Say all we have is some partial information at the origin. To begin with, say we only know $f(0)$, the exact value at the origin. Then the best approximation we can construct is
+\begin{equation}
+f_0(x)=f(0)=6 \eqn{1.3.12}
+\end{equation}
+where the subscript 0 on $f_0(x)$ tells us it is the approximation based on zero knowledge of its derivatives. Our guess does not follow the real $f(x)$ for too long. In general it will not, unless $f$ happens to be a constant.0\ednote{The ``0'' after the full stop is a stray character in the printed book.}
+
+Suppose now that we are also given $f^{(1)}(0)$, the first derivative at the origin, whose value is clearly 2 in our example. This tells us how the function changes near the origin. We now come up with the following linear approximation:
+\begin{equation}
+f_1(x)=f(0)+xf^{(1)}(0)=6+2x \eqn{1.3.13}
+\end{equation}
+where the subscript on $f_1(x)$ tells us the approximation is based on knowledge of one derivative at the origin. We see that $f_1$ agrees with $f$ \emph{at} the origin and also grows at the same rate, i.e., has the same first derivative. It therefore approximates
+% Source PDF 22
+\origpage{9}%
+the function $f$ for a small region near the origin and then it too starts differing from it, as shown in Fig.~\fr{1.1}:\ednote{The curve $f(x)$ in the printed figure, reproduced here, rises from 5.5 at $x=-0.5$ to 8 at $x=0.5$; it is the graph of $6+2x+3x^2+2x^3$, not of $6+2x+3x^2+5x^3$ as in Eqn.~\er{1.3.11}.}
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-01}
+  \figcaption{1.1}{Various approximations to the real $f(x)$, based on more and more derivatives at the origin. (The number of known derivatives is given by the subscript.) In the present case, three derivatives are all we need. In general, an infinite number could be required to fully reconstruct the function.}
+\end{figure}
+
+In general this will happen when we approximate a function by its linearized version, unless the function happens to be linear, i.e., the function has a fixed rate of change. But in our case, and in general, the rate of change itself will have a rate of change, given by the second derivative, which in turn can have a rate of change and so on.
+
+Suppose now we are also given $f^{(2)}(0)=6$. How we do construct the better approximation that incorporates this? The answer is that the approximation, called $f_2(x)$ in our notation, is
+\begin{equation}
+f_2(x)=f(0)+xf^{(1)}(0)+\frac{x^2}{2}f^{(2)}(0) \eqn{1.3.14}
+\end{equation}
+Let us check. Set $x=0$ on both sides of the top equation, and see that $f_2(0)=f(0)$. Next, take the derivative of both sides and then set $x=0$. The first term on the right gives nothing since it is a constant, while the last one vanishes since a single power of $x$ remains upon differentiating and that vanishes upon setting $x=0$. Only the middle term survives and gives $f^{(1)}(0)$, the correct first derivative at the origin. Finally consider the second derivative at the origin. Only the last term on the right survives and contributes a value equal to the second derivative of the actual function $f$ at the origin. Thus we have cooked up a function that matches our target function $f$ in three respects at the origin: it has the same initial value, slope, and rate of change of slope.
+
+If we put in the actual derivatives in the above formula, we will of course
+% Source PDF 23
+\origpage{10}%
+obtain
+\begin{equation}
+f_2(x)=6+2x+3x^2. \eqn{1.3.15}
+\end{equation}
+This clearly works over a larger region, as seen in Fig.~\fr{1.1}. So we put in one more derivative and see what happens. Since the function has no higher derivatives at the origin, $f_3(x)$ will fully reproduce the function for all $x$.
+
+Imagine now that we have a function for which the number of nonzero derivatives at the origin is infinite. (This is true for the function $e^x$ that we are trying to build here: every derivative equals unity.) The natural thing is to go all the way and consider an infinite \emph{Taylor series}:
+\begin{equation}
+f_\infty(x)=\sum_{0}^{\infty}\frac{x^n}{n!}f^{(n)}(0) \eqn{1.3.16}
+\end{equation}
+What can we say about this sum? What relation does it bear to the function $f$? First, we must realize that an infinite sum of terms can be qualitatively different from a finite sum. For example, the sum may be infinite, even though the individual terms are finite and progressively smaller. Chapter~\chr{4} on infinite series will tell us how to handle this question. For the present we will simply appeal to a result from that chapter, called the \emph{ratio test}, which tells us that an infinite sum
+\begin{equation}
+S=\sum_{n=0}^{\infty}a_nx^n \eqn{1.3.17}
+\end{equation}
+converges (and defines a function of $x$) as long as
+\begin{align}
+\lim_{n\to\infty}\left|\frac{a_{n+1}x^{n+1}}{a_nx^n}\right| &< 1\quad\text{which means} \eqn{1.3.18}\\
+|x| &< R \eqn{1.3.19}\\
+R &= \lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right| \eqn{1.3.20}
+\end{align}
+where $R$ is called the \emph{interval of convergence}. The ratio test merely ensures that each term is strictly smaller in size than the previous term as $n\to\infty$.
+
+With all this in mind, we take the following stance. \emph{We will take the function $e^x$ to be defined by its infinite Taylor series as long as the sum converges.} Since we have no other definition of this function, there is no need to worry if this is ``really'' the function.
+
+The series for $e^x$ is, from Eqns.~(\ern{1.3.10}--\ern{1.3.16}):
+\begin{equation}
+e^x=\sum_{0}^{\infty}\frac{x^n}{n!} \eqn{1.3.21}
+\end{equation}
+% Source PDF 24
+\origpage{11}%
+(Recall that every derivative of the function is also $e^x$ which equals 1 at $x=0$.) The ratio test tells us that in this case, since $a_n=1/n!$,
+\begin{equation}
+R=\lim_{n\to\infty}\frac{(n+1)!}{n!}\to\infty, \eqn{1.3.22}
+\end{equation}
+i.e., that the series converges for all finite $x$. \emph{Thus we have defined the function for all finite $x$ based on what we knew at $x=0$.}\fn{When we study Taylor series later, we will see that this situation is quite unusual. Take for example, the function $1/(1-x)$. Suppose we only knew its Taylor series about the origin: $1+x+x^2+x^3+\ldots.$ The ratio test tells us the series converges only for $|x|<1$. One then has to worry about how to reconstruct the function beyond that interval. This point will be discussed in Chapter~\chr{6}. For the present let us thank our luck and go on.}
+
+We are now ready to find $e$: simply set $x=1$ in Eqn.~\er{1.3.21}. As we keep adding more terms to the sum we see it converges quickly to a value around 2.7183. We can now raise $e$ to any power. For example, to find $e^{95/112}$ we just set $x=95/112$ in the sum and compute as many terms as we want to get any desired accuracy. There is no trial and error involved. We may choose $x$ to be any real number, say $\pi$ or even $e$!
+
+Figure~\fr{1.2} shows a plot of the exponential function for $-2<x<2$.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-02}
+  \figcaption{1.2}{Plot of the function $e^x$. Notice its growth is proportional to the value of the function itself.}
+\end{figure}
+
+There is a second way to define the exponential function. Consider the following function defined by two integers $M$ and $N$:
+\begin{equation}
+e^x_{N,M}=(1+\frac{x}{N})^M \eqn{1.3.23}
+\end{equation}
+If we fix $M$ and let $N\to\infty$, the result is clearly 1. On the other hand if we fix $N$ and let $M\to\infty$, the result will either be 0 or $\infty$ depending on whether $x$
+% Source PDF 25
+\origpage{12}%
+is positive or negative since a number greater (less than) 1, when raised to large powers approaches $\infty$ (0). To get a nontrivial limit we must consider the case $M\propto N$. Consider first $M=N$ and the object
+\begin{align}
+e^x_N &\equiv e^x_{N,N} \notag\\
+ &= (1+\frac{x}{N})^N \eqn{1.3.24}
+\end{align}
+in the limit $N\to\infty$. Now it is not clear how the various competing tendencies will fare. We will now see that the result is just the function $e^x$. To check this consider the derivative:
+\begin{equation}
+\od{e^x_N}{x}=\frac{(1+\frac{x}{N})^N}{(1+\frac{x}{N})}, \eqn{1.3.25}
+\end{equation}
+where we have used the chain rule. In the limit $N\to\infty$, there is no problem in setting the denominator to unity and identifying the numerator as the function being differentiated. Since the function equals its derivative, and $f(0)=1$, it must be the function $e^x$ since these two properties were all we needed to nail it down completely. Let us now trivially generalize to the function $e^{ax}$ which is given by a similar series in $ax$ by choosing $N=M/a$ in Eqn.~\er{1.3.23}. Its derivative is clearly $ae^{ax}$.
+
+The exponential function is encountered very often. If $P(t)$ is the population of a society, and its rate of growth is proportional to the population itself, we say
+\begin{equation}
+\od{P}{t}=aP(t). \eqn{1.3.26}
+\end{equation}
+It is clear that $P(t)=e^{at}$. One refers to this growth as exponential growth. On the other hand consider the decay of radioactive atoms. The less there are, the less will be the decay rate:
+\begin{equation}
+\od{P(t)}{t}=-aP(t), \eqn{1.3.27}
+\end{equation}
+where $a$ is positive. In this case the function decays exponentially: $P(t)=e^{-at}$.
+
+The second definition of $e^x$ arises in the banking industry as follows. Say a bank offers simple interest of $x$ dollars per annum. This means that if you put in a dollar, a year later you get back $(1+x)$ dollars. A rival bank can offer the same rate but offer to compound every six months. This means that after six months your investment is worth $(1+\frac{x}{2})$ which is reinvested at once to give you at year's end $(1+\frac{x}{2})^2$ dollars. You can see that you get a little more: $x^2/4$ to be exact. If now another bank gets in and offers to compound $N$ times a year and so on, we see that the war has a definite limit: interest is compounded continuously and one dollar becomes at year's end
+\[
+\lim_{N\to\infty}(1+\frac{x}{N})^N=e^x\text{ dollars.}
+\]
+
+% Source PDF 26
+\origpage{13}%
+From the function $e^x$ we can generate the following \emph{hyperbolic functions:}
+\begin{align}
+\sinh x &= \frac{e^x-e^{-x}}{2} \eqn{1.3.28}\\
+\cosh x &= \frac{e^x+e^{-x}}{2} \eqn{1.3.29}
+\end{align}
+These functions are often called sh~$x$ and ch~$x$, where the \emph{h} stands for ``hyperbolic''. They are pronounced \emph{sinch} and \emph{cosh} respectively. Figure~\fr{1.3} is a graph of these functions.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-03}
+  \figcaption{1.3}{Plot of the hyperbolic sinh and cosh functions. Note that they are odd and even respectively and approach $e^x/2$ as $x\to\infty$.}
+\end{figure}
+
+They obey many identities such as
+\begin{align}
+\cosh^2x-\sinh^2x &= 1 \eqn{1.3.30}\\
+\sinh(x+y) &= \sinh x\;\cosh y+\cosh x\;\sinh y \eqn{1.3.31}
+\end{align}
+(which can be proved, starting from the defining Eqs.(\ern{1.3.28}--\ern{1.3.29})) and numerous others which we cannot discuss in this chapter devoted to calculus. For the present note that these relations look a lot like those obeyed by trigonometric functions. The intimate relation between the two will be taken up later in this book. Readers wishing to bone up on this subject should work through the exercises in this chapter. Note that $\cosh x$ and $\sinh x$ are even and odd, respectively, under $x\to-x$.
+\begin{problem}{1.3.1}
+Verify that $\sinh x$ and $\cosh x$ are derivatives of each other. Verify Eqns.~(\ern{1.3.30}--\ern{1.3.31}).
+\end{problem}
+
+% Source PDF 27
+\origpage{14}%
+So far we have managed to raise $e$ to any power $x$. This power can even be irrational like $\sqrt{2}$ or transcendental like $\pi$: just put in your choice in the Taylor series for $e^x$ and go as far as you want. But what about the original goal of raising \emph{any number $a$ to any power}? We now address that problem.
+
+Let us recall that we had
+\begin{equation}
+\od{a^x}{x}=\ln(a)a^x \eqn{1.3.32}
+\end{equation}
+and defined $e$ as that number $a$ for which $\ln(e)=1$. This in turn ensured that every derivative of $e^x$ was $e^x$ so that the Taylor series became
+\begin{align}
+e^x &= \sum_{0}^{\infty}f^{(n)}(0)\frac{x^n}{n!} \eqn{1.3.33}\\
+ &= \sum_{0}^{\infty}\frac{x^n}{n!}. \eqn{1.3.34}
+\end{align}
+
+By exactly the same logic we have for general $a$,
+\begin{align}
+Da^x &= \ln(a)a^x \eqn{1.3.35}\\
+D^2a^x &= (\ln a)^2a^x \eqn{1.3.36}
+\end{align}
+and so on leading to the series
+\begin{align}
+a^x &= \sum_{0}^{\infty}(\ln a)^n\frac{x^n}{n!} \eqn{1.3.37}\\
+ &= e^{x\,\ln a}. \eqn{1.3.38}
+\end{align}
+
+It appears that we have a formula for $a^x$, but in terms of the function $\ln a$, the natural logarithm of $a$. All we know about this function is that $\ln 1=0$ and $\ln e=1$. We will now fully determine this function, solving the problem we set ourselves.
+
+Setting $x=1$ in Eqn.~\er{1.3.38}, we find the relation
+\begin{equation}
+a=e^{\ln a} \eqn{1.3.39}
+\end{equation}
+as an identity in $a$. This equation tells us two things. First $\ln a$ is the power to which $e$ must be raised to give $a$. Second, it means that the $\ln$ function and the exponential function are inverses, just like the square root function and square function are inverses: for any positive $x$ it is true that
+\begin{equation}
+x=(\sqrt{x})^2. \eqn{1.3.40}
+\end{equation}
+We now find $\ln a$ by the same trick of writing down its Taylor series. Taking the derivative of both sides of Eqn.~\er{1.3.39} with respect to $a$, we have
+\begin{equation}
+1=e^{\ln a}D\ln a=aD\ln a \eqn{1.3.41}
+\end{equation}
+% Source PDF 28
+\origpage{15}%
+which implies
+\begin{equation}
+D\ln a=\frac{1}{a}. \eqn{1.3.42}
+\end{equation}
+Since we know how to differentiate negative integer powers, we can deduce that
+\begin{equation}
+D^n\ln a=\frac{(-1)^{n+1}(n-1)!}{a^n}. \eqn{1.3.43}
+\end{equation}
+We now know the derivative of the function at any $a$. However we can't launch a series about the point $a=0$ (as we did in the case of the exponential function) since all derivatives diverge at this point. However the logic of the Taylor series is unaffected by the point about which we choose to expand the function. We can write in general
+\begin{equation}
+f(x)=f(a)+f^{(1)}(a)(x-a)+\frac{1}{2!}f^{(2)}(a)(x-a)^2+\ldots \eqn{1.3.44}
+\end{equation}
+for any $a$. In the case of $e^x$, $a=0$ was a nice point since all the derivatives equaled 1 there. For the $\ln$ function $a=1$ is a very nice point since
+\begin{equation}
+D^n\ln a=\frac{(-1)^{n+1}(n-1)!}{a^n}=(-1)^{n+1}(n-1)!. \eqn{1.3.45}
+\end{equation}
+The Taylor series for $\ln x$ about $x=1$ is then
+\begin{equation}
+\ln x=\ln 1+(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}+\ldots \eqn{1.3.46}
+\end{equation}
+where $\ln 1=0$. If we apply the test for convergence we find that the series converges for
+\begin{equation}
+|x-1|<1\;\text{ or }0<x<2. \eqn{1.3.47}
+\end{equation}
+It is clear the series cannot go beyond $x=0$ on the left since $\ln 0=-\infty$, i.e., $-\infty$ is the power to which $e$ must be raised to give 0.
+
+In terms of $y=x-1$
+\begin{equation}
+\ln(1+y)=y-\frac{y^2}{2}+\frac{y^3}{3}+\ldots \eqn{1.3.48}
+\end{equation}
+In using this formula we must remember that $y$ is a measure of $x$ from the point $x=1$ and that the series is good for $|y|<1$. The log tables you used as a child were constructed from this formula. You don't need those tables any more. Say you want $\ln 1.25$. It is given to good accuracy by just the first two terms
+\begin{equation}
+\ln(1+\frac{1}{4})=\frac{1}{4}-\frac{1}{32}\simeq.2188 \eqn{1.3.49}
+\end{equation}
+which compares very well with the value of .2231 from the tables. If you add one more term in the series, you get .2240
+
+% Source PDF 29
+\origpage{16}%
+How are we to get the $\ln$ of a number $\geq 2$? There are general tricks which will be discussed in Chapter~\chr{6}, but we will deal with this by deriving and using a property of the $\ln$ that you must know.
+
+From the very definition, (Eqn.~\er{1.3.39}, for two numbers $a$ and $b$,
+\begin{align}
+a &= e^{\ln a} \eqn{1.3.50}\\
+b &= e^{\ln b} \eqn{1.3.51}\\
+ab &= e^{\ln a+\ln b} \eqn{1.3.52}\\
+ &= e^{\ln ab}\qquad\text{so that} \eqn{1.3.53}\\
+\ln(ab) &= \ln a+\ln b. \eqn{1.3.54}
+\end{align}
+
+Using the property
+\begin{equation}
+\ln(ab)=\ln a+\ln b \eqn{1.3.55}
+\end{equation}
+we can obtain the $\ln$ of a big number $ab$ starting with the $\ln$ of smaller numbers $a$ and $b$ which in turn could be dealt with in the same way until we get to the stage where we need only the $\ln$'s of numbers less than 2. For example, knowing $\ln 1.6$ and $\ln 1.8$ we can get $\ln 2.88$ as the sum of the two logarithms. Fig.~\fr{1.4} depicts the $\ln$ function obtained by this or any other way.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-04}
+  \figcaption{1.4}{Plot of the function $\ln(x)$. Notice that $\ln 1=0$, $\ln e=1$, $\ln x\to-\infty$ as $x\to 0$ and $\ln x\to\infty$ as $x\to\infty$.}
+\end{figure}
+
+We now know how to calculate $a^x$ as follows:
+\begin{align}
+a^x &= (e^{\ln a})^x \eqn{1.3.56}\\
+ &= e^{x\ln a}. \eqn{1.3.57}
+\end{align}
+Note that everything above is well defined: for any given $a$ we can find $\ln a$ using the Taylor series, we can then exponentiate the result using the series for the exponential function.
+
+% Source PDF 30
+\origpage{17}%
+So far we have been considering the possibility of expressing any number $a$ as $e$ raised to some power, namely $\ln a$. One says that $e$ is the \emph{base} for the logarithm. We are however free to choose some other base. For example it is easier to think of 100 as $10^2$ rather than as $e^{4.606\ldots}$.\ednote{The exponent should be $4.605\ldots$, since $\ln 100=4.60517$ to five decimals.} To accommodate the possibility of other bases, we introduce the function $\log_ba$, which appears in the identity
+\begin{equation}
+a=b^{\log_ba} \eqn{1.3.58}
+\end{equation}
+and call it ``log of $a$ to the base $b$.'' Thus
+\begin{equation}
+2=\log_{10}100. \eqn{1.3.59}
+\end{equation}
+
+Since $e$ had some special properties, and is mathematically the natural choice for base, $\log_ea$ is called the ``natural logarithm'' and denoted by the symbol we have been using: $\ln a$.\fn{Of course, one can argue that 10 is more natural for humans based on our fingers and that, $e=2.718..$ is not natural, unless you have been playing with firecrackers.}
+
+The relation between logarithms with respect to base $e$ and any other base $b$ is easily deduced: for any number $y$ we have two identities:
+\begin{align}
+y &\equiv e^{\ln y} \eqn{1.3.60}\\
+ &\equiv b^{\log_by} \eqn{1.3.61}\\
+ &= (e^{\ln b})^{\log_by} \eqn{1.3.62}\\
+ &= e^{\ln b\cdot\log_by}. \eqn{1.3.63}
+\end{align}
+It follows by comparison of the exponents between the first and last equations that
+\begin{align}
+\log_by &= \frac{\ln y}{\ln b} \eqn{1.3.64}\\
+ &\equiv \frac{\log_ey}{\log_eb}. \eqn{1.3.65}
+\end{align}
+
+In particular $\ln 10=2.303..$ serves as the conversion factor between the natural logarithm $\ln$ and $\log_{10}$.
+
+Now that we have given an operational meaning to $x^p$ for \emph{any} $p$,we can deduce what the derivative of $x^p$ is. We proceed as follows:
+\begin{align}
+\od{x^p}{x} &= \od{e^{p\ln x}}{x} \eqn{1.3.66}\\
+ &= e^{p\ln x}\od{p\ln x}{x} \eqn{1.3.67}\\
+ &= x^p\cdot p\frac{1}{x} \eqn{1.3.68}\\
+ &= px^{p-1}. \eqn{1.3.69}
+\end{align}
+
+% Source PDF 31
+\origpage{18}%
+When students in the introductory math course were asked what the derivative of $x^{6.1}$ was, they quickly came up with $6.1x^{5.1}$, but only a few knew the full story recounted above.
+
+If we use the above result we can develop the Taylor series for $(1+x)^p$ about the point 1:
+\begin{equation}
+(1+x)^p=1+px+\frac{(p)(p-1)}{2}x^2+\frac{p(p-1)(p-2)}{3!}x^3+\cdots \eqn{1.3.70}
+\end{equation}
+This is the generalization of the \emph{binomial theorem} for noninteger $p$.
+\begin{problem}{1.3.2}
+Derive the series up to four terms as shown above.
+\end{problem}
+\noindent Note two things. First, if $p$ is an integer the series terminates after a finite number of terms and gives the familiar binomial theorem we learned in school for integer powers. Second, if $x$ is very small we can stop after the second term:
+\begin{equation}
+(1+x)^p\simeq 1+px \eqn{1.3.71}
+\end{equation}
+for any $p$. This is a very useful result and you should know it all times.
+
+Let us finally ask: if the $\ln$ function is the inverse of the $e^x$ function, what are the inverses of $\sinh x$ and $\cosh x$? Let us define $\sinh^{-1}x$ as that number whose $\sinh$ is $x$. From the graph of $\sinh x$ you can see that the answer is unique. We can find the derivative of this function using the inverse function trick:
+\begin{align}
+y &= \sinh^{-1}x \notag\\
+x &= \sinh y \notag\\
+\od{x}{y} &= \cosh y \notag\\
+ &= \sqrt{1+\sinh^2y} \notag\\
+ &= \sqrt{1+x^2} \notag\\
+\od{y}{x} &= \frac{1}{\sqrt{1+x^2}}. \eqn{1.3.72}
+\end{align}
+You can see from the graph that each value of $\cosh x$ has two origins, related by a sign. The inverse function is uniquely defined if we agree, say, to follow the positive branch. (This is analogous to the fact that each number has two square roots.) Unlike the $\sinh$ function which always has an inverse which is also unique, the $\cosh$ has an inverse only in the interval $1\leq\cosh\leq\infty$ and the latter is double valued.
+
+Given $\sinh$ and $\cosh$, you can form ratios of these, take their derivatives, their inverses, the derivatives of the inverses, and so on. The fun is endless! We must relegate some of this to the exercises and move on. You must however have on your fingertips the following Taylor series which you can read off from the series
+% Source PDF 32
+\origpage{19}%
+for $e^x$ (Eqn.~\er{1.3.21}) (also on your finger tips) and the very definitions of these functions:
+\begin{align}
+\sinh x &= \sum_{n=0}^{\infty}\frac{x^{2n+1}}{(2n+1)!} \eqn{1.3.73}\\
+ &= x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots \eqn{1.3.74}\\
+\cosh x &= \sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!} \eqn{1.3.75}\\
+ &= 1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots \eqn{1.3.76}
+\end{align}
+\begin{problem}{1.3.3}
+Demonstrate the above. Observe that $\sinh$ and $\cosh$ contain only odd and even powers of $x$, which is why they are odd and even, respectively, under $x\to-x$.
+\end{problem}
+
+\section{Trigonometric Functions}\label{sec:1.4}
+Here too we will only deal with some points that involve calculus. Let us begin with the notion of sines and cosines as ratios of the opposite and adjacent sides to the hypotenuse in a right triangle. It is assumed that you are familiar with various identities involving these functions, their ratios (tan, cot, sec), and their addition formulae. Let us recall one that we will need shortly:
+\begin{equation}
+\sin(A+B)=\sin A\ \cos B+\cos A\ \sin B. \eqn{1.4.1}
+\end{equation}
+
+You are all no doubt aware that:
+\begin{align}
+D\sin x &= \cos x \eqn{1.4.2}\\
+D\cos x &= -\sin x. \eqn{1.4.3}
+\end{align}
+Do you know where this comes from? A first ingredient in the proof is the result
+\begin{equation}
+\lim_{\theta\to 0}\frac{\sin\theta}{\theta}=1, \eqn{1.4.4}
+\end{equation}
+valid only if the angle is measured in \emph{radians.} The radian is a way to measure angles just like degrees. It is however a more natural unit of angular measurement, as the following discussion will make clear.
+
+Consider the circle of radius $r$.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-05}
+  \figcaption{1.5}{Introduction to the radian. Note that if $\theta$ is measured in radians, the arc length $s=r\theta$.}
+\end{figure}
+
+% Source PDF 33
+\origpage{20}%
+By dimensional analysis, its circumference must be given by the formula
+\begin{equation}
+C(r)=rf \eqn{1.4.5}
+\end{equation}
+where $f$ is function of any dimensionless variable formed out of $r$ and other dimensionful parameters specifying the circle. Since there exist no such things,
+\begin{equation}
+C(r)=cr \eqn{1.4.6}
+\end{equation}
+where $c$ is a constant. By \emph{definition} it is $2\pi$:
+\begin{equation}
+C(r)=2\pi r. \eqn{1.4.7}
+\end{equation}
+By the same logic, the area of the circle is
+\begin{equation}
+A(r)=\bar{c}r^2 \eqn{1.4.8}
+\end{equation}
+The constant $\bar{c}$ is now found as follows. Suppose we increase $r$ by $\Delta r$. This adds to the area an annulus of circumference $2\pi r$ and thickness $\Delta r$, so that the change in the area is
+\begin{equation}
+\Delta A=2\pi r\Delta r \eqn{1.4.9}
+\end{equation}
+which means
+\begin{equation}
+\od{A}{r}=2\pi r \eqn{1.4.10}
+\end{equation}
+which, upon comparing to the derivative of Eqn.~\er{1.4.8}, tells us $\bar{c}=\pi$ and
+\begin{equation}
+A(r)=\pi r^2. \eqn{1.4.11}
+\end{equation}
+
+Consider now an arc of the circle which subtends an angle $\theta$ at the center as shown in the Fig.~\fr{1.5}.
+
+The arc length $s$ is a linear function of the angle subtended, $\theta$. That is to say, if you double the angle, you double the arc length. It is also a linear function of the radius: if you blow up the radius by a factor 2, you double the arc length. (The
+% Source PDF 34
+\origpage{21}%
+answer also follows from dimensional analysis. Since $s$ has dimensions of length it must be $r$ times a function of a dimensionless variable formed out of $r$, of which kind there are none.) Thus it is possible to write:
+\begin{equation}
+s=cr\theta \eqn{1.4.12}
+\end{equation}
+where $c$ is some constant. Its value depends on the way we measure angle. For example if we measure it in degrees, whereby 360 degrees make a full circle, $c=2\pi/360$. That is, if you use this $c$ above and set $\theta=360$, you get $s=2\pi r$, which is the correct formula for the circumference, from the very definition of $\pi$. Let us instead measure the angle in units such that $c=1$. Call this unit a radian. How many radians is a full circle? It must be $2\pi$ since with $c=1$ this is the value of $\theta$ that gives the right circumference. Since $2\pi\simeq 6$, a radian is roughly 60 degrees. (More precisely a radian is 57.2958 degrees.) \emph{It will be assumed hereafter that all angles are being measured in radians so that the arc length numerically equals the product of the radius and the angle subtended.} To prove Eqn.~\er{1.4.4} we turn to Fig.~\fr{1.5}. It is clear from the figure that
+\[
+POR\le POC\le POQ.
+\]
+Using the formulae for the area of the triangles POR and POQ and the segment POC, this becomes
+\[
+\frac{1}{2}r\sin\theta\ r\ \cos\theta\le\frac{\theta}{2\pi}\pi r^2\le\frac{1}{2}\ r\ r\ \tan\theta.
+\]
+If we divide everything by $\frac{1}{2}r^2\sin\theta$ we find
+\[
+\cos\theta\le\frac{\theta}{\sin\theta}\le\frac{1}{\cos\theta}.
+\]
+If we now let $\theta\to 0$, the ratio in between gets squeezed between two numbers both of which approach 1 (since $\cos 0=1$) and the result follows.
+
+A corollary of the above result is that for small angles,
+\begin{align}
+\cos\theta &= (1-\sin^2\theta)^{1/2} \eqn{1.4.13}\\
+&= 1-\frac{1}{2}\theta^2+\cdots \eqn{1.4.14}
+\end{align}
+where we have used the generalized binomial theorem $(1+x)^p\sim 1+px+\ldots$. Let us now find the derivative of $\sin\theta$ from first principles:
+\begin{align}
+\Delta\sin\theta &= \sin(\theta+\Delta\theta)-\sin(\theta) \eqn{1.4.15}\\
+&= \sin(\theta)\ \cos(\Delta\theta)+\cos(\theta)\ \sin(\Delta\theta)-\sin(\theta) \eqn{1.4.16}\\
+&= \cos(\theta)\Delta\theta+\mathcal{O}(\Delta\theta)^2+ \eqn{1.4.17}
+\end{align}
+% Source PDF 35
+\origpage{22}%
+where we have used the approximations for $\sin\theta$ and $\cos\theta$ at a small angle $\Delta\theta$ keeping only terms of linear order since higher order terms do not survive the limit involved in taking the derivative.\ednote{Eqn.~\er{1.4.17} ends with a plus sign in the original; the dots after it are missing.} It now follows that the derivative of $\sin\theta$ is $\cos\theta$. Given this strategy you can work out the derivative of $\cos\theta$, use the rule for derivative of the product or ratio of functions to obtain the derivatives of tan, sec, etc. You are expected to know the definitions of these functions and their derivatives, as well as values of these functions at special values of their arguments such as $\pi/4$, $\pi/6$, etc.
+
+We now have all the information we need to construct the Taylor series for the sine and cosine at the origin:
+\begin{align}
+\sin x &= x-\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots \eqn{1.4.18}\\
+&= \sum_{0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!} \eqn{1.4.19}\\
+\cos x &= 1-\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots \eqn{1.4.20}\\
+&= \sum_{0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}. \eqn{1.4.21}
+\end{align}
+The ratio test gives the same result as in the case of $e^x$: these series converge for all finite $x$. As with the logarithm, you can use these series to get a very good approximation to any trigonometric function. Say you want $\sin 30^\circ$ which is exactly .5. The first two terms in the series with $x=\pi/6$(radian) give
+\begin{equation}
+\sin\pi/6\simeq\pi/6-(\pi/6)^3/6=.499 \eqn{1.4.22}
+\end{equation}
+
+\begin{problem}{1.4.1}
+Derive the above series for the \emph{sin} and \emph{cos}, given $D\sin x=\cos x$, $D\cos x=-\sin x$, $\cos 0=1$, and $\sin 0=0$. Show that the series converge for all finite $x$.
+\end{problem}
+\noindent
+The above series are remarkable. By knowing all the derivatives at one point, the origin, we know what the functions are going to do a mile away. For example, the series for $\sin x$ will vanish if you set $x=23445671\pi$ where the sin must vanish. You may wish to try it out on a calculator for just $x=\pi$, using some approximation for $\pi$. The series knows that the sine, which starts growing linearly near the origin, is going to turn around, hit zero at $\pi$, turn upwards again, hit zero at $2\pi$, and on and on.
+
+Given the trig functions, you can define their inverses in the natural way. For example $\sin^{-1}x$ is the angle whose sin is $x$. There is some ambiguity in this definition, just as there was in the square root, there being two choices in the
+% Source PDF 36
+\origpage{23}%
+latter related by a sign and an infinite number here related by the periodicity and symmetry of the sin function. If however we restrict the angle to lie in the interval $(-\pi/2,\pi/2)$, the inverse sin is unique. (Imagine the sin function in this interval and note that each value of $\sin\theta$ comes from a unique $\theta$.) We can then ask what its derivative is. The trick is to do what we did for the ln earlier:
+\begin{align}
+y &= \sin^{-1}x \notag\\
+x &= \sin y \notag\\
+\od{x}{y} &= \cos y \notag\\
+&= \sqrt{1-\sin^2 y} \notag\\
+&= \sqrt{1-x^2} \notag\\
+\od{y}{x} &= \frac{1}{\sqrt{1-x^2}} \eqn{1.4.23}
+\end{align}
+One also writes $\arcsin x$ in place of $\sin^{-1}x$, and likewise for all inverse trigonometric and hyperbolic functions.
+
+\section{Plotting Functions}\label{sec:1.5}
+You will be frequently called upon to sketch some given functions. For example the solution to some problem may be a complicated function, and it is no use having it if you cannot visualize its key features. In particular, you must be able to locate points where it vanishes, where it blows up, where it has its maxima and minima, its behavior at special points such as 0 and $\infty$, and so on. This is something that comes with practice and you cannot learn it all here. But here is a modest example. You should draw a sketch as we go along.
+
+Let us look at
+\begin{equation}
+f(x)=\frac{x^2-5x+6}{x-1}e^{-x/5}. \eqn{1.5.1}
+\end{equation}
+
+Far to the left, as we approach $-\infty$, the numerator in the polynomial can be approximated by the highest power, $x^2$ and the denominator by $x$, and the ratio by $x$. Thus the function behaves as $xe^{-x/5}$ which approaches $-\infty$ as $x\to-\infty$. As for finite $x$, let us rewrite $f$ as
+\begin{equation}
+f(x)=\frac{(x-2)(x-3)}{x-1}e^{-x/5} \eqn{1.5.2}
+\end{equation}
+which tells us that we must focus on three special points: $x=1$ where the denominator vanishes, $x=2$ and $x=3$ where the numerator vanishes. In addition
+% Source PDF 37
+\origpage{24}%
+we will focus on $x=0$. As we move to the right from $-\infty$, we first come to $x=0$ where the function is still negative and has the value $-6$ and a slope $1/5$:
+\begin{equation}
+f(x)=-6+x/5+\cdots \eqn{1.5.3}
+\end{equation}
+However as we approach $x=1$, the function must blow up due to the vanishing denominator and the blow up must be towards $-\infty$ since none of the factors in the ratio of polynomials multiplying the exponentials has changed sign. This in turn means $f$ has a local maximum somewhere between 0 and 1. To the right of $x=1$ the function is large but positive since the denominator has changed sign. The function then decreases until we reach $x=2$ where it vanishes. Now it turns negative until we get to $x=3$ where it vanishes and changes sign due to the factor $x-3$. Thus $f$ has a minimum between $x=2$ and $x=3$. To the right of $x=3$ the function is positive (as are all the factors $x-1$, $x-2$, $x-3$) all the way to infinity where it behaves like $xe^{-x/5}$. Now we have to decide who wins: the growing factor $x$, or the declining factor $e^{-x/5}$. Stated differently, in the ratio $\frac{x}{e^{x/5}}$, which is bigger at large $x$? The trick to resolving this is to use:
+
+\begin{statement}
+L'H\^opital's rule (given without proof): To determine the ratio of two functions, both of which blow up or both of which vanish at some point (infinity in this example), take the ratio of their derivatives; if these cannot give a definite answer, take the ratio of the next derivatives and so on until a clear limit emerges.
+\end{statement}
+
+In our example, we are interested in the ratio $x/(e^{x/5})$, where the numerator and denominator blow up as $x\to\infty$.\fn{As an example of a case where both functions go to zero, consider the indeterminate ratio $(1-\cos^2 x)/x$ as $x\to 0$. Upon taking one derivative, we find the ratio $(2\sin x\cos x/1)$ which clearly vanishes as $x\to 0$.} Upon taking one derivative $x$ turns into 1, $e^{x/5}$ becomes $e^{x/5}/5$ and the ratio of the derivatives, $5/e^{x/5}$, clearly vanishes as $x\to\infty$. Thus the function $f(x)$ has a maximum to the right of $x=3$ where it starts turning downwards to zero.
+
+Note that we did not try to actually locate the maxima and minima too precisely. This can be tedious, but done if we need this information. Usually the caricature painted in Fig.~\fr{1.6} is already very useful.
+
+You can now compare your sketch with the plot of the function given in Fig.~\fr{1.6}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-06}
+  \figcaption{1.6}{Plot of the function $f(x)$.}
+\end{figure}
+
+\begin{problem}{1.5.1}
+Show that $x^n e^{-x}\to 0$ as $x\to\infty$. Thus the falling exponential can subdue any power. Use L'H\^opital's rule to show that the growth of $\ln x$ is weaker than any positive power $x^p$, i.e., $\frac{\ln x}{x^p}$ vanishes as $x\to\infty$ for any $p>0$.)
+\end{problem}
+
+% Source PDF 38
+\origpage{25}%
+\begin{problem}{1.5.2}
+Analyze the function
+\[
+S(x)=\frac{x^2+x-6}{4+\cosh x}
+\]
+and compare your findings to Fig.~\fr{1.7}.
+\end{problem}
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-07}
+  \figcaption{1.7}{Plot of the function $S(x)$.}
+\end{figure}
+
+\section{Miscellaneous Problems on Differential Calculus}\label{sec:1.6}
+Besides some of the tricky points we discussed above, you are of course expected to know all the basics of differential calculus as well as the properties of the special functions we encountered. The following set of problems is by no means an exhaustive test of your background. It should however suffice to give you an idea of where you stand. If you find any weak areas while doing them, you should strengthen up those areas by going to a book devoted to calculus.
+
+\begin{problem}{1.6.1}
+Expand the function $f(x)=\sin x/(\cosh x+2)$ in a Taylor series around the origin going up to $x^3$. Calculate f(.1) from this series and compare to the exact answer obtained by using a calculator.
+\end{problem}
+
+% Source PDF 39
+\origpage{26}%
+\begin{problem}{1.6.2}
+Find the derivatives of the following functions: (i) $\sin(x^3+2)$, (ii) $\sin(\cos(2x))$, (iii) $\tan^3 x$, (iv) $\ln(\cosh x)$, (v) $\tan^{-1}x$, (vi) $\tanh^{-1}x$, (vii) $\cosh^2 x-\sinh^2 x$, (viii) $\sin x/(1+\cos x)$.
+\end{problem}
+
+\begin{problem}{1.6.3}
+A bank compounds interest continually at a rate of $6\%$ per annum. What will a hundred dollars be worth after 2 years? Use an approximate evaluation of $e^x$ to order $x^2$.
+\end{problem}
+
+\begin{problem}{1.6.4}
+According to the Theory of Relativity, if an event occurs at a space--time point (x, t) according to an observer, another moving relative to him at speed v (measured in units in which the velocity of light $c=1$) will ascribe to it the coordinates
+\begin{align}
+x' &= \frac{x-vt}{\sqrt{1-v^2}} \eqn{1.6.1}\\
+t' &= \frac{t-vx}{\sqrt{1-v^2}}. \eqn{1.6.2}
+\end{align}
+Verify that $s$, the \emph{space--time interval} is same for both: $s^2=t^2-x^2=t'^2-x'^2=s'^2$. Show that if we parametrize the transformation terms of the \emph{rapidity} $\theta$,
+\begin{align}
+x' &= x\cosh\theta-t\sinh\theta \eqn{1.6.3}\\
+t' &= t\cosh\theta-x\sinh\theta \eqn{1.6.4}
+\end{align}
+the space--time interval will be automatically invariant under this transformation thanks to an identity satisfied by hyperbolic functions. Relate $\tanh\theta$ to the velocity. Suppose a third observer moves relative to the second at a speed $v'$, that is, with
+% Source PDF 40
+\origpage{27}%
+rapidity $\theta'$. Relate his coordinates $(x'',t'')$ to $(x,t)$ going via $(x'.t')$.\ednote{The full stop between $x'$ and $t'$ is a misprint for a comma: $(x',t')$.} Show that the \emph{rapidity parameter} $\theta''=\theta'+\theta$ in obvious notation. (You will need to derive a formula for $\tanh(A+B)$.) Thus it is the rapidity, and not velocity that really obeys a simple addition rule. Show that if $v$ and $v'$ are small (in units of $c$), that this reduces to the daily life rule for addition of velocities. (Use the Taylor series for $\tanh\theta$.) This is an example of how hyperbolic functions arise naturally in mathematical physics.
+\end{problem}
+
+\begin{problem}{1.6.5}
+A magnetic moment $\mu$ in a magnetic field $h$ has energy $E_\pm=\mp\mu h$ when it is parallel (antiparallel) to the field. Its lowest energy state is when it is aligned with $h$. However at any finite temperature, it has a nonzero probabilities for being parallel or antiparallel given by $P(\textit{par})/P(\textit{antipar})=\exp[-E_+/T]/\exp[-E_-/T]$ where $T$ is the absolute temperature. Using the fact that the total probability must add up to $1$, evaluate the absolute probabilities for the two orientations. Using this show that the average magnetic moment along the field $h$ is $m=\mu\tanh(\mu h/T)$ Sketch this as a function of temperature at fixed $h$. Notice that if $h=0$, $m$ vanishes since the moment points up and down with equal probability. Thus $h$ is the cause of a nonzero $m$. Calculate the \emph{susceptibility}, $\od{m}{h}|_{h=0}$ as a function of $T$.
+\end{problem}
+
+\begin{problem}{1.6.6}
+Consider the previous problem in a more general light. According to the laws of Statistical Mechanics if a system can be in one of $n$ states labeled by an index $i$, with energies $E_i$, then at temperature $T$ the system will be in state $i$ with a relative probability $p(i)=e^{-\beta E_i}$ where $\beta=1/T$. Introduce the \emph{partition function} $Z=\sum_i e^{-\beta E_i}$. First write an expression for $P(i)$, the absolute probability (which must add up to $1$). Next write a formula for $\langle V\rangle$, the mean value of a variable $V$ that takes the value $V_i$ in state $i$, i.e., $\langle V\rangle$ is the average over all allowed values, duly weighted by the probabilities. Show that $<E>=-\frac{d\ln Z}{d\beta}$. Give an explicit formula for $Z$ for the previous problem. Show that $\frac{d\ln Z}{d\beta h}$ gives the mean moment along $h$. Use the formula for $Z$, evaluate this derivative and verify that it agrees with the result you got in the last problem.
+\end{problem}
+
+\begin{problem}{1.6.7}
+A wire of length $L$ is used to fence a rectangular piece of land. For a rectangle of general aspect ratio compute the area of the rectangle. Use the rule for finding the maximum of a function to find the shape that gives the largest area. Find this area.
+\end{problem}
+
+\begin{problem}{1.6.8}
+Sketch and locate the maxima and minima of $f(x)=(x^2-5x+6)e^{-x}$.
+\end{problem}
+
+% Source PDF 41
+\origpage{28}%
+\begin{problem}{1.6.9}
+Find the first and second derivatives of $f(x)=e^{x/(1-x)}$ at the origin.
+\end{problem}
+
+\begin{problem}{1.6.10}
+Imagine a life guard situated a distance $d_1$ from the water. He sees a swimmer in distress a distance $L$ to his left and distance $d_2$ from the shore. Given that his speed on land and water are $v_1$ and $v_2$ respectively, with $v_1>v_2$, what trajectory will get him to the swimmer in the least time? Does he rush towards the victim in a straight line joining them, does he first run on land until he is in front of the victim and then swim, does he head for the water first and then swim over, or does he do something else? Pick some trajectory composed of two straight line segments in each medium (why) and show that for the least time $\frac{\sin\theta_1}{\sin\theta_2}=\frac{v_1}{v_2}$ where the angles $\theta_i$ are the angles of the segments with respect to the normal to the shoreline.
+
+This problem has an analog in optics. If light is emitted at a point in a medium where its velocity is $v_1$ and arrives at a point in an adjacent medium where its velocity is $v_2$, the route it takes is arrived at in the same fashion since light takes the path of least time. The above equation is called Snell's Law.
+\end{problem}
+
+\begin{problem}{1.6.11}
+The volume of a sphere is $V(R)=\frac{4\pi R^3}{3}$. What is the rate of change of the volume with respect to $R$? Does it make sense?
+\end{problem}
+
+\begin{problem}{1.6.12}[Implicit Differentiation]
+You know how to find the derivative $dy/dx$ when $y(x)$ is given. Suppose instead I tell you that $y$ and $x$ are related by an equation, say $x^2+y^2=R^2$ and ask you to find the derivative at each point. There are two ways. The first is to solve for $y$ as a function of $x$ and then let your spinal column take over, i.e., by changing $x$ infinitesimally and computing the corresponding change in $y$ given by the functional relation. The second is to imagine changing $x$ and $y$ infinitesimally while preserving the constraining relation (a circle in our example). The latter condition allows us to relate the infinitesimals $\Delta x$ and $\Delta y$ and allows us to compute their ratio in the usual limit. Show that the derivative computed this way agrees with the first method.
+
+Find the slope at the point $(2,3)$ on the ellipse $3x^2+4y^2=48$ using implicit differentiation.
+\end{problem}
+
+\begin{problem}{1.6.13}
+Find the stationary points of $f(x)=x^3-3x+2$ and classify them as maxima or minima.
+\end{problem}
+
+% Source PDF 42
+\origpage{29}%
+\section{Differentials}\label{sec:1.7}
+Consider a function $f(x)$ shown in Fig.~\fr{1.8}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-08}
+  \figcaption{1.8}{The meaning of the differentials $df$ and $dx$.}
+\end{figure}
+
+If we change $x$ by $\Delta x$ at the point $x_0$, we write the change in $f$ as
+\begin{equation}
+\Delta f=\left.\od{f}{x}\right|_{x_0}\,\Delta x+\ldots \eqn{1.7.1}
+\end{equation}
+where the dots stand for terms of order $(\Delta x)^2$ and beyond. We expect the latter to be relatively insignificant as $\Delta x\to 0$. Let us now introduce the \emph{differentials} $df$ and $dx$ such that
+\begin{equation}
+df=\left.\od{f}{x}\right|_{x_0}\,dx \eqn{1.7.2}
+\end{equation}
+\emph{with no approximation or requirement that either differential be small.} What this means is that $df$ is the change the function would suffer upon changing $x$ by $dx$, \emph{if we moved along the tangent to the function at the point $x_0$ as in Fig.~\fr{1.8}.}
+
+Note that we always have the option of taking $dx$ vanishingly small, in which case $df$, which is the change in $f$ to first order in $dx$, becomes a better and better approximation to $\Delta f$, the actual change in $f$ (and not just along its tangent at $x_0$). This is always how we will use the differentials in this book, although the concept has many other uses. Thus when you run into an equation involving differentials you should say: ``I see he is working to first order in the change $dx$.'' The advantage of using $df$ will then be that I don't have to keep saying to ``to first order'' or use the string of dots.
+
+% Source PDF 43
+\origpage{30}%
+\section{Summary}\label{sec:1.8}
+Of the numerous ideas discussed in this chapter, the following are the key ones and should be at your fingertips.
+\begin{itemize}
+\item Definition of the derivative, derivative of a product of functions
+\[
+D(fg)=gDf+fDg
+\]
+a quotient of two functions
+\[
+D(\frac{f}{g})=\frac{[gDf-fDg]}{g^2}
+\]
+chain rule for a function of a function
+\[
+\od{f(u(x))}{x}=\od{f(u)}{u}\cdot\od{u(x)}{x}.
+\]
+\item The notion of the Taylor series
+\[
+f(x)=f(0)+xf^{(1)}(0)+\frac{x^2}{2}f^{(2)}(0)+\ldots
+\]
+about the origin or about the point $a$
+\[
+f(a+x)=f(a)+xf^{(1)}(a)+\frac{x^2}{2}f^{(2)}(a)+\ldots
+\]
+\item The following series to the order shown
+\begin{gather*}
+e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}\ldots\\
+e^x=\lim_{N\to\infty}\left[1+\frac{x}{N}\right]^N.\\
+\cos x=1-\frac{x^2}{2!}+\ldots\\
+\sin x=x-\frac{x^3}{3!}+\ldots\\
+(1+x)^p=1+px+\frac{(p)(p-1)}{2}x^2+\ldots
+\end{gather*}
+% Source PDF 44
+\item\origpage{31}%
+Definition of the hyperbolic function, in particular
+\begin{gather*}
+\cosh x=\frac{e^x+e^{-x}}{2}\\
+\sinh x=\frac{e^x-e^{-x}}{2}
+\end{gather*}
+their symmetry under $x\to-x$ and functional identities, especially
+\[
+\cosh^2 x-\sinh^2 x=1.
+\]
+If you need a formula for $\cosh 2x$ or any other identity, you can get it from the definition of the hyperbolic functions in terms of exponentials. The power series for these functions can also be obtained from that of the exponential function.
+\item The $\ln x$ function, the identity
+\[
+x=e^{\ln x}
+\]
+and the series
+\[
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+\ldots
+\]
+and its derivative
+\begin{gather*}
+D\ln x=\frac{1}{x}.\\
+x^a=e^{a\ \ln x}.
+\end{gather*}
+\item Trigonometric functions, identities and derivatives, radian measure for angles. These will not be listed here since you must have already learned them by heart as a child.
+\item The definition of the differential, that:
+\[
+df=f'dx
+\]
+is an exact relation which defines $df$ in terms of the derivative at the point $x$, and that as $dx\to 0$, $df\to\Delta f$, the actual change in $f$.
+\end{itemize}
+

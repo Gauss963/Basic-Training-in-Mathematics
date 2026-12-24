@@ -1,0 +1,366 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 4 (printed pp. 75-88, scanned PDF pp. 86-99)
+% Source PDF 86
+\chapter{Infinite Series}\label{ch:4}
+\origpage{75}%
+In Chapter~\chr{1}, we made a passing reference to series when we discussed the Taylor expansion. We now return to the subject of infinite series for a fuller treatment.
+
+\section{Introduction}\label{sec:4.1}
+A series is a sum of the following form:
+\begin{equation}
+S_N=\sum_{n=0}^{N}a_n \eqn{4.1.1}
+\end{equation}
+where $a_n$ is called the $n$-th term. It is assumed that the algorithm for generating the term for each $n$ is provided. An example is $a_n=\frac{1}{n^2+1}$. (In some cases the series may begin with $n=1$, for example if $a_n=1/n^2$.)
+
+\emph{We will assume unless stated otherwise that, like in our example, the terms are all positive and decreasing with $n$.}
+
+If $N$ is finite, so is the sum, since the individual terms are finite. \emph{The question is what happens as $N\to\infty$?} When will the sum of infinitely many numbers be finite? More precisely, will the sum converge, as per the following definition?
+\begin{definition}{4.1}
+The series converges to $S$ if
+\begin{equation}
+|S-S_N|<\varepsilon\;\text{ for }\; N>N(\varepsilon), \eqn{4.1.2}
+\end{equation}
+where $S_N$ is the sum to $N$ terms, and where $\varepsilon$ is an arbitrarily small, positive, number.
+\end{definition}
+
+For the most part we will simply like to know if the infinite sum is finite and not care about what the finite value of the sum is.
+
+Let us begin with a simple example that sheds light on many of these questions. Imagine that we have invited an infinite number of guests for a pizza party and we have just two pizzas. So we make up the following rule for the guests: they enter one by one and each person gets to eat half of whatever is left. This way no
+% Source PDF 87
+\origpage{76}%
+one goes empty handed. The total consumption is given by the following infinite series
+\begin{align}
+S &= 1+1/2+1/4+1/8+\cdots+ \eqn{4.1.3}\\
+  &= \sum_{0}^{\infty}2^{-n}. \eqn{4.1.4}
+\end{align}
+We know that the sum is bounded by 2 since it represents the total amount of pizza eaten and we started with just 2. We also know that if we stop the sum at any finite number of terms, say $N$, the sum will be less than 2, but this difference can be made as small as we want by choosing a large enough $N$. Thus we say that the series \emph{converges to the limit} 2. This means that given some $\varepsilon$ however small, we can find an $N(\varepsilon)$ such that the partial sum
+\begin{equation}
+S_N=\sum_{0}^{N}2^{-n} \eqn{4.1.5}
+\end{equation}
+differs from the limit by less than $\varepsilon$. To analyze this problem more carefully, let us recognize that it is a special case of a \emph{geometric series} in which each term is some positive ratio $r$ times the previous term, $r=1/2$ being the value in our example. Let us choose the first term of the geometric series to be 1, since any other case can be found by rescaling the answer. Let us determine the partial sum of the geometric series as follows:
+\begin{align}
+S_N &= 1+r+r^2+r^3+\cdots+r^N \eqn{4.1.6}\\
+rS_N &= r+r^2+r^3+\cdots r^{N+1} \eqn{4.1.7}\\
+\text{Subtracting,}\quad S_N(1-r) &= 1-r^{N+1} \eqn{4.1.8}\\
+S_N &= \frac{1-r^{N+1}}{1-r} \eqn{4.1.9}\\
+ &= \frac{1}{1-r}-\frac{r^{N+1}}{1-r}. \eqn{4.1.10}
+\end{align}
+The last form tells us the whole story. As long as $r<1$, the sum approaches the \emph{limit} $S_\infty\equiv S=\frac{1}{1-r}$, given by the first term, whereas at any finite $N$ the sum differs from the limit by the second term. In our example this sum is $\frac{1}{1-1/2}=2$ as anticipated. As for the approach to the limit, the requirement
+\begin{align}
+\frac{r^{N+1}}{1-r} &< \varepsilon\;\text{ implies} \eqn{4.1.11}\\
+N>N(\varepsilon) &= \frac{\ln\varepsilon(1-r)}{\ln r}-1. \eqn{4.1.12}
+\end{align}
+Notice that as long as $r<1$, such an $N$ can always be found and the series converges.
+% Source PDF 88
+\begin{problem}{4.1.1}
+\origpage{77}%
+In our example, if we want $2^{-55}$ of pizza to be left over, show that $N(2^{-55})=55$. (Choose the base of the logarithm wisely.)
+\end{problem}
+\noindent Not all series can be handled as completely as the geometric series where the convergence and the approach to the limit are so clearly calculable. We now turn to more general series and ask how we are to know if they are convergent.
+
+\section{Tests for Convergence}\label{sec:4.2}
+Consider the generic series
+\begin{equation}
+S=\sum_{n=1}^{\infty}a_n. \eqn{4.2.1}
+\end{equation}
+There are many ways to tell if this series converges. We study a few common tests.
+
+\par\addvspace{2.4ex plus .6ex}
+\finehead{The comparison test}
+If $b_n$ is a convergent series, so is our series if $a_n\le b_n$ for all $n$.
+
+We will not attempt to prove this result which is intuitively obvious. It is also clear that even if $a_n>b_n$ for a finite number of terms, the result is still the same since we can do the sum by first setting these terms to zero (thereby restoring the inequality) and adding back their \emph{finite} contribution at the end. \emph{The main point is that the convergence of the series is not decided by any finite number of finite terms at the beginning, but only by the endless string of terms out to infinity.} For example the series with $a_n=\frac{1000}{n^2}$ converges while $a_n=\frac{1}{1000n}$ diverges even though earlier terms in the former dominates their counterparts in the latter.
+
+The converse of the above result is that if $a_n\ge b_n$ and the latter diverges, so does the former. Nothing definite can be said of a series which exceeds term by term a convergent series or one that is bounded term by term by a divergent series.
+\begin{problem}{4.2.1}
+Consider the series $\sum_{n=1}^{\infty}1/n^2$ which goes as follows
+\[
+1+\underbrace{1/4+1/9}_{2\text{ terms}}+\underbrace{1/16+\cdots1/49}_{4\text{ terms}}+\underbrace{1/64+\cdots+1/15^2}_{8\text{ terms}}+\cdots
+\]
+Bound the sum of each bracketed set of terms by replacing each member in the set by the largest member in the set. Show convergence by comparing to a geometric series.
+\end{problem}
+\begin{problem}{4.2.2}
+It was stated that $a_n=1/n$ is a divergent series. Show this by comparing it to a series with $a_n=1/2$ for all $n$, by grouping terms so that upon replacing terms in any group by the \emph{smallest} member of the group we get $1/2$.
+\end{problem}
+% Source PDF 89
+\begin{problem}{4.2.3}
+\origpage{78}%
+Given that $a_n=1/n$ diverges what can you say about $a_N=\frac{1}{1000\sqrt{n}}$?\ednote{The subscript of $a_N$ is a misprint for $n$: the terms are $a_n=1/(1000\sqrt{n})$.}
+\end{problem}
+\finehead{Ratio test}
+The series converges if
+\begin{equation}
+r=\lim_{n\to\infty}\frac{a_{n+1}}{a_n}<1. \eqn{4.2.2}
+\end{equation}
+
+The logic of this test is that if the above condition is satisfied, we may treat the far end of the series as a convergent geometric series as follows. First note that the ratio of successive terms approaching the limit $r$ means that it will not deviate from $r$, and in particular will not \emph{exceed} $r$, by more than some arbitrarily small $\varepsilon$ after a corresponding $n=N(\varepsilon)$ is crossed. The remaining terms are clearly bounded by a geometric series with ratio $r+\varepsilon<1$. (Given an $r<1$ we can always find an $\varepsilon>0$ such that $r+\varepsilon<1$ to proceed with this argument.)
+
+It follows from this argument that if $r>1$, the series diverges. If $r=1$, more careful analysis is needed.
+
+Consider as an example the series with $a_n=n/3^n$. The limiting ratio is
+\begin{equation}
+r=\lim_{n\to\infty}\frac{n+1}{3n}=\frac13 \eqn{4.2.3}
+\end{equation}
+showing the series converges. On the other hand in the case of $a_n=1/n$
+\begin{equation}
+r=\lim_{n\to\infty}\frac{n}{n+1}=1. \eqn{4.2.4}
+\end{equation}
+We cannot say using this test if the series converges. Note an important fact: although for any finite $n$, the ratio is less than 1, this is not enough for convergence --- it is the \emph{limit} as $n\to\infty$ that matters.
+
+\par\addvspace{2.4ex plus .6ex}
+\finehead{The integral test}
+The sum $\sum_{n=1}^{\infty}f(n)$, where $f$ is monotonically decreasing, converges or not according as $\int^{L}f(x)\,dx$ converges or not, as the upper limit $L$ is sent to $\infty$.
+
+The logic of this test is apparent in Fig.~\fr{4.1}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-01}
+  \figcaption{4.1}{Integral test for convergence.}
+\end{figure}
+
+It is clear from the figure that $\sum_{1}^{\infty}f(n)$ equals the total area of rectangles, of height $f(n)$ and width 1, the first two of which are shown. It is obvious that the integral, between the same limits, is less than the sum. Consequently the divergence of the integral ensures the divergence of the sum.
+
+It is also clear from the figure that the sum from $n=2$ onwards, is given once again by rectangles, but these begin with what used to be the \emph{second} rectangle in the sum from $n=1$ onwards. Mentally shift the rectangles to the left by one unit and you can see that the sum is now bounded by the integral from $x=1$ to $\infty$. It follows that if the integral converges, so must the sum from $n=2$ onwards. Since
+% Source PDF 90
+\origpage{79}%
+the $n=1$ term makes a finite contribution, it is clear that the sum and the integral (as the upper limit goes to infinity) converge or diverge together.
+
+Whereas the ratio test was inconclusive for $a_n=1/n$ and $a_n=1/n^2$ since $r=1$ in both cases, the integral test tells us that the former is divergent and the latter is not since
+\begin{equation}
+\int^{L}\frac{dx}{x}\to\infty\text{ as }L\to\infty \eqn{4.2.5}
+\end{equation}
+while
+\begin{equation}
+\int^{L}\frac{dx}{x^2}\simeq 1/L\text{ as }L\to\infty. \eqn{4.2.6}
+\end{equation}
+
+In applying the test you can save yourself some trouble by modifying the integrand without changing the outcome. For example if
+\[
+f(n)=\frac{3n^2+4n+6}{n^4+12n^3+4n+2},
+\]
+you need just look at the integral of the large $n$ limit of the integrand, $f\simeq3/n^2$. Likewise you can also replace the given $f$ by another which is everywhere smaller (larger) and argue that if the latter diverges (converges), so does the given one. For example you may not be able to integrate $f(n)=e^{-n^2}/(1+n^2)$, but you know it converges because the larger integral over just $1/(1+n^2)$ does. In this example, as well as in everything else you do, you get a lot more out of what you learn if you understand why things work.
+\begin{problem}{4.2.4}
+Test for convergence the series with (i) $a_n=\frac{n^2}{n^3+1}$, (ii) $a_n=\frac{(n!)^3e^{3n}}{(3n)!}$, (iii) $a_n=1/(n\ln n)$, (iv) $a_n=\ln(1+1/n)$, (v) $a_n=\frac{e^n}{\sqrt{n}}$ and (vi) $a_n=1/(nn^{1/n})$. For the last part use $x^n=e^{n\ln x}$. Assume all the series begin with $n=2$.
+\end{problem}
+% Source PDF 91
+\begin{problem}{4.2.5}
+\origpage{80}%
+Test the following for convergence: (i) $f(n)=\frac{1}{\sqrt{3n^4+6n^3+98}}$, (ii) $f(n)=\frac{e^n}{e^{4n}+5}$, (iii) $f(n)=\frac{1}{\cosh n}$, (iv) $f(n)=\frac{1}{n^2\ln n}$. Assume in all cases that the sum goes from $n=2$ onwards.
+\end{problem}
+\begin{problem}{4.2.6}
+Test for convergence the series with $a_n=\frac{1}{\sqrt{n^3+1}}$, $a_n=\frac{1}{(\ln 3)^n}$, $a_n=(1-1/n)^n$, $a_n=\frac{1}{\sqrt[n]{2}}$, $a_n=\ln\left(\frac{n+2}{n+3}\right)$.
+\end{problem}
+\noindent There are many more tests, but armed with the above you should be able to deal with just about every situation you will meet as an undergraduate.
+
+\par\addvspace{2.4ex plus .6ex}
+\finehead{Absolute convergence}
+We will discuss series with nonpositive terms very briefly, offering no proofs.
+\begin{definition}{4.2}
+A series with terms of both signs \emph{converges absolutely} if the sum with all terms replaced by their absolute values converges.
+\end{definition}
+
+Thus, for example, of $\sum_{1}^{\infty}(-1)^{n+1}/n^2$ converges to $\pi^2/12$ as it stands, and to $\pi^2/6$ if we use the absolute values. Thus it is absolutely convergent. On the other hand the series
+\begin{equation}
+S=1-1/2+1/3-1/4+\cdots \eqn{4.2.7}
+\end{equation}
+certainly diverges if we use the absolute values whereas the sum given above converges to $\ln 2$.
+\begin{definition}{4.3}
+A series which converges with the minus signs in place, but not without, is said to be \emph{conditionally convergent.}
+\end{definition}
+\noindent In this book we will be only interested in absolutely convergent series. The adjective absolute may be omitted, but is to be understood.
+
+A result you may find useful is that if the signs alternate and the terms are monotonically decreasing in magnitude, the series converges. We will not prove this.
+
+\section{Power Series in \texorpdfstring{$x$}{x}}\label{sec:4.3}
+The series considered so far had the feature that $a_n$ depended just on $n$. Thus the series, if convergent, represented just a number, say 2, in the pizza example. We now introduce a variable $x$ into the series by considering a \emph{power series}
+\begin{equation}
+S(x)=\sum_{n=0}^{\infty}a_nx^n. \eqn{4.3.1}
+\end{equation}
+% Source PDF 92
+\origpage{81}%
+We can think of all previous cases as the above restricted to $x=1$. But with $x$ in place, a new feature appears: the series may or may not converge depending on the value of $x$. We deal with this series exactly as before. Let us take the ratio, which now depends on $x$ and ask when it will imply absolute convergence:
+\begin{align}
+r(x) &= \lim_{n\to\infty}\left|\frac{a_{n+1}x^{n+1}}{a_nx^n}\right| \eqn{4.3.2}\\
+ &= |x|\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\equiv|x|r. \eqn{4.3.3}
+\end{align}
+It follows that the series converges for $|x|r<1$ or
+\begin{equation}
+|x|<R=\frac1r=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right| \eqn{4.3.4}
+\end{equation}
+where $R$ is called the \emph{interval of convergence}, $-R<x<R$.\fn{This formula needs to be modified if the series does not contain every power of $x$. For example, an even function would contain only even powers of $x$. In this case you must view it as a series in $x^2$, and $R$ computed from the ratio of successive terms would give the interval of convergence in $x^2$.}
+
+Since we can associate with every point in this interval a limit, we have defined a function in this interval. In particular, if the coefficients $a_n$ form a Taylor series, $a_n=f^n(0)/n!$, the series defines a function whose $n$-th derivative at the origin is $f^n(0)$. It should be clear that if $x$ were replaced by $x-2$ say, in all of the above, $r$ would still be the same, but the interval of convergence would be centered at $x=2$.
+
+Let us recall how the ratio test went for the exponential series:
+\begin{equation}
+e^x=\sum_{0}^{\infty}\frac{x^n}{n!}. \eqn{4.3.5}
+\end{equation}
+
+Since $r=\lim_{n\to\infty}1/(n+1)=0$,we see $R=\infty$, and the series converges for all finite $x$. The same was true for the sine, cosine, sinh, and cosh functions.
+
+On the other hand in the case of
+\begin{equation}
+\frac{1}{1-x}=1+x+x^2+x^3+\cdots \eqn{4.3.6}
+\end{equation}
+$R=1$, and we need $|x|<1$ for the series to converge to the function on the left-hand side. Beyond this, the function has a life of its own, but the series is meaningless. In Chapter~\chr{6} we will learn how to get around this.
+\begin{problem}{4.3.1}
+Find $R$ for the following series: (i) $\sum_{1}^{\infty}\frac{x^{2n}}{2^nn^2}$, (ii) $\sum_{1}^{\infty}\frac{(x-1)^n}{n}$, (iii) $\sum_{1}^{\infty}\frac{x^{3n}}{n}$, (iv) $\sum_{1}^{\infty}\frac{x^n}{n(n+1)}$, (v) Consider $\sum_{1}^{\infty}\frac{n^{1/n}}{x^n}$ and think of $1/x$ as the variable. (vi) Use a similar trick to find the interval of convergence of $\sum_{1}^{\infty}\frac{(x-1)^n}{nx^n}$. (vii) Show that $\sum_{1}^{\infty}n!x^n$ has $R=0$.
+\end{problem}
+
+% Source PDF 93
+\origpage{82}%
+Let us now imagine that we have series for some function $f(x)$ within some interval of convergence. Here are some properties of such an expansion.
+\begin{itemize}
+\item If $f(x)=g(x)$, they both have the same series. (For example, take $f(x)=2\sin x\cos x$ and $g(x)=\sin 2x$.) In other words if
+\begin{align}
+f(x) &= \sum_{1}^{\infty}a_nx^n\text{ and} \eqn{4.3.7}\\
+g(x) &= \sum_{1}^{\infty}b_nx^n\text{ then} \eqn{4.3.8}\\
+f(x) &= g(x)\text{ implies} \eqn{4.3.9}\\
+a_n &= b_n. \eqn{4.3.10}
+\end{align}
+Is this reasonable? In general, given that a sum of terms equals another sum, we cannot equate the constituents of either sum to their counterparts, as is known from the well-known case $4+5=6+3$. \emph{The point is that here the sums are equal at every point within the interval of convergence and there is an infinite number of such points, and hence an infinite number of equations subsumed by the statement $f(x)=g(x)$.} It is reasonable that these in turn lead to an infinite number of related conditions, namely $a_n=b_n$. As to exactly how this happens, note that the Taylor series is found by evaluating all the derivatives of the given function at the origin and the numerical equality of $f$ and $g$ ensures the equality of all the derivatives: $a_n=f^{(n)}(0)/n!=g^{(n)}(0)/n!=b_n$.
+
+Conversely, is it true that two different functions cannot have the same Taylor series? Let us first try to manufacture an example that violates this. Let $f$ be some function with a Taylor series. Let us define $g=f+e^{-1/x}$. Consider the derivative of the added term at the origin. It is given by $\frac{1}{x^2}e^{-1/x}$ which goes to zero as $x$ is reduced to zero since the exponential vanishes faster than the power grows. The same goes for all higher derivatives. Thus it appears that $f$ and $g$ have the same series despite being different functions. The error in the argument is that we have been approaching the origin from just the right. Had we approached from the left, we would have found that all the derivatives were infinite! In other words the added function does not have a unique derivative at the origin and hence has no Taylor expansion there. What if we had added $e^{-1/x^2}$, for which all the right and left derivatives are equal to zero? To weed out this possibility, and to make the converse relation hold, we must view this $f(x)$ as the value of a function of a ``complex variable'' $z=x+iy$, evaluated on a limited region where $y=0$. It will then turn out that there are ``other'' directions (of nonzero $y$), besides left and right, along which the derivative is infinite. This explanation is not meant to
+% Source PDF 94
+\origpage{83}%
+make too much sense at this point. All you have to know now is that Taylor series and functions will have a one-to-one relation only when real variables are extended to complex variables.
+
+\item Sometimes we will truncate the infinite series for a function after some number of terms. If we stop at the $x^5$ term, we say \emph{we are working to fifth order in the expansion}. We may choose to keep just the first few terms if we just want a good approximation to the function for small $x$. For example we can approximate $\sin x$ by $x-x^3/6$ if $x$ is small (in radians). Consider the not so small case of $45^\circ$, which is $\pi/4$ radians. The exact answer is $1/\sqrt{2}=.70710$ to five places, while the above approximation gives.70465. How small an $x$ is small enough? One common criterion is to add one more term to the approximation and see by how much the sum changes. If the change is small enough, we stop; if not, we add one more term and so on.
+
+Consider for example the case of relativistic kinematics wherein $P=\frac{mv}{\sqrt{1-v^2}}$. The leading term gives $P/m=v$. The next term adds $v^3/2$. For an object moving at 1/100-th the velocity of light, this is a relative correction of roughly one part in $10^4$. If this is the desired accuracy, we stop here. Adding one more term changes the answer by roughly one part in $10^6$ and so on.\ednote{The next term is $3v^5/8$, a relative change of $3v^4/8$; for $v=1/100$ this is roughly one part in $10^8$, not $10^6$.} It is clear that at small velocities we are better off using a polynomial approximation that is so much easier to handle and yet numerically indistinguishable (for a given tolerance.)
+
+\item To obtain the first few terms in the series for a function, we will generally not take the first few derivatives, but follow a shortcut as is illustrated by the following example.
+
+Consider the series for the function $\exp\left[\frac{x}{1-x}\right]$ at the origin.\fn{The exponential function $e^x$ is sometimes written as $\exp x$, especially if the exponent is complicated, as in this case.} Suppose we want to go up to $x^3$. The brute force way is to take three derivatives of this object. (Try it!) An easier way is as follows:
+\begin{align}
+&\mathrel{\phantom{=}}\exp\left[\tfrac{x}{1-x}\right] \notag\\
+&= 1+\tfrac{x}{1-x}+\tfrac12\left[\tfrac{x}{1-x}\right]^2+\tfrac{1}{3!}\left[\tfrac{x}{1-x}\right]^3+O(x^4) \eqn{4.3.11}\\
+&= 1+x(1+x+x^2+\cdots)+\tfrac12x^2(1+x+\cdots)^2+\tfrac{1}{3!}x^3(1)^3+\cdots \notag\\
+&= 1+x+\tfrac32x^2+\tfrac{13}{6}x^3+O(x^4). \eqn{4.3.12}
+\end{align}
+Thus we first expanded the exponential to the desired order, then we expanded $x/(1-x)$ to the desired order, dropping all terms of order $x^4$ and beyond. The series is good for $|x|<1$.
+
+% Source PDF 95
+\origpage{84}%
+This is a general strategy: in computing a function which itself is composed of other functions, we can replace each constituent function by its series within the common interval of convergence. These series may be truncated at the desired order to obtain the series for the composite function. Thus to find the series for $f(x)=\sin(\cos x)$ to order $x^4$, we can replace $\cos x$ by $1-x^2/2!+x^4/4!$ inside the sine and obtain
+\begin{equation}
+f(x)=\sin(1-x^2/2!+x^4/4!) \eqn{4.3.13}
+\end{equation}
+How many terms should we keep in the expansion of the sine to go to order $x^4$? An infinite number: if you expand the sine out in powers of its argument, you will see that contributions to $x^2$ and $x^4$ terms come from all terms. For example the fifth-order term in the sine, $(1-x^2/2!+x^4/4!)^5/5!$, contributes $-5x^2/2!5!$ to the $x^2$ piece of $f$. So we isolate the 1 in the expansion of the cosine to write (to order $x^4$)
+\begin{align}
+\sin(1-\frac{x^2}{2!}+\frac{x^4}{4!}) &= \sin1\cos(-\frac{x^2}{2!}+\frac{x^4}{4!})+\cos1\sin(-\frac{x^2}{2!}+\frac{x^4}{4!}) \notag\\
+ &= (1-(-\frac{x^2}{2!}+\frac{x^4}{4!})^2/2!)\sin1+(-\frac{x^2}{2!}+\frac{x^4}{4!})\cos1 \notag\\
+ &= (1-\frac{x^4}{(2!2!2!)})\sin1+(-\frac{x^2}{2!}+\frac{x^4}{4!})\cos1 \notag\\
+ &= \sin1-\frac{\cos1}{2}x^2+(\frac{\cos1}{24}-\frac{\sin1}{8})x^4 \eqn{4.3.14}
+\end{align}
+
+\item Consider now an exact relation between functions such as
+\begin{equation}
+\sin^2x+\cos^2x=1. \eqn{4.3.15}
+\end{equation}
+Now the sine and cosine have expansions:
+\begin{align}
+\sin x &= x-\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots \eqn{4.3.16}\\
+\cos x &= 1-\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots \eqn{4.3.17}
+\end{align}
+If we insert these series into the left-hand side of Eqn.~\er{4.3.15}, and compare it to the right-hand side, where the function has just on term, namely a zeroth order term equal to 1, we should find that all nonzero powers of $x$ must exactly cancel \emph{order by order.} For instance if we work to order $x^2$ and set
+\begin{align}
+\sin x &= x \eqn{4.3.18}\\
+\cos x &= 1-\frac{x^2}{2} \eqn{4.3.19}
+\end{align}
+% Source PDF 96
+\origpage{85}%
+we find
+\begin{equation}
+\sin^2x+\cos^2x=x^2+(1-\frac{x^2}{2})^2=x^2+1-x^2+\text{ higher order terms.} \eqn{4.3.20}
+\end{equation}
+(What about the $x^4$ term that comes when we square the cosine? We cannot worry about this term, having neglected similar terms earlier in the calculation. If you want the $x^4$ term to work out correctly, you must keep such a term at \emph{all} stages.)
+\begin{problem}{4.3.2}
+Verify the identity Eqn.~\er{4.3.15} to order $x^6$.
+\end{problem}
+\begin{problem}{4.3.3}
+Consider the Taylor series for $(1+x)^p$, for any real $p$. What is the coefficient of $x^n$? What is $R$, the interval of convergence? Verify that $(1+x)^p(1+x)^q=(1+x)^{p+q}$ to order $x^3$.
+\end{problem}
+\begin{problem}{4.3.4}
+In relativistic mechanics the energy $E$ and momentum $P$ of a particle are given as a function of velocity $v$ (in units where the velocity of light is unity) by
+\[
+E=\frac{m}{\sqrt{1-v^2}}\qquad P=\frac{mv}{\sqrt{1-v^2}}
+\]
+$m$ being the rest mass. Verify that $E^2=P^2+m^2$. Expand $E$ and $P$ in a Taylor series keeping up to $v^4$ term. Verify that this identity is satisfied to this order.
+\end{problem}
+
+\item We have seen that as far as functional relations are concerned we may replace the function by its series. The same goes for derivatives and integrals: if $f(x)$ has a convergent Taylor series within an interval, we may differentiate it term by term to get the series for the derivative and integrate it term by term to obtain the series for the integral, always within the same interval. As an example, consider the series for $\ln(1+x)$:
+\begin{equation}
+\ln(1+x)=x-x^2/2+x^3/3+\cdots+(-1)^{n+1}\frac{x^n}{n}+\cdots \eqn{4.3.21}
+\end{equation}
+which converges for $|x|<1$ (as you should verify). Taking derivatives of both sides, we get the series for $1/(1+x)$, also in the same interval:
+\begin{equation}
+\frac{1}{1+x}=1-x+x^2-x^3+\cdots \eqn{4.3.22}
+\end{equation}
+We could just as well start with Eqn.~\er{4.3.22} integrate term by term from 0 to $x$ to get the series for $\log(1+x)$.
+\end{itemize}
+% Source PDF 97
+\begin{problem}{4.3.5}
+\origpage{86}%
+Start with
+\[
+\int_0^x\frac{du}{1+u^2}=\tan^{-1}x.
+\]
+Develop the integrand in a Taylor series at the origin, integrate it term by term by and show $\pi/4=1-1/3+1/5-1/7+\cdots$
+\end{problem}
+\begin{problem}{4.3.6}
+The exact formula for the period of a simple pendulum of length $L$ is
+\[
+T=4\sqrt{L/g}\int_0^{\pi/2}\frac{d\phi}{\sqrt{1-k^2\sin^2\phi}}
+\]
+where $g$ is the acceleration due to gravity and $k=\sin\frac{\alpha}{2}$, $\alpha$ being the initial angular displacement. Show that in the limit of very small $\alpha$ this reduces to the formula we all learned as children: $T=2\pi\sqrt{L/g}$. By expanding the integrand in a series in $k^2\sin^2\phi$, develop the next correction. What is the fractional change in $T$ due to this term for $\alpha=\pi/3$? The integral in question is called an \emph{elliptic integral.} But we do not have to know anything about this fancy object if we just want to get an answer that is numerically very good for small oscillations. In general we can deal with many difficult integrals this way. For example, we do not know how to integrate $e^{-x^2}$ between finite limits. However if we want a good approximation to $\int_0^a e^{-x^2}\,dx$, for small $a$, we simply expand the exponential and integrate term by term.
+\end{problem}
+\begin{problem}{4.3.7}
+Expand out to $x^4$ the following functions: (i) $\sin(x+\frac{\pi}{4})$(ii) $e^{x-1}$, (iii) $\ln(2+x)$.
+\end{problem}
+
+Sometimes we need to determine the convergence of series of the form:
+\begin{equation}
+f(x)=\sum_{1}^{\infty}\frac{\sin nx}{n^2}. \eqn{4.3.23}
+\end{equation}
+In this case we can argue that since $|\sin x|\le1$, and the series with all the sines set equal to unity converges, so does $f(x)$. There are however more complications in such series where the terms are not just powers of $x$; there are various notions like absolute versus uniform convergence. We do not discuss them here but simply alert you that in such cases you may not be able to differentiate the series to get the series for the derivative of $f$.
+
+% Source PDF 98
+\section{Summary}\label{sec:4.4}
+\origpage{87}%
+Here is the summary of this chapter.
+\begin{itemize}
+\item The series $\sum_{n=0}^{\infty}a_n$ converges to $S$ if $|S-S_N|<\varepsilon$ for $N>N(\varepsilon)$ where $S_N$ is the sum of the first $N$ terms.
+\item The series
+\[
+\sum_{n=0}^{\infty}a_n
+\]
+converges absolutely if the series with $a_n$ replaced by $|a_n|$ converges. If a series converges but not if the terms are replaced by absolute values, then it converges conditionally.
+\item Know the following about the geometric series
+\begin{gather*}
+1+r+r^2+\cdots+r^n=\frac{1-r^{n+1}}{1-r}\\
+\sum_{n=0}^{\infty}r^n=\frac{1}{1-r}\qquad|r|<1
+\end{gather*}
+\item The series
+\[
+\sum_{n=0}^{\infty}a_n
+\]
+of positive terms converges if $a_n\le b_n$ for $n$ beyond some value and if the sum over the positive numbers $b_n$ converges. This is called the comparison test.
+\item The series
+\[
+\sum_{n=0}^{\infty}a_n
+\]
+converges absolutely if
+\[
+\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|<1.
+\]
+This is the ratio test.
+\item The sum of positive monotonic terms $\sum_{n=0}^{\infty}f(n)$ converges or diverges along with $\int^{L}f(x)\,dx$ as $L\to\infty$. To do the integral it is enough to use an integrand that agrees with $f$ for large $x$. You can also trade the given $f$ for another smaller one (while showing the sum diverges) or a larger one (to show it converges) if that makes it easy to integrate.
+% Source PDF 99
+\item \origpage{88}The power series $\sum_{n=0}^{\infty}a_nx^n$ converges absolutely within the interval of convergence $|x|<R$, where
+\[
+R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|.
+\]
+\item Relations between functions will be satisfied order by order when they are replaced by their power series. You must know how to expand functions of functions, out to some desired order within the common interval of convergence.
+\item The power series representing a function may be integrated term by term and differentiated term by term within the interval of convergence to obtain the series for the integral or derivative of the function in question.
+\end{itemize}
+

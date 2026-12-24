@@ -1,0 +1,552 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 5 (printed pp. 89-105, scanned PDF pp. 100-116)
+% Source PDF 100
+\chapter{Complex Numbers}\label{ch:5}
+\origpage{89}%
+\section{Introduction}\label{sec:5.1}
+Let us consider the quadratic function $f(x)=x^2-5x+6$ and ask where it vanishes. If we plot it against $x$, we will find that it vanishes at $x=2$ and $x=3$. This is also clear if we write $f$ in factorized form as $f(x)=(x-2)(x-3)$. We could equivalently use the well-known formula for the roots $x_{\pm}$ of a quadratic equation:
+\begin{equation}
+ax^2+bx+c=0 \eqn{5.1.1}
+\end{equation}
+namely
+\begin{equation}
+x_{\pm}=\frac{-b\pm\sqrt{b^2-4ac}}{2a} \eqn{5.1.2}
+\end{equation}
+to find the roots $x_{\pm}=2,3$. Suppose instead we consider
+\begin{equation}
+x^2+x+1=0. \eqn{5.1.3}
+\end{equation}
+A plot will show that this function is always positive and does not vanish for any point on the $x$-axis. We are then led to conclude that this quadratic equation has no roots. Let us pass from the graphical procedure which gives no solution to the algebraic one which does give some form of answer even now. It says
+\begin{equation}
+x_{\pm}=\frac{-1\pm\sqrt{-3}}{2}. \eqn{5.1.4}
+\end{equation}
+The problem of course is that we do not know what to make of $\sqrt{-3}$ since there is no real number whose square is $-3$. Thus if we take the stand that a number is not a number unless it is a real number, we will have to conclude that some quadratic equations have roots and other do not.
+
+% Source PDF 101
+\section{Complex Numbers in Cartesian Form}\label{sec:5.2}
+\origpage{90}%
+This is how it was for many centuries until the rather bold suggestions was made that we admit into the fold of numbers also those of the form $\sqrt{-3}$. \emph{All we need to know to do this is a set of consistent rules for manipulating such numbers; being able to visualize them is no prerequisite.} It is really up to us make up the rules since these entities have come out of the blue. The rules must, however, be free of contradictions. Of course, all this is pointless if the whole enterprise does nothing but merely exist. In the present case the idea has proven to be a very seminal one and we will see some of the evidence even in this elementary treatment.
+
+We are dealing here with a case of mathematical abstraction or generalization, an example of which you have already seen, when we extended the notion of powers from integers to all real values, and examples of which you will see more than once in this course, say when we extend the notion of vectors in three dimensions with real components (which we can readily imagine) to vectors in any number of dimensions, or vectors with complex components (like $\sqrt{-3}$) which we cannot visualize. A general guideline when embarking on such generalizations is that we impose on the new entities as many properties of the more familiar entities as is possible. For example, when we passed from integer powers $a^n$ to arbitrary powers $a^x$ (whatever that meant) we demanded that noninteger powers obey the same rule of composition, i.e., $a^xa^y=a^{x+y}$ for all $x$ and $y$.
+
+Returning to our problem we will first demand that square roots of negative numbers (whatever they mean) still obey the rule that $\sqrt{ab}=\sqrt{a}\sqrt{b}$. Thus $\sqrt{-3}=\sqrt{3}\sqrt{-1}$. \emph{The point of this is that the problem of taking the square root of any negative number is reduced to taking the root of $-1$.} Thus the basic building block we need to introduce, called the unit imaginary number, is
+\begin{equation}
+i=\sqrt{-1}. \eqn{5.2.1}
+\end{equation}
+In terms of $i$, the answer to Eqn.~\er{5.1.3} is
+\begin{equation}
+x_{\pm}=-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i. \eqn{5.2.2}
+\end{equation}
+\emph{We will postulate that $i$ will behave like a real number in all manipulations involving addition and multiplication and that the only new feature it will have is the one that defined it, namely that its square equals $-1$.}
+
+We now introduce a general complex number
+\begin{equation}
+z=x+iy \eqn{5.2.3}
+\end{equation}
+and refer to $x$ and $y$ as its \emph{real and imaginary parts} and denote them by the symbols $\Real z$ and $\Imag z$. \emph{A number with just $y\neq 0$ is called a pure imaginary number.} The solution to our quadratic equation has a real part $x=-\frac{1}{2}$ and an imaginary part
+% Source PDF 102
+\origpage{91}%
+$y=\pm\sqrt{3}/2$. We think of $x+iy$ as a \emph{single number}. Indeed, if the number inside the radical had been $3$ instead of $-3$, surely we would have treated say $-\frac{1}{2}+\sqrt{3}/2$ as a single number, as one of the roots. The same goes for $-\frac{1}{2}+i\sqrt{3}/2$.
+
+The rules obeyed by complex numbers are as follows. Given two of them $z_1$ and $z_2$,
+\begin{align}
+z_1 &= x_1+iy_1 \eqn{5.2.4}\\
+z_2 &= x_2+iy_2, \quad\text{we define,} \eqn{5.2.5}\\
+z_1+z_2 &= (x_1+x_2)+i(y_1+y_2) \quad\text{addition rule} \eqn{5.2.6}\\
+z_1z_2 &= (x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1) \quad\text{multiplication rule} \eqn{5.2.7}
+\end{align}
+where in the last equation we have opened out the brackets as we do with real numbers and used $i^2=-1$. If we use these rules, we can verify that $x_{\pm}=-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i$ indeed satisfies Eqn.~\er{5.1.1}.\ednote{The equation meant is \er{5.1.3}, that is, \er{5.1.1} with $a=b=c=1$.} Note that $z_1z_2=z_2z_1$.
+
+\begin{problem}{5.2.1}
+Verify that this is so.
+\end{problem}
+\noindent It was emphasized that we must think of $z=x+iy$ as a single number. \emph{However it is a single number which has two parts, which can be uniquely identified.} Thus although $7=5+2$ is a single number, the decomposition of $7$ into $2$ and $5$ is not unique. On the other hand $z=3+4i$ has a real part $3$ and an imaginary part $4$ and we cannot move things back and forth between the real and imaginary parts keeping the number fixed. \emph{Thus if two complex numbers are equal, their real parts and imaginary parts are separately equal:}
+\begin{align}
+z_1=x_1+iy_1 &= z_2=x_2+iy_2\ \text{implies} \eqn{5.2.8}\\
+x_1 &= x_2 \eqn{5.2.9}\\
+y_1 &= y_2. \eqn{5.2.10}
+\end{align}
+
+Suppose this were not true. This would imply $x_1-x_2=i(y_2-y_1)$, without both of them vanishing separately. Squaring both sides, we would find a positive definite left-hand side and a negative definite right-hand side. The only way to avoid a contradiction is for both sides to vanish, giving us $0=-0$, which is something we can live with.
+
+Now, given any real number $x$, we can associate with it a unique number $-x$, called its negative. We can do that with a complex number $z=x+iy$ too, by negating $x$ and $y$. This number is called $-z$. But now we have an intermediate choice in which we negate just $y$: the result
+\begin{equation}
+z^*=x-iy \eqn{5.2.11}
+\end{equation}
+pronounced ``$z$-star'' is called the \emph{complex conjugate} of $z$. Some people like to write it $\overline{z}$ and call it ``$z$-bar''.
+
+% Source PDF 103
+\origpage{92}%
+Note that
+\begin{equation}
+zz^*=x^2+y^2\equiv\lvert z\rvert^2\geq 0. \eqn{5.2.12}
+\end{equation}
+One refers to $\lvert z\rvert=\sqrt{x^2+y^2}$ as the \emph{modulus} or \emph{absolute value} of the complex number $z$. It is useful to know that given $z$ and its $z^*$, we can recover the real and imaginary parts of $z$ as follows:
+\begin{align}
+\Real z\equiv x &= \frac{z+z^*}{2} \eqn{5.2.13}\\
+\Imag z\equiv y &= \frac{z-z^*}{2i} \eqn{5.2.14}
+\end{align}
+
+Note that we did not ever explicitly define the rules for division of complex numbers. This is because we can carry out division as the inverse of multiplication. Thus if $z_1/z_2=z_3$, we can multiply both sides by $z_2$ (which we know how to do) and solve for $x_3$ and $y_3$ by equating real and imaginary parts in
+\begin{equation}
+x_1+iy_1=(x_3+iy_3)(x_2+iy_2) \eqn{5.2.15}
+\end{equation}
+to obtain (upon solving a pair of simultaneous equations)
+\begin{align}
+x_3 &= \frac{x_1x_2+y_1y_2}{x_2^2+y_2^2} \eqn{5.2.16}\\
+y_3 &= \frac{y_1x_2-y_2x_1}{x_2^2+y_2^2}. \eqn{5.2.17}
+\end{align}
+
+This result is more easily obtained by using the notion of complex conjugates. First note that
+\begin{align}
+\frac{1}{z} &= \frac{z^*}{zz^*} \eqn{5.2.18}\\
+ &= \frac{x-iy}{x^2+y^2}. \eqn{5.2.19}
+\end{align}
+Applying this result to the $1/z_2$ in the ratio $z_1/z_2$, we can obtain Eqns.~(\ern{5.2.16}, \ern{5.2.17}) more easily than before. In other words, by invoking the complex conjugate we have reduced the problem to division by a \emph{real} number, namely $z^*z$, which is a familiar concept.
+
+\emph{Complex conjugation can be viewed as the process of replacing $i$ by $-i$ within the complex number.} Stated this way it is clear that the complex conjugate of a product is the product of the complex conjugates
+\begin{equation}
+(z_1z_2)^*=z_1^*z_2^* \eqn{5.2.20}
+\end{equation}
+as you may check by explicit evaluation of both sides. The same obviously is true for the sum of two complex numbers. Now, if two complex numbers are
+% Source PDF 104
+\origpage{93}%
+equal, their real imaginary parts are separately equal. Consider an equation with complex numbers on both sides. \emph{If we replace all the numbers by their conjugates, the resulting quantities must still be equal.} This is because the imaginary parts, originally equal on both sides, will continue to be equal after signs are changed on both sides. Thus every complex equation implies another one obtained by complex conjugation of both sides. The latter does not contain any more or less information: both tell us the real and imaginary parts are separately equal.
+
+Let us consider an illustrative example. Let
+\begin{equation}
+z_1=\frac{\sqrt{2}+i}{1-i}\qquad\qquad\qquad z_2=\frac{1+i}{\sqrt{2}} \eqn{5.2.21}
+\end{equation}
+Let us first simplify $z_1$ to the form $x+iy$ by multiplying the numerator and denominator by the complex conjugate of the latter:
+\begin{equation}
+z_1=\frac{(\sqrt{2}+i)(1+i)}{(1-i)(1+i)}=\frac{(\sqrt{2}-1)+i(\sqrt{2}+1)}{2} \eqn{5.2.22}
+\end{equation}
+Since $z_2$ is already in this form, let us move on to compute
+\begin{align}
+z_1z_2 &= \frac{(\sqrt{2}-1)+i(\sqrt{2}+1)}{2}\cdot\frac{1+i}{\sqrt{2}} \eqn{5.2.23}\\
+ &= \frac{(\sqrt{2}-1)+i(\sqrt{2}+1)+i(\sqrt{2}-1)+i^2(\sqrt{2}+1)}{2\sqrt{2}} \eqn{5.2.24}\\
+ &= i-\frac{1}{\sqrt{2}} \eqn{5.2.25}
+\end{align}
+and
+\begin{align}
+\frac{z_1}{z_2} &= \frac{(\sqrt{2}-1)+i(\sqrt{2}+1)}{\sqrt{2}(1+i)} \eqn{5.2.26}\\
+ &= \frac{[(\sqrt{2}-1)+i(\sqrt{2}+1)][1-i]}{2\sqrt{2}} \eqn{5.2.27}\\
+ &= 1+\frac{i}{\sqrt{2}}. \eqn{5.2.28}
+\end{align}
+
+\begin{problem}{5.2.2}
+Show that $z_2^2=i$.
+\end{problem}
+
+The following exercises should give you some more practice with the manipulation of complex numbers.
+
+\begin{problem}{5.2.3}
+Solve for $x$ and $y$ given
+\[
+\frac{2+3i}{6+7i}+\frac{2}{x+iy}=2+9i.
+\]
+\end{problem}
+
+% Source PDF 105
+\origpage{94}%
+\begin{problem}{5.2.4}
+Find the real part, imaginary part, modulus, complex conjugate, and inverse of the following numbers: (i) $\frac{2}{3+4i}$, (ii) $(3+4i)^2$, (iii) $\frac{3+4i}{3-4i}$, (iv) $\frac{1+\sqrt{2}i}{1-\sqrt{3}i}$, and (v) $\cos\theta+i\sin\theta$.
+\end{problem}
+
+\begin{problem}{5.2.5}
+Show that a polynomial with real coefficients has only real roots or complex roots that come in complex conjugate pairs.
+\end{problem}
+
+\begin{problem}{5.2.6}[Very Important]
+Prove algebraically that
+\begin{align}
+\lvert\Real z\rvert &\leq \lvert z\rvert \eqn{5.2.29}\\
+\lvert\Imag z\rvert &\leq \lvert z\rvert. \eqn{5.2.30}
+\end{align}
+\begin{gather}
+\lvert z_1+z_2\rvert^2=\lvert z_1\rvert^2+\lvert z_2\rvert^2+2\Real(z_1z_2^*) \eqn{5.2.31}\\[1ex]
+\lvert z_1+z_2\rvert\leq\lvert z_1\rvert+\lvert z_2\rvert \eqn{5.2.32}\\[1ex]
+\lvert z_1z_2\rvert=\lvert z_1\rvert\lvert z_2\rvert \eqn{5.2.33}
+\end{gather}
+\end{problem}
+
+\begin{problem}{5.2.7}[Important]
+Verify that the numbers $z_1$, $z_2$ from Eqn.~\er{5.2.21} respect Eqns.~\textup{(\ern{5.2.31}--\ern{5.2.33})}.
+\end{problem}
+\noindent Recall that all real numbers can be visualized as points on a line, called the $x$ axis. To visualize all complex numbers we introduce the \emph{complex plane} which is just the $x-y$ plane. The complex number $z=x+iy$ is labeled as shown in Fig.~\fr{5.1}. The conjugate is $z^*$. The significance of $r$ and $\theta$ will now be explained.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-01}
+  \figcaption{5.1}{The complex plane.}
+\end{figure}
+
+\section{Polar Form of Complex Numbers}\label{sec:5.3}
+We begin this section with a remarkable identity due to Euler:
+\begin{equation}
+e^{i\theta}=\cos\theta+i\sin\theta, \eqn{5.3.1}
+\end{equation}
+where we will choose $\theta$ to be real. To prove this identity, we must define what we mean by $e$ raised to a complex power $i\theta$. We define $e^{anything}$ to be the infinite power series associated with the exponential function $e^x$ with $x$ replaced by $anything$. Thus
+\begin{equation}
+e^{elephant}=\sum_{n=0}^{\infty}\frac{(elephant)^n}{n!} \eqn{5.3.2}
+\end{equation}
+% Source PDF 106
+\origpage{95}%
+which converges for any finite sized $elephant$.
+
+Turning to our problem, we expand the infinite series for the exponential and collect the real and imaginary parts as follows:
+\begin{align}
+e^{i\theta} &= \sum_{n=0}^{\infty}\frac{(i\theta)^n}{n!} \eqn{5.3.3}\\
+ &= \sum_{n=0}^{\infty}\frac{(-1)^n(\theta)^{2n}}{(2n)!}+i\sum_{n=0}^{\infty}\frac{(-1)^n(\theta)^{2n+1}}{(2n+1)!} \eqn{5.3.4}\\
+ &= \cos\theta+i\sin\theta \eqn{5.3.5}
+\end{align}
+where we have used the fact that $i^2=-1$, $i^3=-i$, $i^4=1$, and so on, as well as the infinite series that define the sine and cosine functions. (These expansions converge for all finite $\theta$, as shown before. The presence of $i$ does not in any way complicate the question of convergence since it either turns into a $\pm1$ or into $\pm i$.) Setting $\theta=\pi$ we obtain one of the most remarkable formulae in mathematics:
+\begin{equation}
+e^{i\pi}+1=0. \eqn{5.3.6}
+\end{equation}
+Who would have thought that $\pi$ which enters as the ratio of circumference to diameter, $e$, as the natural base for logarithms, $i$, as the fundamental imaginary unit and $0$ and $1$ (which we know all about from infancy) would all be tied together in any way, not to mention such a simple and compact way? I hope I never stumble into anything like this formula, for nothing I do after that in life would have any significance.
+
+Look at Fig.~\fr{5.1} of the complex plane and note that
+\begin{align}
+z &= x+iy \eqn{5.3.7}\\
+% Source PDF 107
+\origpage{96}%
+ &= r\left[\frac{x}{r}+i\frac{y}{r}\right] \eqn{5.3.8}\\
+ &= r\,[\cos\theta+i\sin\theta] \eqn{5.3.9}\\
+ &= re^{i\theta}. \eqn{5.3.10}
+\end{align}
+The last equation is called the \emph{polar form} of the complex number as compared to the \emph{cartesian form} we have been using so far. One refers to $\theta$ as the \emph{argument} or \emph{phase} of the number and $r$ as its modulus or absolute value. It is just as easy to visualize the number in the complex plane given the polar form as it was with the cartesian form. (As is true with polar coordinates in any context, $\theta$ is defined only modulo $2\pi$, that is to say adding $2\pi$ to it changes nothing. We can usually restrict it to the interval $[0-2\pi]$.) All manipulations we did before in the cartesian form can of course be carried out in polar form, though some become easier and some harder. Thus if
+\begin{align}
+z &= re^{i\theta}\ \text{then} \eqn{5.3.11}\\
+z^* &= re^{-i\theta} \eqn{5.3.12}\\
+zz^* &= r^2\quad(\lvert z\rvert=r) \eqn{5.3.13}\\
+\frac{1}{z} &= \frac{1}{r}e^{-i\theta} \eqn{5.3.14}\\
+z_1z_2 &= r_1r_2e^{i(\theta_1+\theta_2)}. \eqn{5.3.15}
+\end{align}
+(We are using the fact that the law of composition of exponents under a product works for complex exponents as well. Indeed this is built into the exponential function defined by the infinite series. You may check that this works to any given order even for imaginary arguments. In Chapter~\chr{6}, this will be proven more directly.) The last formula tells us how easy it is to multiply or divide two complex numbers in polar form:
+\begin{statement}
+To multiply two complex numbers, multiply their moduli and add their phases. To divide, divide by the modulus and subtract the phase of the denominator.
+\end{statement}
+
+On the other hand to add two complex numbers we have to go back to the cartesian form, add the components and revert to the polar form.
+
+Let us return to Eqn.~\er{5.2.21} and manipulate the numbers in polar form. First
+\begin{align}
+z_1 &= \frac{(\sqrt{2}-1)+i(\sqrt{2}+1)}{2} \eqn{5.3.16}\\
+ &= \sqrt{\frac{(\sqrt{2}-1)^2+(\sqrt{2}+1)^2}{4}}\exp\left[i\arctan\left[\frac{1+\sqrt{2}}{\sqrt{2}-1}\right]\right] \eqn{5.3.17}\\
+ &= \sqrt{\frac{3}{2}}e^{1.400i}. \eqn{5.3.18}
+\end{align}
+% Source PDF 108
+\origpage{97}%
+As for $z_2$,
+\begin{equation}
+z_2=\sqrt{\frac{1}{2}+\frac{1}{2}}e^{i\arctan 1}=e^{i\pi/4}=e^{.785i}. \eqn{5.3.19}
+\end{equation}
+
+Now it is easy to form the product and quotient
+\begin{align}
+z_1z_2 &= \sqrt{\frac{3}{2}}\cdot 1e^{(1.400+.785)i} \eqn{5.3.20}\\
+ &= \sqrt{\frac{3}{2}}e^{2.185i}=1.224\ (\cos 2.185+i\sin 2.185) \eqn{5.3.21}\\
+ &= -\frac{1}{\sqrt{2}}+i \eqn{5.3.22}\\
+\frac{z_1}{z_2} &= \sqrt{\frac{3}{2}}e^{(1.400-.785)i}=1.224\ (\cos .615+i\sin .615) \notag\\
+ &= 1+\frac{i}{\sqrt{2}} \eqn{5.3.23}
+\end{align}
+in agreement with the calculation done earlier in cartesian form.
+
+Complex numbers $z=re^{i\theta}$ with $r=1$ have $\lvert z\rvert=1$ and are called \emph{unimodular}. We may imagine them as lying on a circle of unit radius in the complex plane. Special points on this circle are
+\begin{align}
+\theta &= 0\ \ (1) \eqn{5.3.24}\\
+ &= \pi/2\ \ (i) \eqn{5.3.25}\\
+ &= \pi\ \ (-1) \eqn{5.3.26}\\
+ &= -\pi/2\ \ (-i). \eqn{5.3.27}
+\end{align}
+You are expected to know these points at all times.
+
+\begin{problem}{5.3.1}
+Verify the correctness of the above using Euler's formula.
+\end{problem}
+\noindent When we work with real numbers, we know that multiplication by a number, say $4$, rescales the given number by $4$. \emph{Multiplying a number in the complex plane by $re^{i\theta}$, rescales its length (or modulus) by $r$ and also rotates it counterclockwise by $\theta$.} Multiplying by a unimodular number simply rotates without any rescaling.
+
+\begin{problem}{5.3.2}
+For the following pairs of numbers, give their polar form, their complex conjugates, their moduli, product, the quotient $z_1/z_2$, and the complex conjugate of the quotient:
+\begin{gather*}
+z_1=\frac{1+i}{\sqrt{2}}\quad z_2=\sqrt{3}-i\\[1ex]
+z_1=\frac{3+4i}{3-4i}\quad z_2=\left[\frac{1+2i}{1-3i}\right]^2.
+\end{gather*}
+\end{problem}
+
+% Source PDF 109
+\origpage{98}%
+\begin{problem}{5.3.3}
+Express the sum of the following in \emph{polar form:}
+\[
+z_1=2e^{i\pi/4}\quad z_2=6e^{i\pi/3}.
+\]
+\end{problem}
+\noindent Recall from Euler's formula that for real $\theta$
+\begin{align}
+\cos\theta &= \Real e^{i\theta}=\frac{e^{i\theta}+e^{-i\theta}}{2} \eqn{5.3.28}\\
+\sin\theta &= \Imag e^{i\theta}=\frac{e^{i\theta}-e^{-i\theta}}{2i}. \eqn{5.3.29}
+\end{align}
+\emph{You should remember the above results at all times.}
+
+\begin{problem}{5.3.4}
+Check the following familiar trigonometric identities by expressing all functions in terms of exponentials: $\sin^2x+\cos^2x=1$, $\sin 2x=2\sin x\cos x$, $\cos 2x=\cos^2x-\sin^2x$.
+\end{problem}
+
+\begin{problem}{5.3.5}
+Consider the series
+\begin{equation}
+e^{i\theta}+e^{3i\theta}+\cdots+e^{(2n-1)i\theta}. \eqn{5.3.30}
+\end{equation}
+Sum this geometric series, take the real and imaginary parts of both sides and show that
+\[
+\cos\theta+\cos 3\theta+\cdots+\cos(2n-1)\theta=\frac{\sin 2n\theta}{2\sin\theta}
+\]
+and that a similar sum with sines adds up to $\sin^2n\theta/\sin\theta$.
+\end{problem}
+
+\begin{problem}{5.3.6}
+Consider \emph{De Moivre's Theorem}, which states that $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$. This follows from taking the $n$-th power of both sides of Euler's theorem. Find the formula for $\cos 4\theta$ and $\sin 4\theta$ is terms of $\cos\theta$ and $\sin\theta$. Given $e^{iA}e^{iB}=e^{i(A+B)}$ deduce $\cos(A+B)$ and $\sin(A+B)$.
+\end{problem}
+
+\section{An Application}\label{sec:5.4}
+We will now consider a situation where complex numbers not only help in solving the problem, but also appear as the \emph{natural} things to use. Consider the simple LCR electrical circuit shown in the left half of Fig.~\fr{5.2}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-02}
+  \figcaption{5.2}{The LCR circuit.}
+\end{figure}
+
+Our goal is to calculate the current $I(t)$ in the circuit at time $t$, given the applied voltage $V(t)$. Our strategy will be to first calculate the charge on the capacitor $Q(t)$, and then use
+\begin{equation}
+I(t)=\od{Q}{t}. \eqn{5.4.1}
+\end{equation}
+
+% Source PDF 110
+\origpage{99}%
+At any time, we may relate the charge $Q(t)$ to the voltage $V(t)$ in terms of the resistance $R$, inductance $L$ and capacitance $C$ as follows:
+\begin{equation}
+L\odd{Q}{t}+R\od{Q}{t}+\frac{Q}{C}=V(t). \eqn{5.4.2}
+\end{equation}
+This is called a \emph{differential equation}: it relates $Q$ and its derivatives to the applied voltage and we are to determine $Q$ using this information. Since we are not familiar with differential equations, we cannot take the problem head on. So will try to finesse the problem in stages.
+
+One problem we can solve at this point is when only $R$ is present. In that case the equation reduces to Ohm's Law for the current and gives
+\begin{equation}
+I(t)=\frac{V(t)}{R}. \eqn{5.4.3}
+\end{equation}
+In other words we have just an \emph{algebraic equation} for the current. Finding the response is just as easy as dividing $V$ by $R$.
+
+To proceed further, let us specialize to the case of considerable practical importance, where
+\begin{equation}
+V(t)=V_0\cos\omega t. \eqn{5.4.4}
+\end{equation}
+This form of voltage is interesting because many AC generators produce an output of essentially this form and because, as we shall see later, any periodic voltage can be written as a sum of periodic cosines and given the response to each term in the sum, the response to the total is the sum of the individual responses.
+
+As stated above, in the absence of $L$ and $C$ we know the answer:
+\begin{equation}
+I(t)=\frac{V_0}{R}\cos\omega t. \eqn{5.4.5}
+\end{equation}
+Thus the process of finding the current for a given applied voltage reduces to dividing by a number $R$, in particular the cosine voltage leads to a cosine current.
+
+\emph{Suppose only $L$ is present.} Then the equation tells to us find a function $Q(t)$ such that its second derivative is proportional to $\cos\omega t$. We can readily guess the answer, $Q(t)$ itself must be proportional to $\cos\omega t$. To find the constant of
+% Source PDF 111
+\origpage{100}%
+proportionality, we make an \emph{ansatz} $Q(t)=Q_0\cos\omega t$ and feed it into Eqn.~\er{5.4.2}. This gives
+\begin{equation}
+-\omega^2LQ_0\cos\omega t=V_0\cos\omega t. \eqn{5.4.6}
+\end{equation}
+Since $\cos\omega t$ is not identically zero, we can cancel it on both sides to find that
+\begin{equation}
+Q_0=\frac{V_0}{-\omega^2L} \eqn{5.4.7}
+\end{equation}
+which solves the problem. Notice how we converted the differential equation \er{5.4.2} to an algebraic equation \er{5.4.7} by making the right \emph{ansatz}. This will be our general strategy. (This idea of making an educated guess or \emph{ansatz} with some parameters in it, feeding it into the equation and determining the parameters is a very useful one. We shall use it here and in later chapters.)
+
+If we have just the capacitor, the equation for $Q$ is again algebraic and we can solve for $Q_0$.
+
+We can go a step further and solve the problem with both $L$ and $C$ since the \emph{ansatz} of a cosine for the charge would work, with an amplitude determined by the equation to be
+\begin{equation}
+Q_0=\frac{V_0}{-\omega^2L+1/C}. \eqn{5.4.8}
+\end{equation}
+
+\begin{problem}{5.4.1}
+Verify the preceding equation.
+\end{problem}
+\noindent The problem when all three elements are present is that neither a cosine (nor sine) \emph{ansatz} will work. That is to say, neither function gives a cosine when differentiated once, twice, or zero times.
+
+Suppose however that the applied voltage is an exponential. We can then find an \emph{ansatz} that is also exponential and tune its coefficient as dictated by the equation. \emph{This is because the exponential remains an exponential when differentiated any number of times.} But the exponential will either grow or decay indefinitely with time and such problems are not of much interest. Consider now a \emph{complex} exponential $e^{i\omega t}$. From Euler's formula we know that its real and imaginary parts execute bounded oscillations. Indeed its real part is just the cosine we want. But what shall we do with the imaginary part which inevitably comes along? We deal with this problem as follows.
+
+If we examine Eqn.~\er{5.4.2} we see that it is \emph{linear}. This means that if $Q_1$ is produced by $V_1$ and $Q_2$ by $V_2$, then the linear combination $aV_1+bV_2$ will produce a response which is given by the same linear combination of charges, $aQ_1+bQ_2$. This is called the \emph{superposition principle}.
+
+\begin{problem}{5.4.2}[Important]
+Verify this by writing down two equations, one for $Q_1,V_1$ and the other for $Q_2,V_2$ and forming the appropriate linear combinations.
+\end{problem}
+\noindent Let us now apply this logic to $V_1=V_0\cos\omega t$, $V_2=V_0\sin\omega t$, $a=1$ and $b=i$. Thus the total applied voltage is $V=V_1+iV_2=V_0e^{i\omega t}$. If we find the total
+% Source PDF 112
+\origpage{101}%
+$Q=Q_1+iQ_2$ due to this, the real part of the answer, $Q_1$ is attributable to the real part of the voltage since we know a real voltage will produce a real current and a purely imaginary voltage will produce a purely imaginary current. But the real part of the voltage is precisely the one we began with, $V_0\cos\omega t$. Thus what we must do is
+\begin{itemize}
+\item Apply the voltage $V_0e^{i\omega t}$.
+\item Find the response.
+\item Take the real part of the answer.
+\end{itemize}
+\noindent Let us now feed the \emph{ansatz}
+\begin{equation}
+Q(t)=Q_0e^{i\omega t} \eqn{5.4.9}
+\end{equation}
+into Eqn.~\er{5.4.2} with $V(t)=V_0e^{i\omega t}$ to obtain (upon canceling the exponential function on both sides),
+\begin{equation}
+(-\omega^2L+i\omega R+1/C)Q_0=V_0 \eqn{5.4.10}
+\end{equation}
+the solution to which is
+\begin{align}
+Q_0 &= \frac{V_0}{(-\omega^2L+i\omega R+1/C)}, \eqn{5.4.11}\\
+Q(t) &= \frac{V_0e^{i\omega t}}{(-\omega^2L+i\omega R+1/C)}. \eqn{5.4.12}
+\end{align}
+
+The current is now given by differentiation:
+\begin{align}
+I(t) &= I_0e^{i\omega t}=\frac{V_0e^{i\omega t}}{(i\omega L+R+1/(i\omega C))} \eqn{5.4.13}\\
+ &\equiv \frac{V_0e^{i\omega t}}{Z} \eqn{5.4.14}
+\end{align}
+
+which defines the \emph{impedance $Z$}. The current in the original problem is then
+\begin{equation}
+I(t)=\Real\left[\frac{V_0}{Z}e^{i\omega t}\right]. \eqn{5.4.15}
+\end{equation}
+Let us analyze this result a bit. Let us assume without loss of generality that $V_0$ is real.\fn{If $V_0$ has a phase $\psi$, it will simply change the real part of $V(t)$ from $V_0\cos\omega t$ to $V_0\cos(\omega t+\psi)$. We can reset the zero of our clock so as to eliminate this phase. What we are looking for is the phase \emph{difference} between the applied voltage and current, which cannot be altered by any such resetting of clocks.} As for $Z$, it is generally complex:
+\begin{align}
+Z &= (i\omega L+R+1/(i\omega C)) \eqn{5.4.16}\\
+% Source PDF 113
+\origpage{102}%
+ &= \lvert Z\rvert e^{i\phi}\quad\text{where} \eqn{5.4.17}\\
+\lvert Z\rvert &= \sqrt{R^2+(\omega L-1/\omega C)^2} \eqn{5.4.18}\\
+\tan\phi &= \frac{(\omega L-1/\omega C)}{R}. \eqn{5.4.19}
+\end{align}
+Thus
+\begin{align}
+I_0 &= \frac{V_0}{Z} \eqn{5.4.20}\\
+ &= \frac{V_0}{\lvert Z\rvert}e^{-i\phi}\ \text{so that} \eqn{5.4.21}\\
+I(t) &= \Real\left[\frac{V_0}{\lvert Z\rvert}e^{i(\omega t-\phi)}\right] \eqn{5.4.22}\\
+ &= \frac{V_0}{\lvert Z\rvert}\cos(\omega t-\phi). \eqn{5.4.23}
+\end{align}
+
+Let us observe several things. First, we have managed to solve a differential equation by reducing it to just an algebraic equation \er{5.4.20} by the use of complex numbers: the current (in amplitude) is given by the voltage (in amplitude) divided by the impedance. This is just like Ohm's law for a purely resistive circuit.
+
+Next we note that the final current is neither $\cos\omega t$ nor $\sin\omega t$, it is $\cos(\omega t-\phi)$, which is a linear combination of cosine and sine. We say that the current here lags the voltage in phase by $\phi$ with respect to the applied voltage. (This is assuming $\phi$ is positive; if not, we say it leads by $\phi$.) This is why we could not get away with any simple \emph{ansatz}. Now it is clear in hindsight that an \emph{ansatz} with a lagging or leading cosine would do the trick. So who needs complex numbers? There are several answers to this.
+
+First note that unlike in a problem with just a resistor, where the current is in phase with the voltage and related to it by a single proportionality factor $R$, in the general case, it is shifted in phase as well. Thus we need two pieces of information to go from the applied voltage to the current it produces. Why not store them as a pair of real numbers? \emph{We can, but note that in the present treatment, the information is very naturally stored in one complex number $Z$, which relates the amplitude of the current to that of the voltage by a natural generalization of Ohm's law, Eqn.~\er{5.4.20}.} We have seen earlier that multiplying (or dividing) a given number by another complex number has the twin effect of changing the magnitude of the former as well as rotating it in the complex plane. \emph{But this is exactly what we want to do in going from the voltage to the current.} Again one can ask why we do not store the two pieces of information as a vector in two dimensions. The problem is that there is no natural way to define division by a vector. Thus even though complex numbers add like vectors in two dimensions, they behave more like real numbers in that they can be divided by each other.
+
+For the diehards who will not give up real numbers, here is an example of a more complicated circuit, shown in the right half of Fig.~\fr{5.2}. Try guessing the
+% Source PDF 114
+\origpage{103}%
+current in this problem using just real numbers! But with complex numbers, where the generalized Ohm's law works, we have the familiar result for adding resistances in parallel generalized as follows: the total impedance for this circuit is
+\begin{equation}
+\frac{1}{Z}=\frac{1}{Z_1}+\frac{1}{Z_2} \eqn{5.4.24}
+\end{equation}
+
+\begin{problem}{5.4.3}
+Provide the arguments to validate the above equation. As a warm up, do the problem with two impedances in series.
+\end{problem}
+
+\begin{problem}{5.4.4}
+Consider an LCR circuit with $R=1$, $L=.02$ and $C=.001$ with an applied voltage $V(t)=100\cos 200t$. What is the impedance of this circuit in cartesian and polar form? What is the amplitude of the current? By how much does the current lag or lead the voltage? If we can vary the frequency, at what value will the current have the largest amplitude? This is called \emph{resonance.}
+\end{problem}
+
+\begin{problem}{5.4.5}
+If $Z_1=3+4i$ and $Z_2=1+i$, in the parallel circuit, what is the net impedance?
+\end{problem}
+
+\begin{problem}{5.4.6}
+Consider a circuit in which $L$, $C$ and $R$ are connected in parallel to a voltage source at frequency $\omega$. What is the impedance?
+\end{problem}
+
+\begin{fineprint}
+\finehead{Transients}
+Now for a technical point. The solutions $Q(t)$ and $I(t)$ that we found are not the most general solutions; it is possible to add to them extra functions of time, called \emph{transients}, and still satisfy the circuit equation. This will now be explained.
+
+Suppose you are asked to solve the equation
+\begin{equation}
+\odd{y}{x}=2 \eqn{5.4.25}
+\end{equation}
+and come up with the solution $y=x^2$. You know that while this is \emph{a} solution, it is not unique: we can add to it the function $y_c(x)=Ax+B$ where $A$ and $B$ are arbitrary. This is because the derivatives on the left-hand-side of the above equation kill this extra piece, called the \emph{complementary function}.
+
+In the same way, we can add to our solution for $Q(t)$ any function $Q_c(t)$ that obeys
+\begin{equation}
+L\odd{Q_c}{t}+R\od{Q_c}{t}+\frac{Q_c}{C}=0 \eqn{5.4.26}
+\end{equation}
+and still have a solution. Equivalently we can say that the applied voltage is $V(t)=V_0e^{i\omega t}=V_0e^{i\omega t}+0$, and by the superposition principle, $Q_c$, the response to $0$, must be added to the $Q$ we got earlier. We shall refer to the latter as the \emph{particular solution} $Q_p(t)$. Thus the full solution is
+\begin{equation}
+Q(t)=Q_p(t)+Q_c(t). \eqn{5.4.27}
+\end{equation}
+
+The physical origin of $Q_c$, the response to zero applied voltage, is easy to understand. Suppose we remove the external voltage, charge up the capacitor, and close the circuit. The charge will rush from one plate to the other to render them both at the same potential. But when this is done, the inductance, which does not like changes in current, will not let the current die down, it will keep
+% Source PDF 115
+\origpage{104}%
+it flowing until the capacitor gets charged the other way. The charge and current continue to slosh back and forth. They will however decay exponentially in amplitude since the resistor is dissipating the energy and we started out with a fixed amount of stored energy in the capacitor. The precise form of decay will be discussed in Chapter~\chr{10}.
+
+In circuit terminology, the complementary and particular solutions are called the \emph{transient and steady state} responses since in the long run, only the response to the applied voltage will survive, the transients having died down to exponentially small values.
+
+All of this has a mechanical counterpart. Suppose we have a mass $m$ coupled to a spring of force constant $k$, subject to a frictional force $-\gamma\od{x}{t}$ and an external force $F(t)$. The equation of motion
+\begin{equation}
+m\odd{x}{t}+\gamma\od{x}{t}+kx=F(t) \eqn{5.4.28}
+\end{equation}
+is identical in form to the one for $Q(t)$ and differs only in the change of labels which do not affect the mathematics in any way:
+\begin{align}
+x &\leftrightarrow Q \eqn{5.4.29}\\
+F &\leftrightarrow V \eqn{5.4.30}\\
+m &\leftrightarrow L \eqn{5.4.31}\\
+\gamma &\leftrightarrow R \eqn{5.4.32}\\
+k &\leftrightarrow 1/C. \eqn{5.4.33}
+\end{align}
+
+The transient response here corresponds to free oscillations of the system in the absence of any applied force, say the response we get when we pull the spring and release it.
+
+In both the mechanical and electrical problems, the transient will contain two free parameters. They will be determined by the conditions at some time, say $t=0$. In the mechanical example these conditions will describe the position and velocity of the mass. Since Newton's Law only fixes the acceleration in terms of the applied forces, these parameters are not restricted.
+\end{fineprint}
+
+\begin{problem}{5.4.7}
+Find the charge $Q(t)$ when $L=.5$, $R=6$ and $C=.02$ are connected in series with a voltage $V(t)=240\sin 10t$. You are given both $I$ and $Q$ vanish at $t=0$.
+\end{problem}
+
+\section{Summary}\label{sec:5.5}
+Here are the highlights.
+\begin{itemize}
+\item If
+\[
+z=x+iy,
+\]
+then $x$ is the real part or $\Real z$, $y$ is the imaginary part or $\Imag z$. This is the cartesian form of $z$.
+\item The polar form is
+\[
+z=x+iy=re^{i\theta}\quad r=\sqrt{x^2+y^2},\ \tan\theta=y/x,
+\]
+% Source PDF 116
+\origpage{105}%
+where we have used Euler's identity:
+\[
+e^{i\theta}=\cos\theta+i\sin\theta.
+\]
+One calls $r$ the modulus and $\theta$ the phase or argument of $z$.
+\item From Euler's theorem, by taking real and imaginary parts, we find
+\[
+\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2}\qquad\qquad\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}
+\]
+\textbf{Forget these and you are doomed.}
+\item The complex conjugate is
+\[
+z^*=x-iy=re^{-i\theta}.
+\]
+\item The modulus squared is given by
+\[
+\lvert z\rvert^2=x^2+y^2=zz^*
+\]
+\item Some very useful relations and inequalities to remember:
+\begin{gather*}
+\lvert\Real z\rvert\leq\lvert z\rvert\qquad\qquad\qquad \lvert\Imag z\rvert\leq\lvert z\rvert.\\
+\lvert z_1+z_2\rvert^2=\lvert z_1\rvert^2+\lvert z_2\rvert^2+2\Real(z_1z_2^*)\\
+\lvert z_1+z_2\rvert\leq\lvert z_1\rvert+\lvert z_2\rvert\qquad\qquad\qquad \lvert z_1z_2\rvert=\lvert z_1\rvert\lvert z_2\rvert\\
+(z_1z_2)^*=z_1^*z_2^*\\
+\frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}.
+\end{gather*}
+\end{itemize}
+

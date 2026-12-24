@@ -1,0 +1,772 @@
+% R. Shankar, Basic Training in Mathematics (1995)
+% Chapter 2 (printed pp. 33-49, scanned PDF pp. 45-61)
+% Source PDF 45
+\chapter{Integral Calculus}\label{ch:2}
+\origpage{33}%
+\section{Basics of Integration}\label{sec:2.1}
+We have so far focused on the question of finding the derivative of a \emph{given} function
+$f(x)$. We are familiar with the constructive procedure for finding this derivative:
+change $x$ by some amount $\Delta x$, calculate the change in the function, take the ratio
+of the two changes, and so on.
+
+Often one faces the reverse question: \emph{find the function given its derivative.}
+For example in the case of a falling rock, one is given the acceleration $a$ due to
+gravity, and one wants the velocity $v(t)$. Once the velocity is found, one wants to
+do this again, to obtain the position $x(t)$. Let us consider this problem in general,
+using the symbol $F(x)$ to denote the function which is to be determined, given
+that its derivative is $f(x)$. (As far as possible, we will use upper and lower case
+symbols to denote a function and its derivative. Occasionally we will have to bow
+to tradition as in the case of velocity and position.)
+
+Let us now analyze this reverse problem, called the problem of \emph{integration.}
+We are to find $F(x)$ given its rate of change $f(x)$. This is like saying: I have been
+putting \$50 a month in the bank for the last 5 years, how much money is in my
+account? The answer cannot be given, unless I reveal how much I started with.
+Similarly, if I tell you a car has been moving at a velocity of 50 mph for six hours
+and ask you where it is now, you will want to know where it was at the beginning
+of the six hour trip. The initial bank balance and initial car position are examples
+of \emph{initial conditions.} Thus in the general problem too, we must specify not only a
+rate of change, but also $F(x_0)$, the value of $F(x)$ at some $x=x_0$. Given this, we
+can proceed as follows to find $F(x)$. Take first the simple case when the function
+has a steady rate of change, i.e., if $f(x)=f$ is a constant. Clearly
+\begin{equation}
+F(x)=F(x_0)+(x-x_0)f. \eqn{2.1.1}
+\end{equation}
+Now for the general case where $f(x)$ varies from point to point, depicted in Fig.~\fr{2.1}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-01}
+  \figcaption{2.1}{Graphical integration of $f(x)$. The definite integral is given by the limit in which the
+  number of intervals goes to infinity, and equals the area under the function between the lower and upper
+  limits $x_0$ and $x$.}
+\end{figure}
+
+To deal with the varying $f(x)$, we divide the interval $x-x_0$ into $N$ tiny parts
+of width $\Delta x=(x-x_0)/N$. Within any one of these tiny intervals numbered $i$ and
+% Source PDF 46
+\origpage{34}%
+starting at $x=x_i$, we see that $x\simeq x_i$, and the function $f$ is essentially constant,
+i.e., $f\simeq f(x_i)$, and the change in $F$ is approximately $\Delta F\simeq f(x_i)\Delta x$. Adding all
+these changes we get
+\begin{equation}
+F(x)\simeq F(x_0)+\sum_{i=1}^{N}f(x_i)\Delta x, \eqn{2.1.2}
+\end{equation}
+where we use the $\simeq$ symbol to reflect the fact that we are making an approximation
+within each segment by treating $f$ as a constant. However if we let $N\to\infty$ these
+errors vanish and we obtain
+\begin{equation}
+F(x)=F(x_0)+\int_{x_0}^{x}f(x)\,dx, \eqn{2.1.3}
+\end{equation}
+where by definition
+\begin{equation}
+\int_{x_0}^{x}f(x)\,dx=\lim_{N\to\infty}\sum_{i=1}^{N}f(x_i)\Delta x. \eqn{2.1.4}
+\end{equation}
+One refers to $\int_{x_0}^{x}f(x)\,dx$ as the \emph{definite integral} of the \emph{integrand} $f$ with respect to
+the \emph{integration variable} $x$, between the \emph{lower limit} $x_0$ and \emph{upper limit} $x$. If you
+look at Fig.~\fr{2.1} you will see that each term $f(x_i)\Delta x$ in the sum on the right-hand
+side of the above equation stands for the area of a rectangle of base $\Delta x$ and height
+% Source PDF 47
+\origpage{35}%
+$f(x_i)$, shown by the shaded region on the left. At any large but finite $N$, these
+areas approximate, but do not exactly equal, the area under the function between
+$x_0$ and $x$. For example in the one highlighted segment named $i$, the height of the
+function at the left end of the segment, $f(x_i)$, is greater than in the rest of the
+segment and the area of the rectangle is larger than the area under the curve. The
+opposite could easily have happened had the function been on the rise. \emph{However in
+the limit $N\to\infty$, the sum becomes the definite integral as well as the area under
+the graph between $x_0$ and $x$.}\fn{We have assumed $f$ is everywhere positive. If $f<0$, the
+contribution to the area will be negative. Thus if $f(x)=\sin x$, and we measure the area from
+$x_0=0$, it will rise until $x=\pi$ (reaching a value of 2) and then start dropping as $\sin x$ turns
+negative. At the end of a full period ($x=2\pi$) it will return to zero.}
+
+\begin{fineprint}
+\finehead{Digression on the limit $N\to\infty$}
+The limit $N\to\infty$, in which the number of intervals goes to infinity, must be analyzed carefully,
+but I will not do so here, referring you to books on calculus. Instead a few points will be raised and
+briefly treated. First let us understand how it is that as we let $N\to\infty$, we get a finite limit. Say we
+send $N\to\infty$ by doubling it sequentially. Each time we double $N$, by subdividing each interval into
+two, we double the number of terms in the sum, but the contribution from each is roughly halved
+since $\Delta x$ gets halved, while $f(x_i)$ is essentially same in each of the two segments that evolved from
+one parent. Thus the decrease in the segment width (going down as $1/N$) is precisely offset by the
+increase in the number of segments (growing as $N$) and a finite limit emerges. Next, how about the
+fact that in each segment we treated $f$ as a constant, when in fact it varies? In other words, was it all
+right to evaluate $f$ at the left end of each segment, which led to an error in the area (overestimate,
+in the case of our particular function)? While it is true that as we increase $N$, the segments get
+narrower, and the error committed in each segment from treating the function as a constant indeed
+decreases; it is also true that the number of segments is growing without limit and the sum of these
+errors could end up being finite. After all, as we reduce the segment size, the contribution from
+each segment also goes to zero, but we do not drop these, since there are enough of them to build
+up the area under the graph. However the error due to the variation of $f$ within each segment is
+not of this type, and does indeed become negligible for the following (simplified) reason. Consider
+two sums, both approximations to the area, one where we take $f$ at the left end of each segment
+(as we did) and one where we take $f$ at the right end of each segment, where $x=x_i+\Delta x$. Even
+though $f$ is not a constant, we assume it is smooth enough for us to say that (for small $\Delta x$)
+\begin{equation}
+f(x_i+\Delta x)\simeq f(x_i)+\od{f}{x}\Delta x. \eqn{2.1.5}
+\end{equation}
+The \emph{difference} between the two sums is given by $\od{f}{x}(\Delta x)^2$ \emph{per segment.} The sum of these differences
+over the $N$ segments will vanish as $N\to\infty$ (provided the function is not pathological), \emph{because
+there are $N$ terms in the sum, and each term is of order $(\Delta x)^2\propto 1/N^2$.} Equivalently, look at the
+shaded rectangle in Fig.~\fr{2.1} at the point $x_i$ and note that whereas the area of the rectangle goes
+as $f(x_i)\Delta x$, the excess at the top is shaped like an inverted right triangle of base $\Delta x$ and height
+$|\Delta f=\od{f}{x}\Delta x|$. Thus although the contribution of the segment and the error are both infinitesimal,
+the latter is an infinitesimal of second order and adds up to nothing even when summed over $N$
+segments as $N\to\infty$.\fn{For yet another version of the argument, notice that since the right edge of each
+sector is the same as the left edge of the next one, the two schemes involve the same sums except at the
+end points, whose contribution is therefore of order $\Delta x$.}
+
+Although we considered two specific schemes which evaluated $f$ at the end points of each
+segment, similar arguments easily show that in general the limit of the sum is the same no matter
+where in each segment we evaluate the function.
+\end{fineprint}
+
+% Source PDF 48
+\origpage{36}%
+\emph{So the problem of finding the function given its derivative reduces to finding
+the area under its derivative between $x_0$ and $x$ (which gives the change in $F$) and
+adding on the initial value $F(x_0)$.}
+
+How is the area to be evaluated? There two ways.
+
+The \emph{numerical or graphical way} is to simply plot $f$ on some graph paper and
+count the squares. (The size of the squares will be determined by the accuracy
+sought). Thus for example, the distance covered by a car traveling at some variable
+velocity $v(t)$ between times $t_0$ and $t$ is given by plotting the velocity and measuring
+the area under it between the times $t_0$ and $t$. If we add to this the initial position,
+we get the position at time $t$. The graphical method is a constructive method,
+where we can follow an algorithm. It is essentially what computers often use to
+\emph{numerically} evaluate any integral. Of course they cannot send $N\to\infty$ but can
+make it large enough to reach a point where further increase in $N$ makes changes
+that are less then some preassigned measure of accuracy. Defined this way, the
+graphical method works for any function you can draw on graph paper. However,
+it does not promise exact answers, just answers good to some preassigned accuracy.
+
+In the \emph{analytical} way, one focuses on the \emph{functional form} of the answer. For
+example in the case of a rock falling under a constant acceleration $a$, the increase in
+velocity over a time $t$, $v(t)-v(0)$, is given by the area of a rectangle of height $a$ and
+width $t$. While this area can be numerically determined by counting squares in the
+graphical scheme, it can also be given analytically by the expression $v(t)-v(0)=at$.
+Or consider a particle moving at a velocity $v(t)=at$. The distance it travels
+between $t=0$ and $t=t$ is the area under the straight line $v(t)=at$ between
+these limits. Again we don't need to count squares for this, we know the area of
+this triangle of base $t$ and height $at$ is $at^2/2$, so that $x(t)-x(0)=at^2/2$. \emph{In
+other words, the area under the curve is itself a function of the upper limit and
+we are writing down its functional form.} The answers are exact and also solve the
+problem once and for all, i.e., for all $t$. In other words, for each given $t$, we do not
+draw a new triangle, we simply evaluate $at^2/2$ for the given value of $t$. This is
+what we would like to do in general. But the strategy is not to appeal to areas of
+well-known figures (like rectangles and triangles) since we will quickly run into
+not-so-well-known shapes, but the following.
+
+Let us consider
+\begin{equation}
+\int_{x_0}^{x}f(x)\,dx \eqn{2.1.6}
+\end{equation}
+as a function of the upper limit $x$, holding the lower limit fixed. We know that
+when $x=x_0$ this function vanishes. Next we ask how the function grows with
+increasing $x$. To this end we change the upper limit by $\Delta x$. We see from Fig~\fr{2.1}
+(shaded rectangle at the right) that the integral changes by $f(x)\Delta x$ (plus higher
+order terms.) Thus the rate of change of the integral is simply $f(x)$. This is not
+surprising since that is how we cooked up the integral in the first place! (We are
+simply running our analysis backwards.)
+
+% Source PDF 49
+\origpage{37}%
+Let us suppose we can somehow come up with a function $\bar{F}(x)$, called an
+\emph{integral of $f$},\fn{Sometimes this is called the \emph{primitive} or \emph{antiderivative} of $f$.}
+which is \emph{any} function whose derivative is also $f(x)$. We cannot yet
+say $\bar{F}(x)$ equals the area integral just because the two have the same derivative:
+they could differ by a constant. So let us write
+\begin{equation}
+\int_{x_0}^{x}f(x)\,dx=\bar{F}(x)+c \eqn{2.1.7}
+\end{equation}
+where the constant $c$ is to be determined. We do so by requiring that when $x=x_0$,
+both sides vanish:
+\begin{align}
+\int_{x_0}^{x_0}f(x)\,dx=0 &= \bar{F}(x_0)+c \eqn{2.1.8}\\
+c &= -\bar{F}(x_0) \eqn{2.1.9}\\
+\int_{x_0}^{x}f(x)\,dx &= \bar{F}(x)-\bar{F}(x_0). \eqn{2.1.10}
+\end{align}
+
+We have thus manufactured a function which grows at the rate $f(x)$ and
+vanishes at $x_0$. It must therefore equal the definite integral from $x_0$ to $x$.
+
+Let us consider as an example the case $f(x)=x^2$, $x_0=1$, $x=3$, i.e., we
+are looking for the area under the graph $f(x)=x^2$ between the points 1 and 3. It
+is clear that $\bar{F}(x)=x^3/3$ is an integral since $D\bar{F}(x)=f(x)=x^2$. So the area is
+given by
+\begin{equation}
+\int_1^3 f(x)\,dx=\left.\frac{x^3}{3}\right|_3-\left.\frac{x^3}{3}\right|_1=\frac{3^3}{3}-\frac{1^3}{3}. \eqn{2.1.11}
+\end{equation}
+where $f(x)|_a$ means $f(x)$ evaluated at $x=a$.
+
+There is a problem now since there is more than one choice for the integral of
+$f$. What if we had used $\bar{\bar{F}}(x)=x^3/3+17$ which also has the same derivative?
+Nothing changes:
+\begin{align*}
+\int_1^3 f(x)\,dx &= \left.\left(\frac{x^3}{3}+17\right)\right|_3-\left.\left(\frac{x^3}{3}+17\right)\right|_1\\
+ &= \left(\frac{3^3}{3}+17\right)-\left(\frac{1^3}{3}+17\right)=\frac{3^3}{3}-\frac{1^3}{3}.
+\end{align*}
+
+In other words, the constant that distinguishes one integral from another drops
+out in the formula for the definite integral, which represents the definite area enclosed
+between the prescribed limits.\ednote{The book has no equation (2.1.12); the display above is printed
+without a number.}
+
+Thus:
+\begin{statement}
+To find a definite integral, which denotes the area under a function $f(x)$
+between two end points, we take any integral $\bar{F}(x)$, or $\bar{\bar{F}}$, etc., and find its difference
+between these points.
+\end{statement}
+
+% Source PDF 50
+\origpage{38}%
+Often the end points are denoted by $x_1$ and $x_2$ in which case
+\begin{equation}
+\int_{x_1}^{x_2}f(x)\,dx=\bar{F}(x_2)-\bar{F}(x_1)\equiv\bar{F}(x)|_{x_1}^{x_2}=\bar{\bar{F}}(x)|_{x_1}^{x_2}\cdots \eqn{2.1.13}
+\end{equation}
+
+Consider the area under $f$ between $x_0$ and $x$. This too is one member of the
+family of integrals of $f$ with the special property that it vanishes when $x=x_0$.
+It can be related to any other member of the family $\bar{F}(x)$, which does not vanish
+at $x=x_0$, through the difference $\bar{F}(x)-\bar{F}(x_0)$. This result can be understood
+algebraically: the above difference has the twin properties of having the right $x$-derivative
+$(f(x))$ as well as vanishing at $x=x_0$. While the two terms in the
+difference will vary as we change from one member of the family to another, the
+difference will not.
+
+It is sometimes, but not always, possible to associate an area with every
+integral. Thus if $f(x)=x^2$, then $\bar{F}(x)=x^3/3$ stands for the area from the origin
+to the point $x$. We know the area is counted from $x_0=0$ since $\bar{F}(x=0)=0$. On
+the other hand $\bar{\bar{F}}(x)=x^3/3-1/3$ stands for the area reckoned from the lower
+limit $x_0=1$ since it vanishes when $x=1$. Consider however $f(x)=\sin x$. The
+function $\bar{F}(x)=-\cos x+97$ certainly obeys $D\bar{F}(x)=\sin x$, but it cannot stand
+for the area under the sine function from any point $x_0$ to $x$ since the area under this
+oscillating function is bounded by 2. In those cases where the area interpretation
+is possible, we can understand Eqn.~\er{2.1.13} as follows. The function $\bar{F}(x)$ equals
+the area from some point to the point $x$, while $\bar{F}(x_0)$ equals the area from the
+\emph{same} point to the point $x_0$. (Imagine the case where the initial point is to the left
+of $x_0$ which is to the left of $x$.) Thus their difference is the area between $x_0$ and
+$x$. As we go from $\bar{F}$ to $\bar{\bar{F}}$ (assuming the latter also admits an area interpretation)
+we merely change the lower limit from which the area is measured.
+
+Let us summarize where we stand in our quest for the function $F(x)$ with a
+known derivative $f(x)$ and initial value $F(x_0)$ at $x_0$. We have found
+\begin{align}
+F(x)-F(x_0) &= \int_{x_0}^{x}f(x)\,dx \eqn{2.1.14}\\
+ &= \bar{F}(x)|_{x_0}^{x} \eqn{2.1.15}\\
+ &= \bar{\bar{F}}(x)|_{x_0}^{x}\cdots \eqn{2.1.16}
+\end{align}
+
+At the left we have $F(x)-F(x_0)$, the change in the function we were interested
+in, over the interval $x_0$ to $x$, with a rate of change $f(x)$.
+
+This is then expressed as the definite integral over the same interval. This
+was clearly progress, since we have identified the definite integral with the area
+under $f$ between these limits and we have the choice of computing it numerically.
+
+The subsequent equations relate the definite integral to the difference of \emph{any}
+integral of $f(x)$, $\bar{F}(x)$, $\bar{\bar{F}}$ etc., between these limits. This seems to be a wonderful
+result since it gives exact results in analytical form. But the catch is of course that
+% Source PDF 51
+\origpage{39}%
+the only way to find these integrals is to guess the answer given the derivative is
+$f(x)$. But that is the problem we started with! All we seem to have learned is
+that our original function $F$ is a member of the family of functions with $f$ as their
+derivative and that the change in $F$ is the change in any other member, since the
+constant that differentiates them drops out.
+
+All this is correct. The analytical scheme does indeed tell us to guess the
+solution. How can we even call it a scheme? Suppose I told you that in addition to
+the high school formula $(-(b/2a)\pm\sqrt{b^2-4ac}/2a)$ I have found another way to
+find the roots of a quadratic equation $ax^2+bx+c=0$: guess the answer and see
+if it satisfies the equation. You will laugh. But guessing the integral of a function
+is not in the same league, as we will see.
+
+First, the guessing is not totally wild. In the example considered, $f(x)=x^2$,
+it went as follows. We knew that each time we took a derivative of a power of $x$
+we would pull down the exponent and reduce the power by one. So to end up with
+$x^2$, we had to start with $\bar{F}=Ax^3$, where $A$ is a constant to be fixed. Upon taking
+the derivative, we get $3Ax^2$. Setting this equal to $x^2$, we fix $A=1/3$ and obtain
+$\bar{F}(x)=x^3/3$. We can similarly guess that
+\begin{equation}
+f(x)=x^n\leftrightarrow\bar{F}(x)=\frac{x^{n+1}}{n+1}+c, \eqn{2.1.17}
+\end{equation}
+where $c$ is any constant. Indeed, every time we take a derivative, we also learn
+about an integral by running the calculation backwards. Thus for example, knowing
+that $D\sin x=\cos x$, we can conclude that
+\begin{equation}
+f(x)=\cos x\leftrightarrow\bar{F}(x)=\sin x+c. \eqn{2.1.18}
+\end{equation}
+People have been taking derivatives and keeping records for a long time. Now you
+can benefit from all this accumulated wisdom, by buying yourself what are called
+Tables of Integrals, which contain an assortment of such results. Since the guessing
+game has been going on for centuries, these Tables are quite fat and most sensible
+people have a copy at home and one at work. The two integrals given above will
+however be listed as follows in the Tables:
+\begin{align}
+\int x^n\,dx &= \frac{x^{n+1}}{n+1}+c \eqn{2.1.19}\\
+\int \cos x\,dx &= \sin x+c \eqn{2.1.20}
+\end{align}
+Notice several things. First no limits are shown. The upper limit is understood to
+be $x$ and the lower limit is left unspecified, as is the constant $c$. Often one does
+not bother to write the $c$ on the right-hand side. One refers to $\frac{x^{n+1}}{n+1}+c$, with $c$
+unspecified, as an \emph{indefinite integral} of $x^n$. Clearly we can't associate with it a
+numerical value or a geometrical area. What counts here is the functional form
+% Source PDF 52
+\origpage{40}%
+or $x$-dependence which ensures (independent of $c$) that the derivative is $f(x)$. If
+however we want an enclosed area, it is easy to get it by evaluating the difference
+of the indefinite integral between the end points (wherein the unknown constant
+drops out.)
+
+One does not also use different symbols $\bar{F}$, $\bar{\bar{F}}$ for different integrals of $f$. In
+speaking of any one member one simply refers to it as $F(x)$. Thus one writes
+\begin{equation}
+\int_{x_1}^{x_2}f(x)\,dx=F(x)|_{x_1}^{x_2}, \eqn{2.1.21}
+\end{equation}
+where $F$ is any integral of $f$.
+
+To make sure you have understood all the ideas, let us work out a simple
+example. A function $F(x)$ is changing at a rate $f(x)=x^2$. It has the value 12 at
+$x=1$. What is its value at $x=3$? What is its value at some general $x$? As for
+the first question, we write
+\begin{equation}
+F(3)=F(1)+\int_1^3x^2\,dx=12+\left.\frac{x^3}{3}\right|_1^3=12+[3^3/3-1^3/3]=12+\frac{26}{3}, \eqn{2.1.22}
+\end{equation}
+where we have used the integral $x^3/3$ to evaluate the definite integral. Likewise
+\begin{equation}
+F(x)=12+\int_1^x x^2\,dx=12+\left.\frac{x^3}{3}\right|_1^x=12+[x^3/3-1^3/3]=\frac{x^3}{3}+\frac{35}{3}, \eqn{2.1.23}
+\end{equation}
+
+Whereas the integral we used in evaluating the definite integral in both
+Eqns.~(\ern{2.1.22}-\ern{2.1.23}) was $x^3/3$, the answer to the second problem we posed is
+the integral $x^3/3+35/3$. They all belong to the same family of integrals of
+$x^2$. The former may be interpreted as the area from $x_0=0$, the latter from
+$x_0=\sqrt[3]{-35}=-\sqrt[3]{35}$.
+
+We have thus far been interested in the area integral as a means of solving
+a problem of finding a function whose rate of change is given. But the area can
+be interesting in its own right. Say we want to know the area of an ellipse of
+semi-major axis $a$ and semi-minor axis $b$. We could draw it on a piece of graph
+paper and count squares. This will give a numerical answer, good to any chosen
+accuracy. Or we could do the following analytic calculation which will give the
+exact answer in terms of the parameters $a$ and $b$. Let the ellipse be described by
+\begin{equation}
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1. \eqn{2.1.24}
+\end{equation}
+By drawing a sketch, and solving for $y$ as a function of $x$, one can see that the
+area in the first quadrant is given by
+\begin{equation}
+\int_0^a\frac{b}{a}\sqrt{a^2-x^2}\,dx, \eqn{2.1.25}
+\end{equation}
+% Source PDF 53
+\origpage{41}%
+In the analytical method one first guesses that in this problem
+\begin{equation}
+F(x)=\frac{b}{2a}\left[x\sqrt{a^2-x^2}+a^2\sin^{-1}(\frac{x}{a})\right] \eqn{2.1.26}
+\end{equation}
+is an integral of the given integrand, as you \emph{must} verify by differentiation. (If you
+are new to this game, you may be amazed how one could make this guess. As you
+learn more tricks of the trade, you will see how this is done.) In any event, given
+this fact, the area of the ellipse is readily found (upon remembering to multiply by
+4 for the four quadrants):
+\begin{equation}
+\text{Area}=4\cdot\frac{b}{2a}\left[x\sqrt{a^2-x^2}+a^2\sin^{-1}(\frac{x}{a})\right]_0^a=\pi ab. \eqn{2.1.27}
+\end{equation}
+No matter how many tiny squares you count in the numerical scheme, you are not
+going to get an analytical, exact formula for the area, in terms of $\pi$, $a$, and $b$.
+
+It was mentioned earlier that guessing the integrals of functions has been
+going on for centuries and there exist Tables of Integrals. People's attitude to
+the use of Tables varies. At one end we have some one like Enrico Fermi who
+used to challenge his colleagues that before they could look up an integral in the
+library, he would evaluate it himself. At the other end there is someone like myself
+who challenges his colleagues with the exact reverse. In any event, it is socially
+acceptable to look up integrals in the Tables, and in fact this can take considerable
+skill. This is because not every known integral will be listed there as such; one will
+have to cast the problem at hand into one of many standard forms using various
+properties true for all integrals. We begin with an example, and go on to list more
+such properties. Say you want the integrals of $x^2$ and $x^3$. Either you can guess
+them yourself or look them up under $\int x^n\,dx$. But you will never find the integral
+of $3x^2+5x^3$ in the Tables, (nor should you buy Tables which list it) because you
+can relate the latter integral to the former by using the following result.
+
+\bigskip
+\finehead{Linearity property}
+If the integral of $f$ and $g$ are known (to be $F$ and $G$), then
+\begin{equation}
+\int^{x}(af+bg)\,dx=aF(x)+bG(x) \eqn{2.1.28}
+\end{equation}
+where $a$ and $b$ are constants and where the constant on the right-hand side and
+lower limit on the left-hand side are suppressed. The correctness of these results
+follows either by differentiation (which tells us that the derivative of the right-hand
+side must equal the integrand) or the geometrical definition in terms of areas.
+
+\medskip
+Here are a few more properties of integrals, with more to follow later.
+
+\bigskip
+\Needspace{5\baselineskip}\noindent\hspace*{1.5em}\textbf{Composition rule}
+\begin{equation}
+\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx. \eqn{2.1.29}
+\end{equation}
+% Source PDF 54
+\origpage{42}%
+The truth of this is obvious in the geometrical construction if $a\leq c\leq b$. We will
+demand that it be true for other orderings as well. It then follows that
+\begin{align}
+\int_a^b f(x)\,dx+\int_b^a f(x)\,dx &= \int_a^a f(x)\,dx=0\text{ so that} \eqn{2.1.30}\\
+\int_a^b f(x)\,dx &= -\int_b^a f(x)\,dx. \eqn{2.1.31}
+\end{align}
+In other words the integral changes sign under the exchange of the limits.
+
+\bigskip
+\finehead{Integration by parts}
+Next we consider the integral of a product of functions. Let us begin with
+\begin{equation}
+D(FG)=Fg+Gf \eqn{2.1.32}
+\end{equation}
+and integrate both sides with respect to $x$ between the limits $x_1$ and $x_2$ to obtain:
+\begin{equation}
+FG|_{x_1}^{x_2}=\int_{x_1}^{x_2}Fg\,dx+\int_{x_1}^{x_2}Gf\,dx. \eqn{2.1.33}
+\end{equation}
+This is usually written by rearranging terms as follows:
+\begin{equation}
+\int_{x_1}^{x_2}Fg\,dx=FG|_{x_1}^{x_2}-\int_{x_1}^{x_2}Gf\,dx \eqn{2.1.34}
+\end{equation}
+and is referred to as \emph{integration by parts.} The $GF$ term, coming from the end points
+is called a \emph{surface term.} There is a subtle point connected with Eqn.~\er{2.1.34}. The
+left hand side has a definite numerical value for any given $F$ and $g$. The right-hand
+side, however, depends on G, which is not uniquely determined by the given g.
+You should do the following exercise to resolve this point.
+
+\begin{problem}{2.1.1}
+Show that if we change $G$ to $G+c$, the right-hand side does not
+change, due to a cancellation between changes in the two terms.
+\end{problem}
+\noindent
+Here is an example to show how all this works. Say you know how to integrate
+$x$ and $\cos x$ and want the integral of $x\cos x$. So we choose $F=x$ and $g=\cos x$.
+We find
+\begin{equation}
+\int_{x_1}^{x_2}x\cos x\,dx=x\sin x|_{x_1}^{x_2}-\int_{x_1}^{x_2}\sin x\cdot 1\,dx=[x\sin x+\cos x]_{x_1}^{x_2} \eqn{2.1.35}
+\end{equation}
+Notice that had we chosen the integral of $\cos x$ to be $\sin x+17$, nothing would
+have changed; two extra terms $\pm17(x_2-x_1)$ would have appeared and canceled
+in the middle expression above. Note also that had we chosen $F=\cos x$ and
+% Source PDF 55
+\origpage{43}%
+$g=x$, we would have obtained another integral equal to the original one, but not
+any easier to evaluate, since it would have had $x^2\sin x$ in the integrand.
+
+\bigskip
+\finehead{Dummy variables}
+Consider the sum
+\begin{equation}
+S=c_0+c_1+c_2\ldots c_{10} \eqn{2.1.36}
+\end{equation}
+where the $c$'s are a given set of numbers. The sum can be written in many
+equivalent ways, of which two are shown below:
+\begin{equation}
+S=\sum_{n=0}^{10}c_n\equiv\sum_{m=0}^{10}c_m \eqn{2.1.37}
+\end{equation}
+The indices $n$ and $m$ are dummies since nothing depends on the specific name we
+use for the index: in both cases the indices $m$ or $n$ run over the same eleven values
+and the sum is over the same terms $c_0$ through $c_{10}$. Likewise the symbol $x$ in the
+integral on the left-hand side of Eqn.~\er{2.1.13} is called a \emph{dummy variable} in the
+sense that nothing changes if we replace it by another symbol, say $x'$. In all cases
+the integral stands for the area under the same function between the same limits.
+Thus for example
+\begin{equation}
+\int_3^{19}f(x)\,dx=\int_3^{19}f(x')\,dx'=\int_3^{19}f(\phi)\,d\phi \eqn{2.1.38}
+\end{equation}
+and so on.
+
+After this set of rules, we turn to a few tricks of the trade.
+
+\begin{problem}{2.1.2}
+Find the integral of $\ln x$ using integration by parts by rewriting
+$\ln x=1\cdot\ln x$. Make the right choice for which factor is to be $F$ and which is to
+be $g$.
+\end{problem}
+\begin{problem}{2.1.3}
+Consider the function
+\begin{equation}
+F(n)=\int_0^{\infty}x^ne^{-x}\,dx \eqn{2.1.39}
+\end{equation}
+where $n$ is a non-negative integer. Show using integration by parts that $F(n)=nF(n-1)$
+and that $F(n)=n!$. The \textup{\textbf{gamma function}} is defined by $\Gamma(n)=F(n-1)$.
+What is $0!$ as defined by this integral?
+\end{problem}
+\begin{problem}{2.1.4}
+Consider $\int_0^{\pi}\cos^2x\,dx$. Give arguments for why this must equal
+$\int_0^{\pi}\sin^2x\,dx$. By adding the two integrals and averaging, and using a well-known
+trigonometric identity, show that
+\begin{equation}
+\int_0^{\pi}\cos^2x\,dx=\int_0^{\pi}\sin^2x\,dx=\pi/2. \eqn{2.1.40}
+\end{equation}
+This is a very useful result.
+\end{problem}
+
+% Source PDF 56
+\origpage{44}%
+\section{Some Tricks of the Trade}\label{sec:2.2}
+The tricks one uses to evaluate integrals are so numerous that we cannot hope to
+cover them all here. There are however two fundamental ploys that are frequently
+employed. These are
+\begin{itemize}
+\item Substitution or change of variable.
+\item Differentiating with respect to a parameter.
+\end{itemize}
+
+As an example of the former consider
+\begin{align}
+F(x_1,x_2) &= \int_{x_1}^{x_2}f\,dx \eqn{2.2.1}\\
+ &\equiv \int_{x_1}^{x_2}\frac{x^2\,dx}{(x^3+4)^2}. \eqn{2.2.2}
+\end{align}
+Let us say we only know to integrate powers of $x$. The integrand $f$ here does not
+have that form. We will now bring it to that form by a change of variable. Let
+\begin{equation}
+u=x^3. \eqn{2.2.3}
+\end{equation}
+Our original goal was to plot $f$ as a function of $x$, chop the region between $x_1$ and
+$x_2$ into segments of width $dx$, evaluate the products $f(x)\,dx$ over the segments and
+add them all up in the appropriate limit. Our hope is that the job will be simpler in
+terms of $u$. Suppose we express $f$ in terms of $u$ and plot $f(u)$. Along the $u$-axis
+the points $u_1=x_1^3$ and $u_2=x_2^3$ define the limits. \emph{Every value that $f$ took as a
+function of $x$ it will now take as a function of $u$ at the corresponding point $u=x^3$.
+We do not however want the area under $f(u)$ between $u_1$ and $u_2$., i.e., we do not
+want $\int f(u)\,du$. We want $\sum_i f(u_i)\,dx$, which is the old area we began with.} Thus
+given two nearby points separated by $du$, we want to form the product $f(u)\,dx$,
+where $dx$ is the corresponding separation along the $x$-axis. It is clear that since $x$
+is a function of $u$
+\begin{equation}
+dx=\od{x}{u}\,du. \eqn{2.2.4}
+\end{equation}
+\emph{Thus the integrand for the $u$-integration is $f(u)\,dx/du$, where the factor $dx/du$ is
+to be expressed in terms of $u$.} Going back to our problem
+\begin{align}
+u &= x^3 \eqn{2.2.5}\\
+\od{u}{x} &= 3x^2 \eqn{2.2.6}\\
+\od{x}{u} &= \frac{1}{3x^2}=\frac{1}{3u^{2/3}} \eqn{2.2.7}\\
+f(x)\,dx &\to f(x(u))\cdot\frac{du}{3u^{2/3}}=\frac{du}{3(u+4)^2} \eqn{2.2.8}\\
+% Source PDF 57
+\origpage{45}%
+\int_{x_1}^{x_2}f(x)\,dx &= \int_{u_1=x_1^3}^{v_2=x_2^3}\frac{du}{3(u+4)^2}. \eqn{2.2.9}
+\end{align}
+Switching once more to $v=u+4$ we finally obtain\ednote{The upper limit in Eqn.~\er{2.2.9} is printed
+with $v_2$; it should be $u_2=x_2^3$.}
+\begin{equation}
+\int_{x_1}^{x_2}\frac{x^2\,dx}{(x^3+4)^2}=\int_{v_1=x_1^3+4}^{v_2=x_2^3+4}\frac{dv}{3v^2}. \eqn{2.2.10}
+\end{equation}
+It is now trivial to integrate $1/v^2$ between the given limits.
+
+Let us recall the main point in the above manipulations. Given a difficult
+integrand, we hope that by going to a new variable, we can end up with the
+simpler integrand. The new integrand is however not just the old one expressed in
+terms of the new variable, but that times the \emph{Jacobian}
+\begin{equation}
+J\left(\frac{x}{u}\right)=\od{x}{u}. \eqn{2.2.11}
+\end{equation}
+Thus
+\begin{equation}
+\int_{x_1}^{x_2}f(x)\,dx=\int_{u(x_1)}^{u(x_2)}f(x(u))J\left(\frac{x}{u}\right)du \eqn{2.2.12}
+\end{equation}
+with the limits expressed in terms of the corresponding variables.
+
+Our mission is accomplished only if the new integrand is simple. In our
+example, the denominator of the original integrand did simplify upon going to
+$v=x^3+4$, but the numerator did not. But fortunately it got canceled by the
+Jacobian. Conversely, the substitution of $v$ would not have been very effective
+without the $x^2$ in the numerator.
+
+\begin{problem}{2.2.1}
+Evaluate $\int_{x_1}^{x_2}\frac{dx}{\sqrt{a^2-x^2}}$ by switching to $\theta$ defined by $x=a\sin\theta$.
+Assume $0<x<\pi/2$.\ednote{The condition is evidently meant for the angle: $0<\theta<\pi/2$.}
+\end{problem}
+\begin{problem}{2.2.2}
+Show $\int_0^{\infty}\frac{dx}{x^2+a^2}=\frac{\pi}{2a}$ by switching to $\theta$ defined by $x=a\tan\theta$.
+Make sure the change of variables is sensible, namely, that every $x$ in the range of
+integration be reached by some choice of $\theta$.
+\end{problem}
+\begin{problem}{2.2.3}
+Evaluate $\int_0^1e^{\sqrt{x}}\,dx$. Show that $\int_0^{\infty}e^{-x^4}\,dx=\Gamma(\frac{5}{4})$.
+\end{problem}
+\begin{problem}{2.2.4}
+To get some familiarity with what kind of manipulations are legal,
+let us compute $C(R)$, the circumference of a circle $x^2+y^2=R^2$. We will find that
+part that lies in the first quadrant and multiply by 4. Consider two points on the
+circle separated by $(\Delta x,\Delta y)$. The arc length between them may be approximated
+by the pythagorean distance
+\[
+ds=\sqrt{(\Delta x)^2+(\Delta y)^2}=\Delta x\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}.
+\]
+% Source PDF 58
+\origpage{46}%
+The $\Delta$'s are however not independent: If $(x,y)$ satisfies the equation for the circle,
+so must the displaced point. Show that this implies $\frac{\Delta y}{\Delta x}=-\frac{x}{y}$ to leading order in
+the infinitesimals. Consequently $C(R)=\int ds=4\int_0^R\sqrt{1+(\frac{x}{y})^2}\,dx$. Eliminate $y$
+in favor of $x$ in the integrand and evaluate it by a trigonometric change of variables.
+What would be the formula for the arc length of a general curve $y-f(x)=0$?
+\end{problem}
+\begin{problem}{2.2.5}
+Evaluate $\int_0^{\pi/2}\frac{\cos x\,dx}{(2+\sin x)}$.
+\end{problem}
+\begin{problem}{2.2.6}
+Find the area enclosed between the curve $y=x^2$ and the lines
+$y=|x|$
+\end{problem}
+\begin{problem}{2.2.7}
+Evaluate $\int_0^1 2^x\,dx$.
+\end{problem}
+\noindent
+Let us now consider the second trick of \emph{differentiating with respect to a parameter.}
+Consider
+\begin{equation}
+I_0(a)=\int_0^{\infty}e^{-ax^2}\,dx \eqn{2.2.13}
+\end{equation}
+This integral cannot be evaluated by any of the standard means. On the other hand
+if the integral in question had been
+\begin{equation}
+I_1(a)=\int_0^{\infty}e^{-ax^2}x\,dx \eqn{2.2.14}
+\end{equation}
+we could have changed to $u=x^2$ and evaluated the integral.
+
+\begin{problem}{2.2.8}
+Show that $I_1(a)=\frac{1}{2a}$.
+\end{problem}
+\noindent
+Let us see how far we can get with $I_0(a)$. The notation itself tells us that the
+integral depends on just the \emph{parameter} $a$. Its dependence on $a$ can be found by
+\emph{scaling.} In terms of $u=\sqrt{a}x$,
+\begin{equation}
+I_0(a)=\frac{1}{\sqrt{a}}\int_0^{\infty}e^{-u^2}\,du=\frac{1}{\sqrt{a}}c \eqn{2.2.15}
+\end{equation}
+where c is a constant independent of a. In the next chapter we will learn how to
+do this very important integral and find out that $c=\frac{\sqrt{\pi}}{2}$, so that
+\begin{equation}
+I_0(a)=\frac{1}{2}\sqrt{\frac{\pi}{a}}. \eqn{2.2.16}
+\end{equation}
+Now it turns out that given $I_0(a)$, we can evaluate a whole family of related
+integrals by differentiating both sides of Eqn.~\er{2.2.13} with respect to $a$. Doing
+% Source PDF 59
+\origpage{47}%
+this once we find
+\begin{align}
+\od{I_0(a)}{a} &= \int_0^{\infty}\pd{e^{-ax^2}}{a}\,dx \eqn{2.2.17}\\
+-\frac{1}{4a}\sqrt{\frac{\pi}{a}} &= \int_0^{\infty}(-x^2)e^{-ax^2}\,dx\text{ so that} \eqn{2.2.18}\\
+I_2(a) &\equiv \int_0^{\infty}(x^2)e^{-ax^2}\,dx=\frac{1}{4a}\sqrt{\frac{\pi}{a}}. \eqn{2.2.19}
+\end{align}
+
+This trick can be used to evaluate
+\begin{equation}
+I_n(a)=\int_0^{\infty}(x^n)e^{-ax^2}\,dx \eqn{2.2.20}
+\end{equation}
+for $n$ even. If $n$ is odd, we can switch to $x^2$ as the integration variable. The details
+are left to the following exercise.
+
+\begin{problem}{2.2.9}
+Evaluate $I_3(a)$, $I_4(a)$.
+\end{problem}
+
+This business of going inside an integral and differentiating with respect to a
+parameter like $a$ seems to make some students a bit uneasy. Let us see why this
+is perfectly legal in a general case where
+\begin{equation}
+F(a)=\int f(x,a)\,dx \eqn{2.2.21}
+\end{equation}
+where it is assumed the limits are independent of $a$. Consider the following sequence
+of operations
+\begin{align}
+F(a+\Delta a) &= \int f(x,a+\Delta a)\,dx \eqn{2.2.22}\\
+F(a+\Delta a)-F(a) &= \int f(x,a+\Delta a)\,dx-\int f(x,a)\,dx \eqn{2.2.23}\\
+ &= \int(f(x,a+\Delta a)-f(x,a))\,dx \eqn{2.2.24}
+\end{align}
+Dividing both sides by $\Delta a$ and taking the limit we get the desired result
+\begin{equation}
+\od{F(a)}{a}=\int\pd{f(x,a)}{a}\,dx. \eqn{2.2.25}
+\end{equation}
+Sometimes we have to be more devious. Recall from Exercise (\probr{2.2.2}.) that
+\begin{equation}
+\int_0^{\infty}\frac{dx}{x^2+a^2}=\frac{\pi}{2a}. \eqn{2.2.26}
+\end{equation}
+% Source PDF 60
+\origpage{48}%
+By taking the $a$ derivative we can show that
+\begin{equation}
+\int_0^{\infty}\frac{dx}{(x^2+a^2)^2}=\frac{\pi}{4a^3}. \eqn{2.2.27}
+\end{equation}
+
+Suppose we only knew that
+\begin{equation}
+\int_0^{\infty}\frac{dx}{x^2+1}=\frac{\pi}{2} \eqn{2.2.28}
+\end{equation}
+and wanted to evaluate the integral with $(x^2+1)^2$ in the denominator. We have no
+parameter to differentiate. \emph{Then we must introduce one!} First we view the given
+integral as
+\[
+\int_0^{\infty}\frac{dx}{x^2+a^2}
+\]
+evaluated at $a=1$. Next we can change to $u=ax$ in Eqn.~\er{2.2.28} and deduce
+Eqn.~\er{2.2.26}. Thereafter we proceed as before in taking parametric derivatives.
+At the end we set $a=1$. The notion of embedding a zero parameter problem into
+a parametrized family is very powerful and has many uses.
+
+\begin{problem}{2.2.10}
+Consider
+\[
+I=\int_0^1\frac{t-1}{\ln t}.
+\]
+Think of the $t$ in $t-1$ as the $a=1$ limit of $t^a$.\ednote{The differential $dt$ is missing from the
+integral above in the book.} Let $I(a)$ be the corresponding
+integral. Take the $a$ derivative of both sides (using $t^a=e^{a\ln t}$) and evaluate $dI/da$
+by evaluating the corresponding integral by inspection. Given $dI/da$ obtain $I$ by
+performing the \emph{indefinite integral} of both sides with respect to $a$. Determine the
+constant of integration using your knowledge of $I(0)$. Show that the original
+integral equals $\ln 2$.
+\end{problem}
+\begin{problem}{2.2.11}
+Given
+\[
+\int_0^{\infty}e^{-ax}\sin kx\,dx=\frac{k}{a^2+k^2},
+\]
+evaluate $\int_0^{\infty}xe^{-ax}\sin kx\,dx$ and $\int_0^{\infty}xe^{-ax}\cos kx\,dx$.
+\end{problem}
+
+% Source PDF 61
+\origpage{49}%
+\section{Summary}\label{sec:2.3}
+Here are the key ideas to remember at all times:
+\begin{itemize}
+\item The equation
+\[
+\int_{x_1}^{x_2}f(x)\,dx=F(x)-F(x_0)
+\]
+can be viewed in two ways.\ednote{The limits of this integral should be $x_0$ and $x$, as in
+Eqn.~\er{2.1.14}.} First, it gives the change in a function $F(x)$
+between $x_0$ and $x$ given that its rate of change is $f(x)$, in terms of the
+definite integral over $f$ between the said limits, assuming the integral can be
+found somehow, say as the area under the graph. Conversely, if we know
+\emph{any} integral $F$ of $f$, this equation expresses the definite integral in terms of
+the latter. The members of the family of integrals differ by constants which
+drop out in the difference computed in the definite integral.
+\item \leavevmode\vspace*{-\baselineskip}
+\begin{gather*}
+\int_{x_1}^{x_2}f(x)\,dx=-\int_{x_2}^{x_1}f(x)\,dx\\
+\int_{x_1}^{x_2}F(x)g(x)\,dx=FG|_{x_1}^{x_2}-\int_{x_1}^{x_2}f(x)G(x)\,dx\\
+\int_{x_1}^{x_2}f(x)\,dx=\int_{u(x_1)}^{u(x_2)}f(x(u))\od{x(u)}{u}\,du,
+\end{gather*}
+where $\od{x(u)}{u}=J(\frac{x}{u})$ is the Jacobian.
+
+If
+\[
+F(a)=\int_{x_1}^{x_2}f(x,a)\,dx
+\]
+then,
+\[
+\od{F(a)}{a}=\int_{x_1}^{x_2}\pd{f(x,a)}{a}\,dx.
+\]
+\end{itemize}
+
