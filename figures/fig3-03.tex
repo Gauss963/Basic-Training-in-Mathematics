@@ -10,13 +10,13 @@
   \node at (72,122){$x$};
   \node[right,inner sep=0pt] at (82.5,122){$x+\Delta x$};
   \node at (74,141){Cartesian Coordinates};
-  % Polar: circles of radii 28 and 34, rays at 41.8 and 61.5 degrees
+  % Polar: circles of radii 28 and 34, rays at 41.8 and 61.5 degrees (y downwards)
   \begin{scope}[shift={(230,64.8)}]
-    \fill[Shade](41.8:28) arc[start angle=41.8,end angle=61.5,radius=28]--(61.5:34)
-      arc[start angle=61.5,end angle=41.8,radius=34]--cycle;
+    \fill[Shade](-41.8:28) arc[start angle=-41.8,end angle=-61.5,radius=28]--(-61.5:34)
+      arc[start angle=-61.5,end angle=-41.8,radius=34]--cycle;
     \draw[axis](0,-55)--(0,56) (-48,0)--(52,0);
     \draw[axis](0,0) circle[radius=28] circle[radius=34];
-    \draw[axis](0,0)--(41.8:49) (0,0)--(61.5:60);
+    \draw[axis](0,0)--(-41.8:49) (0,0)--(-61.5:60);
     \node at (22.5,-7){$r$};
     \node[right,inner sep=2pt] at (35.5,-7){$r+\Delta r$};
     \node[right] at (37,-29.5){$\theta$};

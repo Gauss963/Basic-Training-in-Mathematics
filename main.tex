@@ -55,6 +55,11 @@
 \raggedbottom
 \setlength{\headheight}{14pt}
 \allowdisplaybreaks[1]
+% Let a page carry large figures together with some text rather than figures alone.
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.85}
 
 % Running heads as in the book: "2 ... Chapter 1" on the left-hand page,
 % "Differential Calculus of One Variable ... 3" on the right-hand page.

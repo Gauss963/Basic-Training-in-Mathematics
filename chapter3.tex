@@ -1,2 +1,628 @@
 % R. Shankar, Basic Training in Mathematics (1995)
 % Chapter 3 (printed pp. 51-74, scanned PDF pp. 62-85)
+% Source PDF 62
+\chapter{Calculus of Many Variables}\label{ch:3}
+\origpage{51}%
+We now turn to differential and integral calculus of many variables, in that order. Most of our discussion will be limited to the case of two variables since it illustrates most of the new ideas. We will however occasionally discuss three variables since we live and solve problems in three dimensions.
+
+\section{Differential Calculus of Many Variables}\label{sec:3.1}
+Let us begin with a function $f(x,y)$ of two variables. For example $(x,y)$ could label points in the plane and $f$ could be some function such as the temperature $T(x,y)$ or $h(x,y)$, the elevation above sea level.
+
+The \emph{partial derivative} with respect to, say $x$, is defined as
+\begin{equation}
+\pd{f}{x}\equiv f_x=\lim_{\Delta x\to 0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}. \eqn{3.1.1}
+\end{equation}
+Thus, to find the partial derivative along $x$, we imagine moving infinitesimally in just the $x$-direction and measuring the rate of change. Operationally this means that while taking the $x$-partial derivative, we treat $y$ as a constant since it is indeed held constant. A similar set of relations exist for $f_y$, the derivative in the $y$-direction. Consider for example the following function and its partial derivatives:
+\begin{align}
+f(x,y) &= x^3+2xy^2 \eqn{3.1.2}\\
+f_x &= 3x^2+2y^2 \eqn{3.1.3}\\
+f_y &= 4xy. \eqn{3.1.4}
+\end{align}
+
+Conversely the $x$-partial derivative determines the change in the $x$-direction:
+\begin{equation}
+f(x_0+\Delta x,y_0)=f(x_0,y_0)+\pd{f}{x}\Big|_{x_0,y_0}\Delta x+\cdots \eqn{3.1.5}
+\end{equation}
+where $(x_0,\,y_0)$ is some point in the plane and the partial derivative is evaluated there. The ellipsis refer to higher order terms. What if we wanted to move to a
+% Source PDF 63
+\origpage{52}%
+point displaced in both the $x$ and $y$ directions? We do this in two stages:
+\begin{align*}
+&f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)\\
+&\qquad=f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)+f(x_0+\Delta x,y_0)-f(x_0,y_0)\\
+&\qquad=\left.\pd{f}{y}\right|_{x_0+\Delta x,y_0}\Delta y+\left.\pd{f}{x}\right|_{x_0,y_0}\Delta x+\cdots\\
+&\qquad=\left.\pd{f}{y}\right|_{x_0,y_0}\Delta y+\left.\pd{f}{x}\right|_{x_0,y_0}\Delta x+\cdots
+\end{align*}
+where in going to the last equation we have ignored the change in the $y$-partial derivative as we move from $(x_0,y_0)$ to $(x_0+\Delta x,y_0)$. This is because we wish to work to just first order in the infinitesimals. (That is to say, the $y$-partial derivative, itself a function of two variables, assumed to be differentiable, will change by an amount proportional to $\Delta x$. Due to a prefactor $\Delta y$ multiplying this derivative, the neglected term is of order $\Delta x\Delta y$.)
+
+What about a Taylor series with more terms as in the case of one variable? For this we need to look at higher derivatives. There are four of them at second order and are listed below, the expressions in parentheses being the values for the example $f=x^3+2xy^2$:
+\begin{align}
+f_{xx} &= \pdd{f}{x}=\pd{}{x}\pd{f}{x}\qquad(=6x) \eqn{3.1.6}\\
+f_{yy} &= \pdd{f}{y}=\pd{}{y}\pd{f}{y}\qquad(=4x) \eqn{3.1.7}\\
+f_{xy} &= \frac{\partial^2 f}{\partial x\partial y}=\pd{}{x}\pd{f}{y}\qquad(=4y) \eqn{3.1.8}\\
+f_{yx} &= \frac{\partial^2 f}{\partial y\partial x}=\pd{}{y}\pd{f}{x}\qquad(=4y) \eqn{3.1.9}
+\end{align}
+The last two \emph{mixed derivatives} are always equal if they are continuous. This continuity will be assumed henceforth unless stated otherwise.
+\begin{problem}{3.1.1}
+Establish the equality of the two mixed derivatives. Go back to their definitions (given above) and show that both are given by the limits
+\begin{align*}
+f_{xy} &= f_{yx}\\
+ &= \lim_{\Delta x,\Delta y\to 0}\frac{f(x+\Delta x,y+\Delta y)-f(x+\Delta x,y)-f(x,y+\Delta y)+f(x,y)}{\Delta x\Delta y}.
+\end{align*}
+\end{problem}
+\noindent The Taylor series now goes as follows:
+\begin{multline*}
+f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)=\pd{f}{x}\Delta x+\pd{f}{y}\Delta y\\
++\frac{1}{2}\left[f_{xx}(\Delta x)^2+f_{yy}(\Delta y)^2+f_{xy}\Delta x\Delta y+f_{yx}\Delta y\Delta x\right]+\cdots
+\end{multline*}
+% Source PDF 64
+\origpage{53}%
+where it is understood that all derivatives are taken at $(x_0,y_0)$ and where we have not used the freedom to lump the last two terms using the equality of the mixed derivatives.
+\begin{problem}{3.1.2}
+Find the partial derivatives up to second order for the function $f(x,y)=x^3+x^2y^5+y^4$. Observe the equality of the mixed derivatives.
+\end{problem}
+
+Let us now consider the question of maxima and minima for functions of many variables. Let us recall how it goes for the case of one variable. We plot $f$ on one axis and $x$ along the other. We follow the undulations of $f$ as we vary $x$. A \emph{stationary point} is one where a change in $x$ does not produce a change $\Delta f$ to \emph{first order in} $\Delta x$. Thus the first derivative, which is the ratio of the former with respect to the latter, vanishes at this point. This point could be a maximum, minimum, or a point of inflexion. To decide between these alternatives we compute the second derivative. The three cases listed above correspond to the second derivative being negative, positive, and zero, respectively. We are generally more interested in the case of a maximum or minimum.
+
+Consider now a function of two variables, $f(x,y)$. Let us plot above each point in the $x-y$ plane the value of $f$ measured in the $z$ direction. Consider for example the function $f=\sqrt{R^2-x^2-y^2}$, with $x^2+y^2\leq R^2$ and the positive branch of the root. It is clear that the profile of $f$ is just the upper hemisphere of the sphere $x^2+y^2+f^2=R^2$. It is also clear that the north pole, situated on top of $(0,0)$ is a maximum. How does this come out of a calculation?
+
+Once again we look for \emph{stationary points}, defined to be points where a change in $x$ or $y$ produces no change in $f$ to first order in either $\Delta x$ or $\Delta y$. This change is given by
+\begin{equation}
+\Delta f=f_x\Delta x+f_y\Delta y. \eqn{3.1.10}
+\end{equation}
+\emph{Even though it is the sum which has to vanish at the stationary point, we can argue that each piece must separately vanish.} This is because the first variation has to vanish for \emph{any} choice of the $\Delta x$ or $\Delta y$. If we choose just one of them to be nonzero, the corresponding partial derivative must vanish; there is no room for cancellations between the two terms. Consequently both the partial derivatives must vanish at a stationary point:
+\begin{equation}
+f_x=f_y=0\text{ at stationary point.} \eqn{3.1.11}
+\end{equation}
+
+In our example $f=\sqrt{R^2-x^2-y^2}$, we find the partial derivatives
+\begin{equation}
+f_x=-\frac{x}{\sqrt{R^2-x^2-y^2}}\qquad\qquad f_y=-\frac{y}{\sqrt{R^2-x^2-y^2}} \eqn{3.1.12}
+\end{equation}
+indeed vanish at the origin. To further diagnose this as a maximum, we must clearly look at the second derivatives. A simple calculation shows that at the origin
+\begin{equation}
+f_{xx}=f_{yy}=-\frac{1}{R} \eqn{3.1.13}
+\end{equation}
+% Source PDF 65
+\origpage{54}%
+with the mixed derivatives vanishing. Going back to the Taylor series
+\begin{equation}
+f(\Delta x,\Delta y)-f(0,0)\equiv\Delta f=-\frac{1}{2R}\left[(\Delta x)^2+(\Delta y)^2\right] \eqn{3.1.14}
+\end{equation}
+to quadratic order. Notice that we have dropped the first derivatives since we are at a stationary point. \emph{It is clear that no matter which direction we move in, $\Delta f<0$. Thus we are at a maximum.} (Had we chosen the negative square root for $f$ earlier, we would have been dealing with the lower hemisphere and the origin would have been a minimum with $\Delta f>0$.) We had no trouble here since $\Delta f$ had a unique sign which could be seen by inspection. This in turn was because the mixed derivative vanished, and the infinitesimals $(\Delta x)^2$ and $(\Delta y)^2$ were positive definite: if they had both multiplied positive (negative) second derivatives, we would have had a minimum (maximum).
+
+Consider next a slightly more general stationary point for some $f$ such that the mixed derivatives are still zero, but $f_{xx}$ and $f_{yy}$ have opposite signs, say with $f_{xx}>0$. This is a case where moving along $x$ causes $f$ to increase, while moving along $y$ causes it to decrease. This is called a \emph{saddle point.} This is because the shape of the function resembles that of a saddle in the vicinity of its center: as we move along the horse the function rises, while as we move transverse to the horse it falls.
+
+Consider finally a function with all three second order partial derivatives nonzero. \emph{It is not possible now to say what is happening by just looking at the signs of the second derivatives, because $\Delta f$ has cross terms $\Delta x\Delta y$ in its expansion and this factor is of indefinite sign. Thus there is no simple relation between the sign of $\Delta f$ and the signs of the partial derivatives.} We shall see how to solve this problem when we learn about matrices. For the present let us note the following. Consider the case where near the origin
+\begin{equation}
+\Delta f=\left[A(\Delta x)^2+B(\Delta y)^2\right], \eqn{3.1.15}
+\end{equation}
+where $A$ and $B$ are both positive. We clearly are at a minimum since $f$ rises for all displacements. Let us rotate our axes by $45^\circ$ and use new coordinates $x_\pm=\frac{x\pm y}{\sqrt 2}$. In terms of these
+\begin{equation}
+\Delta f=\left[\frac{(A+B)}{2}[(\Delta x_+)^2+(\Delta y_-)^2]+(A-B)\Delta x_+\Delta x_-\right]. \eqn{3.1.16}
+\end{equation}
+Now we know\ednote{In Eqn.~\er{3.1.16} the book prints $(\Delta y_-)^2$; the coordinates being $x_\pm$, this should read $(\Delta x_-)^2$.} that despite the cross terms, this is just a minimum in disguise. To see this, we simply have to go back to the old coordinates in which cross terms vanish. But what about some other problem with cross terms? Will there be nice coordinates in which cross terms disappear so that the nature of the stationary point can be read off by inspection? Matrix theory answers this in the affirmative as you will learn later in Chapter~\chr{9}.
+
+% Source PDF 66
+\subsection{Lagrange multipliers}\label{sec:3.1.1}
+\origpage{55}%
+The final topic in this section pertains to locating the maxima or minima of a function within a submanifold determined by a \emph{constraint.} For example let
+\begin{equation}
+f(x,y)=x^2-xy+y^2 \eqn{3.1.17}
+\end{equation}
+be the temperature distribution in the plane. Let some bug be restricted to live in a circle of radius 5 given by the constraint equation
+\begin{equation}
+g(x,y)=x^2+y^2-25=0. \eqn{3.1.18}
+\end{equation}
+What is the hottest point in this bug's world? Since this point need not be a real maximum of the function in the unrestricted plane, it is not necessarily characterized by the vanishing of all its first derivatives. The solution to this problem lies in understanding this point in some detail.
+
+As the bug walks around the circle measuring the temperature, it will find that as it approaches a maximum (minimum) on the circle, the temperature will first go up (down) and then start going down (up). At either extremum, the variation to first order will indeed vanish:
+\begin{equation}
+df=f_x\,dx+f_y\,dy=0. \eqn{3.1.19}
+\end{equation}
+We cannot however conclude that each partial derivative vanishes since $dx$ and $dy$ are not independent, they are chosen so that the displacement is along the (tangent to the) circle. In other words, they are chosen such that $g$ remains zero before and after the displacement:
+\begin{align}
+dg &= g_x\,dx+g_y\,dy=0\qquad\text{which implies} \eqn{3.1.20}\\
+dy &= -\frac{g_x}{g_y}\,dx. \eqn{3.1.21}
+\end{align}
+If we feed this into Eqn.~\er{3.1.19} we find the following condition for the stationary point:
+\begin{equation}
+\frac{f_x}{g_x}=\frac{f_y}{g_y}\qquad\text{at stationary point.} \eqn{3.1.22}
+\end{equation}
+We can now find the two coordinates of the stationary point given the above and the constraint equation $g=0$. Turning to the given temperature distribution, equation \er{3.1.22} becomes
+\begin{equation}
+\frac{2x-y}{2x}=\frac{2y-x}{2y} \eqn{3.1.23}
+\end{equation}
+which implies
+\begin{equation}
+x=\pm y. \eqn{3.1.24}
+\end{equation}
+% Source PDF 67
+\origpage{56}%
+This, along with the constraint $x^2+y^2=25$, tells us there are four stationary points:
+\begin{equation}
+(x,y)=\pm(5/\sqrt 2,\pm 5/\sqrt 2) \eqn{3.1.25}
+\end{equation}
+Of course we must do more work to see which of these stationary points is really a maximum as compared to a minimum or saddle point.
+\begin{problem}{3.1.3}[Very important]
+If you want to really check Eqn.~\er{3.1.25}, simply eliminate $y$ in favor of $x$ in $f$ using the constraint. Find the stationary points of this function of just one variable. Alternatively write $x=5\cos\theta$, $y=5\sin\theta$ and vary with respect to $\theta$.
+\end{problem}
+
+There is an equivalent way to write Eqn.~\er{3.1.22} for the stationary point:
+\begin{align}
+f_x &= \lambda g_x \eqn{3.1.26}\\
+f_y &= \lambda g_y \eqn{3.1.27}\\
+g(x,y) &= 0, \eqn{3.1.28}
+\end{align}
+where $\lambda$ is called the \emph{Lagrange multiplier.} The three equations above determine the two coordinates and one Lagrange multiplier. (If there are several stationary points, there can be a different $\lambda$ for each.) In this form the result generalizes to more variables.
+
+Notice that whether we arrive at this result by eliminating one of $dx$ or $dy$ in favor of the other, the final equations above are symmetric between the variables. \emph{Lagrange invented a clever trick by which the symmetry between the constrained variables is retained at all stages in the calculation and the procedure for finding these equations is reduced to finding the minimum of some other function $\mathcal{F}$ with no constraints.} Here is how it works. Consider the bug problem. Let us use polar coordinates $r$ and $\theta$ related to $x$ and $y$ by
+\begin{align}
+x &= r\cos\theta \eqn{3.1.29}\\
+y &= r\sin\theta. \eqn{3.1.30}
+\end{align}
+These coordinates are chosen because the constraint is simply $g=r^2-25=0$. Moving on this fixed $r$ curve, we satisfy the constraint. \emph{The other coordinate $\theta$ describes variations within the constrained space.} We can write in these coordinates
+\begin{equation}
+df=f_r\,dr+f_\theta\,d\theta \eqn{3.1.31}
+\end{equation}
+for a general displacement. At the maximum on the circle $r=5$, $df=0$, but this only implies $f_\theta=0$ but says nothing about $f_r$ since the variation $dr=0$. Let us now introduce a new function
+\begin{equation}
+\mathcal{F}=f-\lambda g, \eqn{3.1.32}
+\end{equation}
+% Source PDF 68
+\origpage{57}%
+where $\lambda$ is a constant to be chosen shortly. Its variation is
+\begin{align}
+d\mathcal{F} &= df-\lambda\,dg \eqn{3.1.33}\\
+ &= (f_\theta-\lambda g_\theta)\,d\theta+(f_r-\lambda g_r)\,dr \eqn{3.1.34}\\
+ &= (f_\theta)\,d\theta+(f_r-\lambda g_r)\,dr, \eqn{3.1.35}
+\end{align}
+where in the last step we have used the fact that $g$ does not vary with $\theta$ since the latter is chosen to parametrize the constrained surface $g=r^2-25=0$. \emph{Thus $f$ and $\mathcal{F}$ have the same derivatives along the constraint surface no matter $\lambda$ is.} In particular when $f_\theta$ vanishes so does $\mathcal{F}_\theta$. At this point the derivative of $\mathcal{F}$ normal to the surface equals $f_r-\lambda g_r$. Let us now use our freedom in choosing $\lambda$ to ensure that this combination vanishes. \emph{For this choice, the point in question becomes stationary with respect to all variations (radial and tangential).} This statement is of course true even in the cartesian coordinates. Thus the point we are looking for is the solution to
+\begin{align}
+d\mathcal{F} &= 0 \eqn{3.1.36}\\
+ &= (f_x-\lambda g_x)\,dx+(f_y-\lambda g_y)\,dy \eqn{3.1.37}
+\end{align}
+with no constraints on the variations. Consequently the following three equations locate the stationary point and the lagrange multiplier:
+\begin{align}
+f_x &= \lambda g_x \eqn{3.1.38}\\
+f_y &= \lambda g_y \eqn{3.1.39}\\
+g(x,y) &= 0 \eqn{3.1.40}
+\end{align}
+which is what we had earlier in Eqns.~(\ern{3.1.26}--\ern{3.1.28}).
+
+To summarize:
+\begin{statement}
+To find the stationary points of $f$, a function of $2$ variables, subject to the constraint $g=0$, find the extrema of $\mathcal{F}=f-\lambda g$ with no constraint. The extremal point and $\lambda$ are determined by the resulting $2$ equations (the vanishing partial derivatives of $\mathcal{F}$) and the equation $g=0$.
+\end{statement}
+
+As an example consider the extremization of
+\begin{equation}
+f(x,y)=x^2+2xy \eqn{3.1.41}
+\end{equation}
+subject to the constraint
+\begin{equation}
+g(x,y)=x^2+y^2-4=0. \eqn{3.1.42}
+\end{equation}
+Thus
+\begin{equation}
+\mathcal{F}(x,y)=x^2+2xy-\lambda(x^2+y^2-4) \eqn{3.1.43}
+\end{equation}
+% Source PDF 69
+\origpage{58}%
+and the stationary points obey
+\begin{align}
+\pd{\mathcal{F}}{x} &= 2x+2y-2\lambda x=0 \eqn{3.1.44}\\
+\pd{\mathcal{F}}{y} &= 2x-2\lambda y=0 \eqn{3.1.45}\\
+x^2+y^2 &= 4. \eqn{3.1.46}
+\end{align}
+The middle equation tells us $x=\lambda y$, which upon feeding into the first we find
+\begin{align}
+\lambda^2-\lambda-1 &= 0 \eqn{3.1.47}\\
+\lambda_\pm &= \frac{1\pm\sqrt 5}{2}. \eqn{3.1.48}
+\end{align}
+It is now straightforward to plug these values in and to obtain the stationary points
+\begin{align}
+&\frac{\pm 1}{\sqrt{5+\sqrt 5}}\left[\sqrt 2(1+\sqrt 5),\sqrt 8\right]\qquad\lambda_+ \eqn{3.1.49}\\
+&\frac{\pm 1}{\sqrt{5-\sqrt 5}}\left[\sqrt 2(1-\sqrt 5),\sqrt 8\right]\qquad\lambda_-. \eqn{3.1.50}
+\end{align}
+Shown in Fig.~\fr{3.1} is the contour plot of $f$ and the constraint surface. Note that at the extremal points, the contours of constant $f$ are tangential to the constraint circle. This will be taken up in Chapter~\chr{7}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-01}
+  \figcaption{3.1}{Contours of constant $f(x,y)=x^2+2xy$ and the constraint circle $x^2+y^2=4$ on which we want to extremize $f$. The density of lines reflect the height of the function. Thus the stationary points in the first and third quadrants are maxima, while the other two are minima. Note the tangency of the constraint circle and the constant $f$ curves at the extrema.}
+\end{figure}
+\begin{problem}{3.1.4}
+Repeat the temperature problem done earlier using a Lagrange multiplier. This time find the value of $\lambda$ as well for each stationary point.
+\end{problem}
+
+If you have followed these arguments, you will see that the method generalizes in an obvious way to more coordinates and more constraints.
+
+For example in the case where $f$ and $g$ depend on $(x,y,z)$, you may show that by eliminating say $dz$, that the following four equations determine the three coordinates of the stationary point and one Lagrange multiplier:
+\begin{align}
+f_x &= \lambda g_x \eqn{3.1.51}\\
+f_y &= \lambda g_y \eqn{3.1.52}\\
+f_z &= \lambda g_z \eqn{3.1.53}\\
+g(x,y,z) &= 0. \eqn{3.1.54}
+\end{align}
+Or you could more easily get the equations by minimizing $\mathcal{F}=f-\lambda g$.
+\begin{problem}{3.1.5}
+Find the shortest distance from the origin to any point on the line $x+2y=4$ by using Lagrange multipliers. Check this by more elementary means: by first finding the equation for the line which is perpendicular to the given line and passing through the origin.
+\end{problem}
+% Source PDF 70
+\noindent\origpage{59}%
+Finally let us ask what happens if there are three independent variables $x,y,z$ and two constraints $g_1(x,y,z)=0\ g_2(x,y,z)=0$. If we want, we can still eliminate two of the differentials, say $dz$ and $dy$ in favor of the remaining one. It is however wiser to follow Lagrange's idea and use
+\begin{equation}
+d\mathcal{F}=(f_x-\lambda_1g_{1x}-\lambda_2g_{2x})\,dx+(f_y-\lambda_1g_{1y}-\lambda_2g_{2y})\,dy+(f_z-\lambda_1g_{1z}-\lambda_2g_{2z})\,dz=0 \eqn{3.1.55}
+\end{equation}
+to obtain
+% Source PDF 71: the page turns before (3.1.60)
+\begin{align}
+f_x-\lambda_1g_{1x}-\lambda_2g_{2x} &= 0 \eqn{3.1.56}\\
+f_y-\lambda_1g_{1y}-\lambda_2g_{2y} &= 0 \eqn{3.1.57}\\
+f_z-\lambda_1g_{1z}-\lambda_2g_{2z} &= 0 \eqn{3.1.58}\\
+g_1 &= 0 \eqn{3.1.59}\\
+g_2 &= 0, \eqn{3.1.60}
+\end{align}
+\origpage{60}%
+which determine the three coordinates of the stationary point and the two Lagrange multipliers. \emph{Notice that the final set of equations treats all three variables symmetrically.} In many cases it is possible to find the coordinates of the point without solving for the multipliers. (Recall the bug example.) One then may or may not bother to find the latter.
+\begin{problem}{3.1.6}
+Show using Lagrange multipliers that among all rectangles of a given perimeter, the square has the greatest area.
+\end{problem}
+\begin{problem}{3.1.7}
+\emph{A Statistical Mechanics Interlude.} This example shows how Lagrange multipliers appear in Statistical Mechanics. Consider $N$ particles in a box. According to quantum mechanics, the energies of the particles are quantized to some set of values or energy levels, $\varepsilon_1,\varepsilon_2,\ldots$. Let $n_i$ be the number of particles in level $i$ with energy $\varepsilon_i$. The multiplicity or number of distinct rearrangements of the particles consistent with any given distribution $n_i$, is given by
+\begin{equation}
+W(n_1,n_2,\ldots)=\frac{N!}{n_1!n_2!\ldots.} \eqn{3.1.61}
+\end{equation}
+For example if all the particles are in the lowest energy level, we have $n_1=N$, rest of the $n_i=0$ and $W=1$. (Recall that $0!=1$.) If one particle is in the second level and the rest are still in the lowest, $W=N!/(N-1)!=N$, the multiplicity reflecting the $N$ ways to choose the one who goes up. The question is this: which distribution of particles, \emph{subject to the constraint that the total number equal $N$ and the total energy equal $E$,} gives the biggest $W$? Proceed to find this as follows:
+\begin{itemize}
+\item Work with $S=\ln W$. Argue that
+\[ \ln n!\simeq n\ln n-n \]
+for large $n$ by approximating the sum involved in $\ln n!$ by an integral.
+\item Write the constraints on the $n_i$'s due to total number $N$ and energy $E$.
+\item Treat all $n_i$ as continuous variables, introduce Lagrange multipliers $\alpha$ and $\beta$ for $N$ and $E$ and maximize $S$.
+\item Derive the Boltzmann distribution $n_i=e^{-\alpha-\beta\varepsilon_i}$.
+\end{itemize}
+\noindent The multipliers may then be found by setting the total number and energy coming from this distribution to $N$ and $E$, respectively. But this is not our problem here.
+\end{problem}
+
+% Source PDF 72
+\section{Integral Calculus of Many Variables}\label{sec:3.2}
+\origpage{61}%
+We begin by recalling how we integrate a function of just one variable. First we plot $f(x)$ along an axis perpendicular to the $x$-axis, then we select a domain of integration bounded by the limits $x_1$ and $x_2$, then we take a thin interval of width $\Delta x$ at $x$, form the product $f(x)\Delta x$, which corresponded to the area of a rectangle ``standing'' on top of that interval and sum over such areas in the limit of vanishing $\Delta x$. Geometrically this corresponded to the area of the figure bounded by the two vertical lines $x=x_1$, and $x=x_2$, the $x$-axis, and the function $f$. There was however an algebraic way to do it, which did not involve actually measuring and adding areas. For example in the case $f(x)=x^2$, we simply evaluated $\left[F(x)=x^3/3\right]_{x_1}^{x_2}$. The equivalence of the two schemes stems from the fact that in the algebraic scheme we are looking for an $F(x)$ whose derivative is the given $f(x)$, and area construction is the geometric solution to this problem.
+
+Consider now the extension of this notion to a function $f(x,y)$, assumed continuous in a domain $D$ in the $x-y$ plane as shown in Fig.~\fr{3.2}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-02}
+  \figcaption{3.2}{Integration of a function of two variables. The domain $D$ is shown on the $x-y$ plane. The integral equals the volume of the cylindrical object standing on top of the domain. We have chosen to slice the volume in planes parallel to the $x-f$ plane.}
+\end{figure}
+
+We want to calculate the volume bounded below by the $x-y$-plane, bounded above by the function $f(x,y)$, and at the sides by a cylindrical surface whose cross section in the $x-y$-plane is the domain $D$. We denote this by
+\begin{equation}
+F(D)=\int\!\int_D f(x,y)\,dx\,dy. \eqn{3.2.1}
+\end{equation}
+The notation also tells how we plan to go about computing this. First we take a little patch in $D$, of size $\Delta x$ by $\Delta y$ at the point $(x,y)$, multiply it by the value of $f$ there to obtain the volume of the rectangular solid with base given by the selected patch and height $f$. We then do a sum over such volumes in the limit of vanishingly small patches and call it $F(D)$. The subscript $D$ in the right-hand side tells us that the little patches must cover $D$ no more, no less. We use two
+% Source PDF 73
+\origpage{62}%
+integration symbols to tell us we are integrating a function over a two dimensional domain.
+
+This is the generalization of a \emph{definite} integral $F(x_1,x_2)$ in one variable. In the case of one variable, we also had the option of calling $x_2$ as $x$ and studying the dependence of $F$ on this $x$, calling the resulting function (defined up to an additive constant) the indefinite integral of $f$. All this was possible because the one-dimensional domain had disjoint lower and upper boundaries so we could hold the former fixed and vary the latter. In higher dimensions a natural generalization of this idea does not exist.
+
+To find the integral algebraically we proceed as follows. First we decide to find the volume of the slab that lies between the two vertical planes at distances $y$ and $y+\Delta y$ from the $f-x$ plane, as shown in Fig.~\fr{3.2}. This is clearly given by the area of either sheet lying within the solid times $\Delta y$. As for the former, it is just the integral of $f(x,y)$ with respect to $x$, between the limits $x_1(y)$ and $x_2(y)$ shown in the figure. The limits thus depend on the domain $D$ and the present value of $y$. The variable $y$ is treated as a constant during this $x$-integration, as it indeed is within the slab. The volume of this slab is a function of $y$. We finally do the sum over such slabs, or equivalently the integral over $y$ between the limits $y_1$ and $y_2$ as shown in the figure. In summary
+\begin{equation}
+F(D)=\int_{y_1}^{y_2}\left[\int_{x_1(y)}^{x_2(y)}f(x,y)\,dx\right]dy. \eqn{3.2.2}
+\end{equation}
+We thus see that the two-dimensional integral can be reduced to a sequence of one-dimensional integrals. Note that we could just as easily have sliced the volume into slabs bounded by planes of constant $x$.
+
+Let us try a simple example: find $V(R)$, the volume of a sphere of radius R, centered at the origin. Let us find $H(R)$, the volume of the hemisphere above the $x$--$y$-plane and double the answer. The domain of integration is clearly a circle:
+\begin{equation}
+D=(x,y,\text{ such that }x^2+y^2\leq R^2). \eqn{3.2.3}
+\end{equation}
+On top of the point $(x,y)$, the height of the hemisphere is $f(x,y)=\sqrt{R^2-x^2-y^2}$. At a given $y$, the range for $x$ is $x_1=-\sqrt{R^2-y^2}$, $x_2=\sqrt{R^2-y^2}$, as you should convince yourself by drawing a sketch of $D$ or by examining the above equation for $D$. Thus
+\begin{equation}
+H(R)=\int_{-R}^{R}\left[\int_{-\sqrt{R^2-y^2}}^{\sqrt{R^2-y^2}}\sqrt{R^2-x^2-y^2}\,dx\right]dy. \eqn{3.2.4}
+\end{equation}
+Next we argue that the integration over the full circle is four times what we get from the first quadrant where both $x$ and $y$ are positive. This is clear if you imagine the sphere with its symmetries. It is also clear even if you have no imagination but
+% Source PDF 74
+\origpage{63}%
+can see that the integrand is an even function of both variables and the integration region is symmetric about the origin of coordinates. Thus every patch inside the chosen quadrant has identical counterparts in the other three quadrants related by changing the sign of $x$, of $y$, or both. Thus
+\begin{equation}
+H(R)=4\int_0^R\left[\int_0^{\sqrt{R^2-y^2}}\sqrt{R^2-x^2-y^2}\,dx\right]dy. \eqn{3.2.5}
+\end{equation}
+Let us now do the $x$-integral by the following change of variables:
+\begin{align}
+x &= \sqrt{R^2-y^2}\sin\theta \eqn{3.2.6}\\
+0 &\leq \theta\leq\pi/2, \eqn{3.2.7}
+\end{align}
+which leads to
+\begin{align}
+\int_0^{\sqrt{R^2-y^2}}\sqrt{R^2-x^2-y^2}\,dx &= \int_0^{\pi/2}\sqrt{R^2-y^2}\cos\theta\sqrt{R^2-y^2}\cos\theta\,d\theta \notag\\
+ &= (R^2-y^2)\pi/4. \eqn{3.2.8}
+\end{align}
+where the repeated factors in the integrand come once from rewriting $f$ in terms of $\theta$ and once from changing from $dx$ to $d\theta$. It is now easy to do the $y$-integral and to multiply the answer by 2 to get $V(R)=\frac{4}{3}\pi R^3$.
+\begin{problem}{3.2.1}
+Fill in the missing steps.
+\end{problem}
+\begin{problem}{3.2.2}
+By doing the integral of $f=1$ over the same domain obtain the area of a circle.
+\end{problem}
+\noindent Consider now the following problem: to integrate $f(x,y)$ over a square of side $2a$ centered at the origin. The answer is
+\begin{equation}
+I(D)=\int_{-a}^{a}\left[\int_{-a}^{a}f(x,y)\,dx\right]dy. \eqn{3.2.9}
+\end{equation}
+The simplification we notice is that the range of $x$-integration is independent of $y$. Thus cartesian coordinates are very convenient to use if $D$ is bounded by lines of constant $x$ or $y$ coordinates. Things get even easier if
+\begin{equation}
+f(x,y)=X(x)Y(y), \eqn{3.2.10}
+\end{equation}
+that is, if $f$ factorizes into a product of a function $X(x)$ that depends on just $x$ and $Y(y)$ that depends on just $y$. Let D still be rectangular in shape so that limits on $x$ are independent of $y$. Then
+\begin{equation}
+I(D)=\int_{y_1}^{y_2}Y(y)\,dy\int_{x_1}^{x_2}X(x)\,dx, \eqn{3.2.11}
+\end{equation}
+% Source PDF 75
+\origpage{64}%
+that is, $I(D)$ becomes a product of two one-dimensional integrals. This is as easy as the problem in higher dimensions can get: factorize into a product of one-dimensional integrals. But notice that the very same problem can look very nasty in some other coordinate systems. For example suppose we switched to polar coordinates $(r,\theta)$\fn{Sometimes the polar coordinates are referred to as $(\rho,\,\theta)$, $(\rho,\,\phi)$, $(r,\,\theta)$, or $(r,\,\phi)$.} shown in Fig.~\fr{3.3}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-03}
+  \figcaption{3.3}{Cartesian and polar coordinate systems.}
+\end{figure}
+
+They are defined by
+\begin{equation}
+r=\sqrt{x^2+y^2}\qquad\theta=\tan^{-1}\frac{y}{x} \eqn{3.2.12}
+\end{equation}
+or the inverse relations
+\begin{equation}
+x=r\cos\theta\qquad y=r\sin\theta. \eqn{3.2.13}
+\end{equation}
+In this coordinate system, neither will the integrand factorize nor will the limits on each variable be independent of the value taken by the other.
+
+By the same token, a problem that looks nasty in one coordinate system could possibly be simplified by going to a different system. Let us go back to the volume of the sphere. The integrand and domain were
+\begin{align}
+f(x,y) &= \sqrt{R^2-x^2-y^2}\text{ integrand} \eqn{3.2.14}\\
+x^2+y^2 &\leq R^2\text{ domain.} \eqn{3.2.15}
+\end{align}
+It is very clear that the problem will be a lot simpler if we use polar coordinates. Indeed we find:
+\begin{align}
+f(r,\theta) &= \sqrt{R^2-r^2}\text{ integrand} \eqn{3.2.16}\\
+r &\leq R\text{ domain.} \eqn{3.2.17}
+\end{align}
+% Source PDF 76
+\origpage{65}%
+Notice how $f$ in the new coordinates has simplified: not only is it a product of a function of $r$ times a function of $\theta$, the latter is just unity! Next, the domain of integration is described entirely by one of the coordinates, so that no matter what $\theta$ is, $r$ will go over this range. How do we actually do the integral in these coordinates? As in one dimension, it is not enough to just rewrite the integrand and limits in the new system, we must include the Jacobian. In other words, the area element $dx\,dy$ does not simply get replaced by $dr\,d\theta$. Indeed the latter does not even have the dimensions of an area. What we need is a Jacobian $J(r,\theta)$ that needs to be inserted to ensure that we are still computing the same object (the volume) as before.
+
+The first step is to better understand the cartesian system. Given a plane, we pick an origin. Then we draw lines of constant $x$ and $y$, the former are parallel to the $y$-axis and the latter are parallel to the $x$-axis, as shown in Fig.~(\fr{3.3}). The intersection of two such lines of constant coordinates defines a point. For example the lines $x=3$ and $y=4$ meet at the point we call $(3,4)$. To perform a two-dimensional integral, we draw two constant-$x$ lines with coordinates $x$ and $x+\Delta x$ and two constant-$y$ lines with coordinates $y$ and $y+\Delta y$. Their intersection encloses a region of size $\Delta x\Delta y$ which we then multiply by $f(x,y)$ in doing the integration. We finally take the limit $\Delta x,\Delta y\to 0$ in defining the integral. All this is understood when we write $\int dx\,dy$. Figure~\fr{3.3} summarizes all this. Let us repeat this with polar coordinates. To locate a point, we first draw a curve of constant coordinate $r$, which is just a circle of radius $r$. Then we draw a curve of constant $\theta$, which is just a ray going from the origin to infinity at an angle $\theta$ with respect to the $x$-axis. The intersection of these two curves defines the point called $(r,\theta)$. To do integrals, we draw another constant $r$ curve at $r+\Delta r$ and another constant $\theta$ curve at $\theta+\Delta\theta$ and multiply the enclosed area by $f(r,\theta)$. What is the enclosed area? It is clear from the figure that the enclosed area has the shape of a rectangle of sides $r\Delta\theta$ and $\Delta r$. (All right, it is not quite a rectangle since the constant $\theta$ lines are not parallel and the constant $r$ lines are curved. But these objections vanish in the limit of infinitesimal patches.) Notice that the area is simply given by the product of the two lengths $\Delta r$ and $r\Delta\theta$ because $r,\theta$ are \emph{orthogonal} coordinates: curves of constant $r$ and $\theta$ meet at right angles. To summarize, what we have learned is that
+\begin{align}
+dx\,dy &\to r\,dr\,d\theta \eqn{3.2.18}\\
+J(r,\theta) &= r. \eqn{3.2.19}
+\end{align}
+
+Let us notice that with the Jacobian in place, the integration measure has the right dimensions. \emph{The factor $r$ which converts the infinitesimal change in $\theta$ (at fixed $r$) to the corresponding displacement $r\,d\theta$ is called the} scale factor corresponding to $\theta$\emph{, and is often denoted by $h_\theta$.} The scale for $r$ is unity since $dr$ is itself the actual displacement. Likewise the scale factors for the cartesian coordinates is unity. \emph{The Jacobian is the product of the scale factors in orthogonal coordinates.}
+
+% Source PDF 77
+\origpage{66}%
+If we go to three dimensions, there are two popular coordinate systems besides the cartesian. One is called the \emph{cylindrical coordinate system} with coordinates:
+\begin{align}
+\rho &= \sqrt{x^2+y^2} \eqn{3.2.20}\\
+\phi &= \tan^{-1}y/x \eqn{3.2.21}\\
+z &= z. \eqn{3.2.22}
+\end{align}
+The system is shown in Fig.~\fr{3.4}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-04}
+  \figcaption{3.4}{The cylindrical coordinate system.}
+\end{figure}
+
+The surface of constant $\rho$ is a cylinder of radius $\rho$ with the $z$ axis as its axis since $\rho$ measures the distance from the $z$ axis. The surface of constant $\phi$ is like a door hinged on the $z$ axis, making an angle $\phi$ with the $x-z$ plane. These two surfaces intersect on a vertical line where the door penetrates the cylinder. Finally the surface of constant $z$ is a plane a distance $z$ above the $x-y$ plane. It intersects this vertical line at one point, called the point $(\rho,\phi,z)$. Note that this too is an orthogonal coordinate system. You should prove that the scale factors (factors which convert a change in one coordinate with the other held fixed) and Jacobian (product of scale factors for an orthogonal system such as this one) are
+\begin{align}
+h_\rho &= 1\quad h_\phi=\rho\quad h_z=1 \eqn{3.2.23}\\
+J(\rho,\phi,z) &= 1\cdot 1\cdot\rho \eqn{3.2.24}
+\end{align}
+This means for example that at fixed $\rho$ and $z$, an infinitesimal change $d\phi$ causes the point to move by $h_\phi\,d\phi=\rho\,d\phi$. Consequently $\rho\,d\rho\,d\phi\,dz$ is the volume trapped between surfaces infinitesimally separated in all three coordinates.
+
+The other popular coordinates are \emph{spherical coordinates}, shown in Figure~(\fr{3.5}). They are related to cartesian coordinates as follows:
+% Source PDF 78: the page turns before (3.2.26)
+\begin{align}
+r &= \sqrt{x^2+y^2+z^2} \eqn{3.2.25}\\
+\theta &= \cos^{-1}z/r \eqn{3.2.26}\\
+\phi &= \tan^{-1}y/x. \eqn{3.2.27}
+\end{align}
+\origpage{67}%
+The inverse of the above is
+\begin{align}
+z &= r\cos\theta \eqn{3.2.28}\\
+y &= r\sin\theta\sin\phi \eqn{3.2.29}\\
+x &= r\sin\theta\cos\phi. \eqn{3.2.30}
+\end{align}
+Since $r$ is the distance from the origin, the constant-$r$ surface is a sphere of radius $r$. The constant-$\phi$ surface is once again the door and it cuts the sphere along a great circle of definite longitude. Finally the constant-$\theta$ surface is a cone of opening angle $2\theta$ measured from the $z$ axis. It cuts the sphere along a circle of fixed latitude. (Thus $\theta$ is zero on the north pole, $\pi/2$ at the equator and $\pi$ at the south pole.) In the spherical coordinate system we label a point by picking a sphere of radius $r$ and then picking a point on it using latitudes and longitudes.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-05}
+  \figcaption{3.5}{Spherical coordinates.}
+\end{figure}
+\begin{problem}{3.2.3}
+Show with the aid of figures that
+\begin{align}
+h_r &= 1 \eqn{3.2.31}\\
+h_\theta &= r \eqn{3.2.32}\\
+h_\phi &= r\sin\theta, \eqn{3.2.33}
+\end{align}
+so that
+\begin{equation}
+J(r,\theta,\phi)=r^2\sin\theta. \eqn{3.2.34}
+\end{equation}
+\end{problem}
+
+Volume integrals (over all of space) are done as follows:
+\begin{equation}
+\int_{-\infty}^{\infty}dx\int_{-\infty}^{\infty}dy\int_{-\infty}^{\infty}dz\,f(x,y,z)=\int_0^\infty r^2\,dr\int_0^{2\pi}d\phi\int_0^\pi\sin\theta\,d\theta\,f(r,\theta,\phi). \eqn{3.2.35}
+\end{equation}
+
+% Source PDF 79
+\origpage{68}%
+Using the fact that
+\begin{equation}
+\sin\theta\,d\theta=d\cos\theta\equiv dz, \eqn{3.2.36}
+\end{equation}
+we may write
+\begin{equation}
+\int_0^\pi\sin\theta\,d\theta=\int_{-1}^{1}dz. \eqn{3.2.37}
+\end{equation}
+This is a commonly used notation. If we are using spherical coordinates, there can be no confusion between $z=\cos\theta$ and $z$, the third linear coordinate in cartesian or cylindrical coordinates.
+\begin{problem}{3.2.4}
+Show that the volume of a sphere is $V(r)=\frac{4}{3}\pi r^3$ by integrating $f=1$ over a sphere.
+\end{problem}
+\noindent One can easily argue that if the radius of the sphere is increased from $r$ to $r+dr$, its volume must increase by $S(r)\,dr$, where $S(r)$ is the area of the sphere of radius $r$. Conversely, the area of the sphere is
+\begin{equation}
+S(r)=\frac{d(V(r))}{dr}=4\pi r^2. \eqn{3.2.38}
+\end{equation}
+
+\subsection{Solid angle}\label{sec:3.2.1}
+Recall that on a circle of radius $r$, the arc length $ds$ divided by $r$ gives the angle subtended by the arc at the center: $d\theta=ds/r$. Consider next some closed curve, not necessarily a circle, that encloses the origin as in Fig.~\fr{3.6}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-06}
+  \figcaption{3.6}{Angle subtended by a part of a closed curve.}
+\end{figure}
+
+Next let us divide it into tiny segments small enough that each is approximately a straight line. If we join the beginning and end of any one segment to the origin by straight lines, these lines will have an angular separation $d\theta$, which is the angular coordinate difference between the beginning and end of the segment. If $ds$ is the length of the segment, $d\theta$ will generally not be equal to $ds/r$, instead
+\begin{equation}
+d\theta=\frac{ds\cos\gamma}{r}\equiv\frac{ds_\theta}{r} \eqn{3.2.39}
+\end{equation}
+where $\gamma$ is the angle between the normal to line segment and the radial direction.
+
+(Approximating the segment by a straight line and decomposing it vectorially into radial and tangential part, we see that only the tangential part $ds_\theta$ contributes to change in $\theta$.) Obviously the sum of all these $d\theta$'s equals $2\pi$. \emph{Thus every closed curve surrounding the origin subtends an angle $2\pi$.} We wish to generalize these notions to three dimensions.
+
+% Source PDF 80
+\origpage{69}%
+The obvious generalization of the circle centered at the origin is a sphere centered at the origin. Consider a (roughly rectangular) tiny patch on a sphere of radius $r$ bounded by lines at $\theta$, $\theta+d\theta$, $\phi$ and $\phi+d\phi$ as shown in Fig.~\fr{3.7}.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-07}
+  \figcaption{3.7}{Solid angle.}
+\end{figure}
+
+The linear dimensions of this patch are $r\,d\theta$ and $r\sin\theta\,d\phi$ upon invoking the scale factors for $\theta$ and $\phi$. Thus the area of the patch is
+\begin{align}
+dS &= r\,d\theta\,r\sin\theta\,d\phi \eqn{3.2.40}\\
+ &= r^2[d\cos\theta][d\phi] \eqn{3.2.41}\\
+ &= r^2\,dz\,d\phi. \eqn{3.2.42}
+\end{align}
+If we integrate this over both angles or, equivalently, over $\phi$ and $z=\cos\theta$ we find that the area of the sphere is
+\begin{equation}
+r^2\int_0^{2\pi}d\phi\int_{-1}^{1}dz=4\pi r^2. \eqn{3.2.43}
+\end{equation}
+Consider now our patch of area $dS$ on a sphere of radius $r$. We say it subtends a \emph{solid angle} $d\Omega$ at the center of the sphere where
+\begin{equation}
+d\Omega=dS/r^2. \eqn{3.2.44}
+\end{equation}
+
+Conversely a patch on a sphere that subtends a solid angle $d\Omega$ has an area $r^2d\Omega$.
+
+We just saw that the area of a patch of angular width $d\phi$ and $d\theta$ on a sphere of radius $r$ is
+\begin{equation}
+dS=r^2[d\cos\theta][d\phi] \eqn{3.2.45}
+\end{equation}
+from which it follows that
+\begin{equation}
+d\Omega=[d\cos\theta][d\phi]=dz\,d\phi. \eqn{3.2.46}
+\end{equation}
+% Source PDF 81
+\origpage{70}%
+A very useful result is that the total solid angle is $4\pi$:
+\begin{equation}
+\int d\Omega=\int_0^{2\pi}d\phi\int_{-1}^{1}dz=4\pi. \eqn{3.2.47}
+\end{equation}
+
+Let us next surround the origin by any closed surface and divide it into tiny patches of area $dS$. Choose the areas so that they are bounded by constant $\theta$ and $\phi$ curves. Then each area subtends a solid angle $d\Omega=d\cos\theta\,d\phi$ about the origin. One such patch from a surrounding surface is shown in Fig.~\fr{3.7}. It subtends the same solid angle as the smaller one on the sphere. Note that this area will not generally lie in a plane that is perpendicular to the radial direction, and $d\Omega$ will be less than $dS/r^2$ by factor which is the cosine of the angle between the radial direction and the normal to the area. In other words
+\begin{equation}
+d\Omega=\frac{dS\cos\gamma}{r^2}, \eqn{3.2.48}
+\end{equation}
+where $\gamma$ is the angle between the normal to the surface (pointing outward if it is part of a closed surface) and the radial direction.
+
+The sum over all the patches of such solid angles clearly adds up to $4\pi$. We shall return to this point in Chapter~\chr{7}.
+\begin{problem}{3.2.5}
+Find the moment of inertia $I$ of a uniform (constant density) disc of radius $R$ and mass $M$ about an axis through its center. Recall that for any
+% Source PDF 82
+\origpage{71}%
+object
+\begin{equation}
+I=\int_{\text{object}}\rho(r,\theta)r^2r\,dr\,d\theta \eqn{3.2.49}
+\end{equation}
+where $\rho$ is the density or mass per unit area. Repeat for the case where the density increases linearly with $r$, starting at $0$ at the center, but the object has the same mass. Before doing any calculations, explain which will be larger and why.
+\end{problem}
+
+\textbf{Evaluation of the gaussian integral}\par\nobreak
+\noindent Now we provide the method for the evaluation of the \emph{gaussian integral}
+\begin{equation}
+I(a)=\int_0^\infty e^{-ax^2}dx. \eqn{3.2.50}
+\end{equation}
+First let us calculate $2I$ by extending the lower limit to $-\infty$. Then we manipulate as follows:
+\begin{align}
+2I(a)\cdot 2I(a) &= \int_{-\infty}^{\infty}e^{-ax^2}dx\cdot\int_{-\infty}^{\infty}e^{-ay^2}dy \eqn{3.2.51}\\
+ &= \int_0^{2\pi}d\phi\int_0^\infty r\,dr\,e^{-ar^2} \eqn{3.2.52}\\
+ &= 2\pi\frac{1}{2}\int_0^\infty ds\,e^{-as}\qquad\qquad(s=r^2) \eqn{3.2.53}\\
+ &= \frac{\pi}{a} \eqn{3.2.54}\\
+I(a) &= \frac{1}{2}\sqrt{\frac{\pi}{a}}. \eqn{3.2.55}
+\end{align}
+The key step consists of recognizing the product of two one-dimensional integrals as a two dimensional integral over the plane and then switching to polar coordinates. The Jacobian $r$ now allows us to change variables to $s=r^2$. You should convince yourself that this trick only works if the limits of the gaussian integration is from 0 to $\infty$. What goes wrong if the upper limit is finite?
+\begin{problem}{3.2.6}
+Find the volume of a cone of base radius $R$ and height $h$.
+\end{problem}
+\begin{problem}{3.2.7}[Advanced]
+Consider the change from $(x,y)$ to some more general coordinates $u(x,y),v(x,y)$. Thus each point $(u,v)$ corresponds to the intersection of constant-$u$ and constant-$v$ curves. These curves need not even meet at right angles, i.e., the coordinates need not be orthogonal. What is the Jacobian now? Our job is still to find the area of the patch bounded by the curves labeled $u,u+\Delta u,v,v+\Delta v$. We are now looking at the area of a parallelogram rather than a rectangle since the coordinates are not necessarily orthogonal.
+% Source PDF 83
+\origpage{72}%
+Now, the area of a parallelogram whose adjacent sides are the vectors $\vect{a},\vect{b}$ is $A=|\vect{a}\times\vect{b}|=|ab\sin\theta|$. By drawing a sketch of the constant $u,v$ curves show that in this case $\vect{a}=(\vect{i}\pd{x}{u}+\vect{j}\pd{y}{u})\Delta u$ and $\vect{b}=(\vect{i}\pd{x}{v}+\vect{j}\pd{y}{v})\Delta v$. Using the fact that the cross product may also be written as $a_xb_y-a_yb_x$ show the general result
+\begin{equation}
+J\left(\frac{xy}{uv}\right)=\left|\pd{x}{u}\pd{y}{v}-\pd{x}{v}\pd{y}{u}\right|. \eqn{3.2.56}
+\end{equation}
+Show that this formula reproduces the Jacobian for polar coordinates derived earlier.
+\end{problem}
+\begin{problem}{3.2.8}
+Find the volume generated by revolving around the $y$-axis, the figure bounded by the $x$-axis, the line $x=4$, and the curve $y=x^2$.
+\end{problem}
+
+\section{Summary}\label{sec:3.3}
+Here are the main results from this chapter.
+\begin{itemize}
+\item You must know the definitions of $f_x$,$f_y$, $f_{xy}=f_{yx}$, etc., and how to evaluate them.
+\item The change in $f(x,y)$ due to a change in its arguments is
+\begin{multline*}
+f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)=\pd{f}{x}\Delta x+\pd{f}{y}\Delta y+\\
+\frac{1}{2}\left[f_{xx}(\Delta x)^2+f_{yy}(\Delta y)^2+f_{xy}\Delta x\Delta y+f_{yx}\Delta y\Delta x\right]+\cdots
+\end{multline*}
+There is an obvious generalization to functions of more variables.
+\item A stationary point of $f$ is where $df$, the first order change, is zero. At this point $f_x=f_y=0$. This could be a maximum, minimum, or saddle point.
+\item To extremize a function $f(x,y)$ subject to the condition $g(x,y)=0$, minimize $\mathcal{F}=f-\lambda g$, where $\lambda$ is the Lagrange multiplier. The resulting equations are
+\begin{gather*}
+f_x=\lambda g_x\\
+f_y=\lambda g_y,\\
+g(x,y)=0
+\end{gather*}
+The generalization to more variables and more constraints is obvious.
+% Source PDF 84
+\item \origpage{73}\leavevmode
+\[ F(D)=\int_{y_1}^{y_2}\left[\int_{x_1(y)}^{x_2(y)}f(x,y)\,dx\right]dy \]
+which means that to integrate a function $f(x,y)$ over a domain $D$, first fix $y$, integrate $f$ at this fixed $y$ as a function of just $x$ (treating $y$ as a constant) between limits that depend on $y$ and $D$; and then do the integral over $y$ between limits set by $D$. You are also free to integrate in the opposite order.
+\item Know the relation between polar coordinates $(r,\theta)$, also called $(\rho,\theta)$, or $(\rho,\phi)$ and cartesian coordinates in the plane
+\begin{align*}
+x&=r\cos\theta & y&=r\sin\theta\\
+r&=\sqrt{x^2+y^2} & \theta&=\arctan\frac{y}{x}.
+\end{align*}
+Know that in three dimensional cylindrical coordinates one introduces in addition a $z$-coordinate and invariably refers to the coordinates in the $x-y$ plane as $\rho$ and $\phi$.
+\item Know the spherical coordinates in three dimensions
+\begin{gather*}
+r=\sqrt{x^2+y^2+z^2}\qquad\theta=\arccos\frac{z}{\sqrt{x^2+y^2+z^2}}\qquad\phi=\arctan\frac{y}{x}\\
+x=r\sin\theta\cos\phi\qquad y=r\sin\theta\sin\phi\qquad z=r\cos\theta.
+\end{gather*}
+\item If you go to noncartesian but orthogonal coordinates $u_1,u_2,\ldots$, first identify scale factors $h_i$ such that $h_i\,du_i$ is the displacement under a change in just $u_i$. Then the Jacobian is $J=h_1h_2\cdots$. In 2-dimensional polar coordinates $h_\rho=1$, $h_\theta=\rho$, and in 3-dimensions, $h_\rho=1=h_z$, $h_\phi=\rho$ in cylindrical coordinates, and $h_r=1$, $h_\theta=r$, $h_\phi=r\sin\theta$ in spherical coordinates. Thus for example
+\begin{align*}
+&\int_{-\infty}^{\infty}dx\int_{-\infty}^{\infty}dy\int_{-\infty}^{\infty}dz\,f(x,y,z)\\
+&\qquad\to\int_0^\infty r^2\,dr\int_0^\pi d\theta\,\sin\theta\int_0^{2\pi}d\phi\,f(r,\theta,\phi)
+\end{align*}
+Note that often one uses $z=\cos\theta$ while working with spherical coordinates.
+\item One calls $d\cos\theta\ d\phi\equiv dz\ d\phi\equiv d\Omega$ an element of solid angle. The total solid angle is
+\[ \int d\Omega=\int_{-1}^{1}dz\int_0^{2\pi}d\phi=4\pi. \]
+% Source PDF 85
+\item \origpage{74}The solid angle associated with a tiny patch of area is
+\[ d\Omega=\frac{dS\cos\gamma}{r^2} \]
+where $\gamma$ is the angle between the normal to the area (pointing away from the origin if it is part of a closed surface) and the radial direction.
+\item \leavevmode
+\[ \int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\frac{\pi}{a}}. \]
+\end{itemize}
+
